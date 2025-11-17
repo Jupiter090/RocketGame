@@ -1,0 +1,112 @@
+using System.Collections.Generic;
+using Unity.VisualScripting;
+using UnityEngine;
+
+public class PointSpawner : MonoBehaviour
+{
+
+    public GameObject point;
+    public GameObject speedEffect;
+    public GameObject timePowerUp;
+    private GameObject player;
+
+    public GameObject pointsEmpty;
+    public GameObject effectsEmpty;
+
+    public List<GameObject> points;
+    public List<GameObject> speedEffects;
+    public List<GameObject> timePowerUps;
+
+    void Start()
+    {
+        player = GameObject.FindGameObjectWithTag("Player");
+
+        points = new List<GameObject>();
+        SpawnPoints(10);
+        SpawnEffects(speedEffect, 5, 150, 150);
+        SpawnEffects(timePowerUp, 5, 150, 150);
+    }
+
+    public void SpawnPoints(int amount)
+    {
+        for (int i = 0; i < amount; i++)
+        {
+            GameObject GO = Instantiate(point);
+
+            float xPos = Random.Range(player.transform.position.x - 100, player.transform.position.x + 100);
+            float yPos = Random.Range(player.transform.position.y - 100, player.transform.position.y + 100);
+            GO.transform.position = new Vector3(xPos, yPos);
+            points.Add(GO);
+            GO.transform.SetParent(pointsEmpty.transform);
+        }
+    }
+
+    /// <summary>
+    /// Spawns effect points around players. These special points can give the player a variety of effects, power-ups or boosts.
+    /// </summary>
+    public void SpawnEffects(GameObject effect, int amount, float rangeX, float rangeY)
+    {
+        for (int i = 0; i < amount; i++)
+        {
+            GameObject GO = Instantiate(effect);
+
+            //Spawns the effects random in some kind of range from the player
+            float xPos = Random.Range(player.transform.position.x - rangeX, player.transform.position.x + rangeX);
+            float yPos = Random.Range(player.transform.position.y - rangeY, player.transform.position.y + rangeY);
+            GO.transform.position = new Vector3(xPos, yPos);
+            GO.transform.SetParent(effectsEmpty.transform);
+
+            //Adds the effect to its coresponding list
+            switch (effect.transform.gameObject.name)
+            {
+                case "SpeedEffect":
+                    speedEffects.Add(GO);
+                    break;
+                case "TimePowerUp":
+                    timePowerUps.Add(GO);
+                    break;
+                default:
+                    break;
+            }
+
+            Debug.Log($"Spawned {GO.name} in x: {xPos}, and y: {yPos}", GO);
+        }
+    }
+
+    //Removes point from list and if all points were used, it spawn new ones
+    public void RemovePoint(GameObject point)
+    {
+        points.Remove(point);
+
+        if (points.Count == 0) SpawnPoints(10);
+
+        ScriptReferences.instance.uiManager.closestPoint = ScriptReferences.instance.uiManager.FindClosestPoint(points);
+    }
+
+    public void RemoveEffect(GameObject point, string effect)
+    {
+        switch (effect)
+        {
+            case "SpeedEffect":
+                speedEffects.Remove(point);
+                if (speedEffects.Count == 0) SpawnEffects(speedEffect, 5, 150, 150);
+                break;
+            case "TimePowerUp":
+                timePowerUps.Remove(point);
+                if (timePowerUps.Count == 0) SpawnEffects(timePowerUp, 5, 150, 150);
+                break;
+            default:
+                break;
+        }
+    }
+
+    public void FindAllPoints()
+    {
+        points = new List<GameObject>();
+        GameObject[] p = GameObject.FindGameObjectsWithTag("Point");
+        for (int i = 0; i < p.Length; i++)
+        {
+            points.Add(p[i]);
+        }
+    }
+}
