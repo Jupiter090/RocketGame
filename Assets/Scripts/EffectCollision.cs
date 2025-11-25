@@ -6,7 +6,7 @@ public class EffectCollision : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D collision)
     {
-        //Plays 'poof' partciles
+        //Plays 'poof' particles
         GameObject GO =Instantiate(ponitPoofGO);
         GO.transform.position = new Vector3(transform.position.x, transform.position.y, -10);
         ParticleSystem PS = GO.GetComponent<ParticleSystem>();
@@ -20,6 +20,9 @@ public class EffectCollision : MonoBehaviour
                 break;
             case "TimePowerUp":
                 ScriptReferences.instance.effectGiver.TimePowerUp();
+                break;
+            case "ScoreMultiplier":
+                ScriptReferences.instance.effectGiver.GivePlayerScoreMultiplier(10f);
                 break;
             default:
                 Debug.Log("Tried to give an effect but there wasn't any effect found with this name!", transform.gameObject);

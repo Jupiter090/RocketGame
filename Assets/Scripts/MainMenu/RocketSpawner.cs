@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class RocketSpawner : MonoBehaviour
 {
-    public GameObject rocket;
-    public GameObject point;
+    [SerializeField]private GameObject rocket;
+    [SerializeField]public GameObject point;
 
     void Start()
     {
@@ -12,9 +12,14 @@ public class RocketSpawner : MonoBehaviour
 
     private void SpawnRocket()
     {
+        foreach (GameObject point in GameObject.FindGameObjectsWithTag("PointParticle"))
+        {
+            Destroy(point);
+        }
+
         float yAxis = Random.Range(10, -10);
-        float xAxis = 0;
-        Vector2 target = new Vector2();
+        float xAxis;
+        Vector2 target;
 
         //The rocket will fly from either up or down
         if(yAxis >= 7 || yAxis <= -7)

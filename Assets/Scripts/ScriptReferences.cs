@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class ScriptReferences : MonoBehaviour
 {
@@ -21,6 +22,7 @@ public class ScriptReferences : MonoBehaviour
         }
         else
         {
+            Debug.Log("Created new Script References object");
             instance = this;
             DontDestroyOnLoad(gameObject);
         }
@@ -29,11 +31,14 @@ public class ScriptReferences : MonoBehaviour
     }
     public void ReassignVars()
     {
+        if(SceneManager.GetActiveScene().buildIndex == 0) return;;
+
         touchControl = FindFirstObjectByType<TouchControl>();
         cameraController = FindFirstObjectByType<CameraController>();
         uiManager = FindFirstObjectByType<UIManager>();
         pointSpawner = FindFirstObjectByType<PointSpawner>();
         timerSystem = FindAnyObjectByType<TimerSystem>();
         effectGiver = FindAnyObjectByType<EffectGiver>();
+        Debug.Log("Assigned scripts!");
     }
 }

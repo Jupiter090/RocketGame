@@ -1,0 +1,23 @@
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+[System.Serializable]
+public class ShopItem
+{
+    [Header("Name")]
+    public string upgradeName;
+
+    [Header("Upgrade levels")]
+    [Tooltip("The amount of items in these list sets the amount of upgrades this item has")]
+    public float[] price;
+    public float[] levelAffection;
+    public int upgradeLevel;
+
+    [Header("UI")]
+    public TMP_Text priceTxt;
+    public TMP_Text levelAffectionTxt;
+    public TMP_Text upgradeLvlTxt;
+
+    public Button buyButton;
+}

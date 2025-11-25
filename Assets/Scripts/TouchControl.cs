@@ -17,6 +17,7 @@ public class TouchControl : MonoBehaviour
     public ParticleSystem wooshParticles;
 
     private bool isFirstTouch = true;
+    private bool playedSound = false;
     public static bool hasEnded;
 
     void Start()
@@ -81,6 +82,11 @@ public class TouchControl : MonoBehaviour
 
             //Disables particles behind player, if player isn't touching the screen
             if (wooshParticles.isPlaying) wooshParticles.Stop();
+            if (playedSound)
+            {
+                AudioManager.instance.StopSound("rocketExhaust");
+                playedSound = false;
+            }
             return;
         }
         if (isFirstTouch)
@@ -105,5 +111,11 @@ public class TouchControl : MonoBehaviour
 
         //Activates particles behind player, but only if player is touching the screen
         if (wooshParticles.isStopped) wooshParticles.Play();
+
+        if (!playedSound)
+        {
+            AudioManager.instance.PlaySound("rocketExhaust");
+            playedSound = true;
+        }
     }
 }

@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class PointLogic : MonoBehaviour
 {
-    public GameObject pointPoofGO;
+    [SerializeField]private GameObject pointPoofGO;
 
     void OnTriggerEnter2D(Collider2D collision)
     {

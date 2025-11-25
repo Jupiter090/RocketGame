@@ -5,17 +5,19 @@ using UnityEngine;
 public class PointSpawner : MonoBehaviour
 {
 
-    public GameObject point;
-    public GameObject speedEffect;
-    public GameObject timePowerUp;
+    [SerializeField] private GameObject point;
+    [SerializeField] private GameObject speedEffect;
+    [SerializeField] private GameObject timePowerUp;
+    [SerializeField] private GameObject scoreMultiplier;
     private GameObject player;
 
-    public GameObject pointsEmpty;
-    public GameObject effectsEmpty;
+    [SerializeField] private GameObject pointsEmpty;
+    [SerializeField] private GameObject effectsEmpty;
 
     public List<GameObject> points;
     public List<GameObject> speedEffects;
     public List<GameObject> timePowerUps;
+    public List<GameObject> scoreMultipliers;
 
     void Start()
     {
@@ -25,6 +27,7 @@ public class PointSpawner : MonoBehaviour
         SpawnPoints(10);
         SpawnEffects(speedEffect, 5, 150, 150);
         SpawnEffects(timePowerUp, 5, 150, 150);
+        SpawnEffects(scoreMultiplier, 5, 150, 150);
     }
 
     public void SpawnPoints(int amount)
@@ -65,6 +68,9 @@ public class PointSpawner : MonoBehaviour
                 case "TimePowerUp":
                     timePowerUps.Add(GO);
                     break;
+                case "ScoreMultiplier":
+                    scoreMultipliers.Add(GO);
+                    break;
                 default:
                     break;
             }
@@ -83,6 +89,7 @@ public class PointSpawner : MonoBehaviour
         ScriptReferences.instance.uiManager.closestPoint = ScriptReferences.instance.uiManager.FindClosestPoint(points);
     }
 
+    //Removes that point from the list of all points with that effect
     public void RemoveEffect(GameObject point, string effect)
     {
         switch (effect)
@@ -94,6 +101,10 @@ public class PointSpawner : MonoBehaviour
             case "TimePowerUp":
                 timePowerUps.Remove(point);
                 if (timePowerUps.Count == 0) SpawnEffects(timePowerUp, 5, 150, 150);
+                break;
+            case "ScoreMultiplier":
+                scoreMultipliers.Remove(point);
+                if (scoreMultipliers.Count == 0) SpawnEffects(scoreMultiplier, 5, 150, 15);
                 break;
             default:
                 break;

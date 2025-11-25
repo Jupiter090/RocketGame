@@ -8,6 +8,7 @@ public class UIManager : MonoBehaviour
 {
     public TMP_Text scoreTxt;
     public int score;
+    public int scoreMultiplier;
 
     private GameObject player;
 
@@ -27,11 +28,12 @@ public class UIManager : MonoBehaviour
 
         //Sets score text
         score = 0;
+        scoreMultiplier = 1;
         scoreTxt.text = $"Score: {score}";
 
-        //This part is for when the scene is reloaded - IS REALLY IMPORTANT GAME DOESN'T WORK ON RELOAD WITHOUT THIS
-        ScriptReferences.instance.pointSpawner.FindAllPoints();
+        //This part is for when the scene is reloaded - IT'S REALLY IMPORTANT GAME DOESN'T WORK ON RELOAD WITHOUT THIS
         ScriptReferences.instance.ReassignVars();
+        ScriptReferences.instance.pointSpawner.FindAllPoints();
         closestPoint = FindClosestPoint(ScriptReferences.instance.pointSpawner.points);
 
         showPlusSecondsIndicator = false;
@@ -46,7 +48,7 @@ public class UIManager : MonoBehaviour
     //Adds score
     public void AddScore()
     {
-        score++;
+        score += 1 * scoreMultiplier;
         scoreTxt.text = $"Score: {score}";
     }
     #endregion
@@ -109,6 +111,11 @@ public class UIManager : MonoBehaviour
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         TouchControl.hasEnded = false;
+    }
+
+    public void OnMainMenuBtnClick()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex - 1);
     }
 
     private void ShowPlusSecondsText()
