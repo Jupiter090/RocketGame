@@ -13,7 +13,8 @@ public class TouchControl : MonoBehaviour
     public Renderer backgroudRenderer;
 
     [Range(1f, 100f)]
-    public float speed = 1f;
+    [SerializeField] private float speed = 1f;
+    public float speedMultiplier;
     public ParticleSystem wooshParticles;
 
     private bool isFirstTouch = true;
@@ -60,7 +61,7 @@ public class TouchControl : MonoBehaviour
         if (centre.transform.position.x > touchDot.transform.position.x) moveX = -moveX;
         if (centre.transform.position.y > touchDot.transform.position.y) moveY = -moveY;
 
-        playerController.linearVelocity = new Vector2(moveX, moveY) * speed * Time.deltaTime;
+        playerController.linearVelocity = new Vector2(moveX, moveY) * speed * speedMultiplier * Time.deltaTime;
 
         //Rotates player based on which directions it's moving
         if(moveX != 0 || moveY != 0)
@@ -100,7 +101,7 @@ public class TouchControl : MonoBehaviour
 
         RectTransform touchDotRect = touchDot.GetComponent<RectTransform>();
 
-        //Limits touchDot to a radius of 150 from center
+        //Limits touchDot to a radius of 125 from center
         Vector2 direction = touchDot.transform.position - centre.transform.position;
         float distance = direction.magnitude;
         if(distance > 125f)

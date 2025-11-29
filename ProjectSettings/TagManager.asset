@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - Point
+  - PointParticle
   layers:
   - Default
   - TransparentFX

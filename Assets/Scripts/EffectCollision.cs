@@ -24,6 +24,12 @@ public class EffectCollision : MonoBehaviour
             case "ScoreMultiplier":
                 ScriptReferences.instance.effectGiver.GivePlayerScoreMultiplier(10f);
                 break;
+            case "PointSpawnPowerUp":
+                ScriptReferences.instance.effectGiver.ApplySpawnPointPU();
+                break;
+            case "MoneyPowerUp":
+                ScriptReferences.instance.effectGiver.ApplyMoneyPU();
+                break;
             default:
                 Debug.Log("Tried to give an effect but there wasn't any effect found with this name!", transform.gameObject);
                 Debug.Log(transform.gameObject.name);

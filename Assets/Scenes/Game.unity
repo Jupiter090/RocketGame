@@ -527,6 +527,7 @@ MonoBehaviour:
   pointSpawner: {fileID: 0}
   timerSystem: {fileID: 0}
   effectGiver: {fileID: 0}
+  upgradeApplier: {fileID: 0}
 --- !u!4 &213252241
 Transform:
   m_ObjectHideFlags: 0
@@ -589,6 +590,7 @@ MonoBehaviour:
   timeLeft: 30
   timerTxt: {fileID: 1919928155}
   failScreenOverlay: {fileID: 997531901}
+  moneyMultiplier: 1
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -1090,6 +1092,7 @@ RectTransform:
   - {fileID: 1919928154}
   - {fileID: 1716052580}
   - {fileID: 1386934660}
+  - {fileID: 800143238}
   m_Father: {fileID: 580506572}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1222,6 +1225,142 @@ SpriteRenderer:
   m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &800143235
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 800143238}
+  - component: {fileID: 800143237}
+  - component: {fileID: 800143236}
+  m_Layer: 5
+  m_Name: MessageBox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &800143236
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 800143235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: 
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: a9f21b162405120478736fe7f5291a40, type: 2}
+  m_sharedMaterial: {fileID: -2906707059416428168, guid: a9f21b162405120478736fe7f5291a40, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 11400000, guid: e9f54ced90a750c4898678ef0f0e01e7, type: 2}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 100
+  m_fontSizeBase: 100
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 1024
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &800143237
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 800143235}
+  m_CullTransparentMesh: 1
+--- !u!224 &800143238
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 800143235}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -0.0577125}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 743407030}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 100}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!1 &813968975
 GameObject:
   m_ObjectHideFlags: 0
@@ -1345,12 +1484,16 @@ MonoBehaviour:
   speedEffect: {fileID: 8763281981046679100, guid: 04a0e45d7ba14494184fadaeab76c5db, type: 3}
   timePowerUp: {fileID: 8763281981046679100, guid: 03a0270d135e73c41a8eaf78a629c033, type: 3}
   scoreMultiplier: {fileID: 8763281981046679100, guid: 4c30cb2902633704385e0194605ddefb, type: 3}
+  pointSpawnPowerUp: {fileID: 8763281981046679100, guid: 539b88c4729a78d4bbcffb8f46a29a47, type: 3}
+  moneyPowerUp: {fileID: 8763281981046679100, guid: 5843151403c6c4245bf36ba308940278, type: 3}
   pointsEmpty: {fileID: 1285466713}
   effectsEmpty: {fileID: 1184215132}
   points: []
   speedEffects: []
   timePowerUps: []
   scoreMultipliers: []
+  pointSpawnPowerUps: []
+  moneyPowerUps: []
 --- !u!1 &948639497
 GameObject:
   m_ObjectHideFlags: 0
@@ -1386,7 +1529,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 50, y: -25}
-  m_SizeDelta: {x: 460.6, y: 100}
+  m_SizeDelta: {x: 750, y: 100}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &948639499
 MonoBehaviour:
@@ -1548,7 +1691,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -2421160036217824921, guid: 681c6aaaeb7df6049ace804fde587616, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 681c6aaaeb7df6049ace804fde587616, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2309,7 +2452,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 7804071809521268711, guid: 7d08ce164edaf564f95ce387ea32176d, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7d08ce164edaf564f95ce387ea32176d, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2822,6 +2965,7 @@ MonoBehaviour:
   joyStick: {fileID: 1725580562}
   backgroudRenderer: {fileID: 132238954}
   speed: 3
+  speedMultiplier: 0
   wooshParticles: {fileID: 4956535770692043800}
 --- !u!1 &1919928153
 GameObject:
@@ -3146,6 +3290,7 @@ MonoBehaviour:
   - {fileID: 743407029}
   - {fileID: 997531901}
   plusSecondsIndicator: {fileID: 1494917268}
+  messageBox: {fileID: 800143236}
 --- !u!1 &2139787480
 GameObject:
   m_ObjectHideFlags: 0

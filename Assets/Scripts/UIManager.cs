@@ -22,6 +22,13 @@ public class UIManager : MonoBehaviour
     float interval = 0.0f;
     float t = 0.0f;
 
+    //Show message
+    private string message;
+    private float messageTime;
+    private bool showMessage;
+    private float messageAppearencaTime = 0f;
+    [SerializeField] private TMP_Text messageBox;
+
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player");
@@ -33,6 +40,7 @@ public class UIManager : MonoBehaviour
 
         //This part is for when the scene is reloaded - IT'S REALLY IMPORTANT GAME DOESN'T WORK ON RELOAD WITHOUT THIS
         ScriptReferences.instance.ReassignVars();
+        ScriptReferences.instance.upgradeApplier.ApplyUpgrades();
         ScriptReferences.instance.pointSpawner.FindAllPoints();
         closestPoint = FindClosestPoint(ScriptReferences.instance.pointSpawner.points);
 
@@ -43,6 +51,7 @@ public class UIManager : MonoBehaviour
     {
         closestDistanceTxt.text = Math.Round(RecalculateDistanceToPoint(closestPoint)).ToString();
         ShowPlusSecondsText();
+        ShowMessageOnScreen();
     }
     #region Score
     //Adds score
@@ -150,7 +159,41 @@ public class UIManager : MonoBehaviour
         showPlusSecondsIndicator = true;
     }
 
+    public void ShowMessage(string mess, float time)
+    {
+        showMessage = true;
+        message = mess;
+        messageTime = time;
+        messageAppearencaTime = 0;
+    }
 
+    private void ShowMessageOnScreen()
+    {
+        if(!showMessage) return;
+
+        if(messageAppearencaTime < messageTime / 2)
+        {
+            messageBox.text = message;
+            float a = Mathf.Lerp(0, 1, messageAppearencaTime/messageTime);
+            messageBox.color = new Color(messageBox.color.r, messageBox.color.g, messageBox.color.b, a);
+
+            messageAppearencaTime += Time.deltaTime;
+        }
+        else if(messageAppearencaTime < messageTime)
+        {
+            float a = Mathf.Lerp(1, 0, messageAppearencaTime/messageTime);
+            messageBox.color = new Color(messageBox.color.r, messageBox.color.g, messageBox.color.b, a);
+
+            messageAppearencaTime += Time.deltaTime;
+        }
+        else
+        {
+            messageBox.color = new Color(messageBox.color.r, messageBox.color.g, messageBox.color.b, 0);
+            messageBox.text = String.Empty;
+            messageAppearencaTime = 0f;
+            showMessage = false;
+        }
+    }
 
     #endregion
 }

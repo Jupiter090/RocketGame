@@ -1,34 +1,43 @@
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SocialPlatforms.Impl;
 
 public class PointSpawner : MonoBehaviour
 {
 
+    //Point/effects prefabs
     [SerializeField] private GameObject point;
     [SerializeField] private GameObject speedEffect;
     [SerializeField] private GameObject timePowerUp;
     [SerializeField] private GameObject scoreMultiplier;
+    [SerializeField] private GameObject pointSpawnPowerUp;
+    [SerializeField] private GameObject moneyPowerUp;
     private GameObject player;
 
+    //Just for organisation in unity hierarchy
     [SerializeField] private GameObject pointsEmpty;
     [SerializeField] private GameObject effectsEmpty;
 
+    //List of every point/effect
     public List<GameObject> points;
     public List<GameObject> speedEffects;
     public List<GameObject> timePowerUps;
     public List<GameObject> scoreMultipliers;
+    public List<GameObject> pointSpawnPowerUps;
+    public List<GameObject> moneyPowerUps;
+
+    //Upgrades
+    public int moneyPowerUpAmount;
 
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player");
 
         points = new List<GameObject>();
-        SpawnPoints(10);
-        SpawnEffects(speedEffect, 5, 150, 150);
-        SpawnEffects(timePowerUp, 5, 150, 150);
-        SpawnEffects(scoreMultiplier, 5, 150, 150);
     }
+
+    #region  Spawning
 
     public void SpawnPoints(int amount)
     {
@@ -71,6 +80,12 @@ public class PointSpawner : MonoBehaviour
                 case "ScoreMultiplier":
                     scoreMultipliers.Add(GO);
                     break;
+                case "PointSpawnPowerUp":
+                    pointSpawnPowerUps.Add(GO);
+                    break;
+                case "MoneyPowerUp":
+                    moneyPowerUps.Add(GO);
+                    break;
                 default:
                     break;
             }
@@ -79,12 +94,35 @@ public class PointSpawner : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Spawns everything need for the game to start
+    /// </summary>
+    public void SpawnEverything()
+    {
+        SpawnPoints(10);
+        SpawnEffects(speedEffect, 5, 150, 150);
+        SpawnEffects(timePowerUp, 5, 150, 150);
+        SpawnEffects(scoreMultiplier, 5, 150, 150);
+        SpawnEffects(pointSpawnPowerUp, 5, 150, 150);
+        SpawnEffects(moneyPowerUp, moneyPowerUpAmount, 150, 150);
+    }
+
+    #endregion
+
     //Removes point from list and if all points were used, it spawn new ones
     public void RemovePoint(GameObject point)
     {
         points.Remove(point);
 
-        if (points.Count == 0) SpawnPoints(10);
+        if (points.Count == 0)
+        {
+            SpawnPoints(10);
+            SpawnEffects(speedEffect, 5, 150, 150);
+            SpawnEffects(timePowerUp, 5, 150, 150);
+            SpawnEffects(scoreMultiplier, 5, 150, 150);
+            SpawnEffects(pointSpawnPowerUp, 5, 150, 150);
+            SpawnEffects(moneyPowerUp, 5, 150, 150);
+        }
 
         ScriptReferences.instance.uiManager.closestPoint = ScriptReferences.instance.uiManager.FindClosestPoint(points);
     }
@@ -105,6 +143,14 @@ public class PointSpawner : MonoBehaviour
             case "ScoreMultiplier":
                 scoreMultipliers.Remove(point);
                 if (scoreMultipliers.Count == 0) SpawnEffects(scoreMultiplier, 5, 150, 15);
+                break;
+            case "PointSpawnPowerUp":
+                pointSpawnPowerUps.Remove(point);
+                if (pointSpawnPowerUps.Count == 0) SpawnEffects(pointSpawnPowerUp, 5, 150, 150);
+                break;
+            case "MoneyPowerUp":
+                moneyPowerUps.Remove(point);
+                if (moneyPowerUps.Count == 0) SpawnEffects(moneyPowerUp, moneyPowerUpAmount, 150, 150);
                 break;
             default:
                 break;

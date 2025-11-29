@@ -25,6 +25,7 @@ public class SaveShop : MonoBehaviour
 
         ShopItemList wrapper = new ShopItemList();
         wrapper = JsonUtility.FromJson<ShopItemList>(json);
+        if(wrapper == null) return null;
         return wrapper.shopItemsList;
     }
 

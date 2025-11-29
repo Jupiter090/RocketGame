@@ -35,6 +35,11 @@ public class RocketSpawner : MonoBehaviour
             int sign = Random.value < 0.5f ? -1 : 1;
             xAxis *= sign;
         }
+        
+        //Adds random decimal points to positions
+        xAxis += Random.value;
+        yAxis += Random.value;
+
         //Negates the rocket position so the rocket will fly to the exact other end of the screen
         target = -new Vector2(xAxis, yAxis);
         //Creates an instance of the rocket

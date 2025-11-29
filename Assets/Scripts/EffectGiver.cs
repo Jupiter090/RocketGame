@@ -25,7 +25,7 @@ public class EffectGiver : MonoBehaviour
         //Activates speed effect
         isSpeedEffActive = true;
         speedEffTime = time;
-        ScriptReferences.instance.touchControl.speed *= 2;
+        ScriptReferences.instance.touchControl.speedMultiplier *= 2;
 
         //UI
         speedEffPanel.SetActive(true);
@@ -46,7 +46,7 @@ public class EffectGiver : MonoBehaviour
         else
         {
             t = 0;
-            ScriptReferences.instance.touchControl.speed /= 2;
+            ScriptReferences.instance.touchControl.speedMultiplier /= 2;
             isSpeedEffActive = false;
             //UI
             speedEffPanel.SetActive(false);
@@ -126,6 +126,27 @@ public class EffectGiver : MonoBehaviour
         {
             scoreMultiPanelTransform.anchoredPosition = new Vector2(scoreMultiPanelTransform.anchoredPosition.x, scoreMultiPanelTransform.anchoredPosition.y - 175);
         }
+    }
+
+    #endregion
+
+    #region Point Spawn Power Up
+
+    public void ApplySpawnPointPU()
+    {
+        ScriptReferences.instance.pointSpawner.SpawnPoints(5);
+        ScriptReferences.instance.uiManager.ShowMessage("Spawned 5 points", 2);
+        ScriptReferences.instance.uiManager.FindClosestPoint(ScriptReferences.instance.pointSpawner.points);
+    }
+
+    #endregion
+    
+    #region Money Power Up
+
+    public void ApplyMoneyPU()
+    {
+        CurrencyManager.instance.AddMoney(5);
+        ScriptReferences.instance.uiManager.ShowMessage("+5 <sprite=0>", 2);
     }
 
     #endregion

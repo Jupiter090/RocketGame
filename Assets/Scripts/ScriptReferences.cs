@@ -11,8 +11,9 @@ public class ScriptReferences : MonoBehaviour
     public PointSpawner pointSpawner;
     public TimerSystem timerSystem;
     public EffectGiver effectGiver;
+    public UpgradeApplier upgradeApplier;
 
-    void Start()
+    void Awake()
     {
 
         //Singleton
@@ -31,7 +32,7 @@ public class ScriptReferences : MonoBehaviour
     }
     public void ReassignVars()
     {
-        if(SceneManager.GetActiveScene().buildIndex == 0) return;;
+        if(SceneManager.GetActiveScene().buildIndex == 0) return;
 
         touchControl = FindFirstObjectByType<TouchControl>();
         cameraController = FindFirstObjectByType<CameraController>();
@@ -39,6 +40,7 @@ public class ScriptReferences : MonoBehaviour
         pointSpawner = FindFirstObjectByType<PointSpawner>();
         timerSystem = FindAnyObjectByType<TimerSystem>();
         effectGiver = FindAnyObjectByType<EffectGiver>();
+        upgradeApplier = FindAnyObjectByType<UpgradeApplier>();
         Debug.Log("Assigned scripts!");
     }
 }

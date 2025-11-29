@@ -10,6 +10,8 @@ public class TimerSystem : MonoBehaviour
 
     public GameObject failScreenOverlay;
 
+    public float moneyMultiplier = 1f;
+
     public void StartTimer()
     {
         InvokeRepeating(nameof(RemoveTime), 0.1f, 0.1f);
@@ -31,7 +33,8 @@ public class TimerSystem : MonoBehaviour
     {
         if(timeLeft <= 0 && !TouchControl.hasEnded)
         {
-            CurrencyManager.instance.AddMoney(ScriptReferences.instance.uiManager.score);
+            float money = MathF.Round(ScriptReferences.instance.uiManager.score * moneyMultiplier);
+            CurrencyManager.instance.AddMoney(money);
         }
 
         //Ends game once time has ran out

@@ -10,7 +10,7 @@ public class PointsCollision : MonoBehaviour
         ScriptReferences.instance.uiManager.AddScore();
 
         //Plays 'poof' particles
-        GameObject GO =Instantiate(pointPoofGO);
+        GameObject GO = Instantiate(pointPoofGO);
         GO.transform.position = new Vector3(transform.position.x, transform.position.y, -10);
         ParticleSystem PS = GO.GetComponent<ParticleSystem>();
         PS.Play();
