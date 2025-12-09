@@ -29,6 +29,11 @@ public class PointSpawner : MonoBehaviour
 
     //Upgrades
     public int moneyPowerUpAmount;
+    public int speedPowerUpAmount;
+    public int scoreMultiplierPowerUpAmount;
+    public int pointSpawnerPowerUpAmount;
+    public int timePowerUpAmount;
+    public int pointsAmount;
 
     void Start()
     {
@@ -99,11 +104,11 @@ public class PointSpawner : MonoBehaviour
     /// </summary>
     public void SpawnEverything()
     {
-        SpawnPoints(10);
-        SpawnEffects(speedEffect, 5, 150, 150);
-        SpawnEffects(timePowerUp, 5, 150, 150);
-        SpawnEffects(scoreMultiplier, 5, 150, 150);
-        SpawnEffects(pointSpawnPowerUp, 5, 150, 150);
+        SpawnPoints(pointsAmount);
+        SpawnEffects(speedEffect, speedPowerUpAmount, 150, 150);
+        SpawnEffects(timePowerUp, timePowerUpAmount, 150, 150);
+        SpawnEffects(scoreMultiplier, scoreMultiplierPowerUpAmount, 150, 150);
+        SpawnEffects(pointSpawnPowerUp, pointSpawnerPowerUpAmount, 150, 150);
         SpawnEffects(moneyPowerUp, moneyPowerUpAmount, 150, 150);
     }
 
@@ -116,12 +121,7 @@ public class PointSpawner : MonoBehaviour
 
         if (points.Count == 0)
         {
-            SpawnPoints(10);
-            SpawnEffects(speedEffect, 5, 150, 150);
-            SpawnEffects(timePowerUp, 5, 150, 150);
-            SpawnEffects(scoreMultiplier, 5, 150, 150);
-            SpawnEffects(pointSpawnPowerUp, 5, 150, 150);
-            SpawnEffects(moneyPowerUp, 5, 150, 150);
+            SpawnEverything();
         }
 
         ScriptReferences.instance.uiManager.closestPoint = ScriptReferences.instance.uiManager.FindClosestPoint(points);

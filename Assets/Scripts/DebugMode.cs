@@ -9,7 +9,7 @@ public class DebugMode : MonoBehaviour
 
     void Update()
     {
-        if(!Application.isEditor) return;
+        if(!Application.isEditor) Destroy(gameObject);
 
         if (Input.GetKeyDown(KeyCode.R))
         {

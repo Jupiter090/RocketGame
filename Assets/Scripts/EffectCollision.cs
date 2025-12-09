@@ -36,6 +36,7 @@ public class EffectCollision : MonoBehaviour
                 break;
         }
         ScriptReferences.instance.pointSpawner.RemoveEffect(gameObject, transform.gameObject.name.Replace("(Clone)", ""));
+        AudioManager.instance.PlaySound("effectPickUp");
 
         Destroy(gameObject);
     }

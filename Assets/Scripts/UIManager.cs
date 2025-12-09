@@ -29,6 +29,10 @@ public class UIManager : MonoBehaviour
     private float messageAppearencaTime = 0f;
     [SerializeField] private TMP_Text messageBox;
 
+    //Arrow
+    [HideInInspector] public bool isArrowActivated = false;
+    [SerializeField] public GameObject arrow;
+
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player");
@@ -52,6 +56,7 @@ public class UIManager : MonoBehaviour
         closestDistanceTxt.text = Math.Round(RecalculateDistanceToPoint(closestPoint)).ToString();
         ShowPlusSecondsText();
         ShowMessageOnScreen();
+        RotateArrow();
     }
     #region Score
     //Adds score
@@ -120,11 +125,13 @@ public class UIManager : MonoBehaviour
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         TouchControl.hasEnded = false;
+        AudioManager.instance.PlaySound("click");
     }
 
     public void OnMainMenuBtnClick()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex - 1);
+        AudioManager.instance.PlaySound("click");
     }
 
     private void ShowPlusSecondsText()
@@ -195,5 +202,13 @@ public class UIManager : MonoBehaviour
         }
     }
 
+    private void RotateArrow()
+    {
+        if(!isArrowActivated) return;
+
+        Vector2 dir = closestPoint.transform.position - player.transform.position;
+        float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+        arrow.transform.rotation = Quaternion.Euler(0, 0, angle);
+    }
     #endregion
 }

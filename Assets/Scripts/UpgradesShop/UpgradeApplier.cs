@@ -25,10 +25,33 @@ public class UpgradeApplier : MonoBehaviour
                     break;
                 case "moneyPowerUp":
                     ScriptReferences.instance.pointSpawner.moneyPowerUpAmount = (int)item.levelAffection[item.upgradeLevel];
-                    ScriptReferences.instance.pointSpawner.SpawnEverything();
                     break;
+                case "pointsSpawnRate":
+                    ScriptReferences.instance.pointSpawner.pointsAmount = (int)item.levelAffection[item.upgradeLevel];
+                    break;
+                case "timeUpgrade":
+                    PointsCollision.plusTime = item.levelAffection[item.upgradeLevel];
+                    break;
+                case "arrowUpgrade":
+                    ScriptReferences.instance.uiManager.isArrowActivated = item.upgradeLevel == 1;
+                    ScriptReferences.instance.uiManager.arrow.SetActive(item.upgradeLevel == 1);
+                    break;
+                case "speedPowerUp":
+                    ScriptReferences.instance.pointSpawner.speedPowerUpAmount = (int)item.levelAffection[item.upgradeLevel];
+                    break;
+                case "scoreMultiplierPowerUp":
+                    ScriptReferences.instance.pointSpawner.scoreMultiplierPowerUpAmount = (int)item.levelAffection[item.upgradeLevel];
+                    break;
+                case "pointSpawnerPowerUp":
+                    ScriptReferences.instance.pointSpawner.pointSpawnerPowerUpAmount = (int)item.levelAffection[item.upgradeLevel];
+                    break;
+                case "timePowerUp":
+                    ScriptReferences.instance.pointSpawner.timePowerUpAmount = (int)item.levelAffection[item.upgradeLevel];
+                    break;
+
             }
         }
+        ScriptReferences.instance.pointSpawner.SpawnEverything();
     }
 
 }

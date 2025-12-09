@@ -13,6 +13,9 @@ public class ScriptReferences : MonoBehaviour
     public EffectGiver effectGiver;
     public UpgradeApplier upgradeApplier;
 
+    //Skins
+    public string equipedSkin = "default";
+
     void Awake()
     {
 

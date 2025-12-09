@@ -4,6 +4,8 @@ public class PointsCollision : MonoBehaviour
 {
     public GameObject pointPoofGO;
 
+    public static float plusTime = 5f;
+
     void OnTriggerEnter2D(Collider2D collision)
     {
         //Adds score
@@ -18,8 +20,8 @@ public class PointsCollision : MonoBehaviour
         ScriptReferences.instance.pointSpawner.RemovePoint(gameObject);
 
         //Adds time to player
-        ScriptReferences.instance.timerSystem.AddTime(5f);
-        ScriptReferences.instance.uiManager.SetPlusSecondsTextVis(0.5f, 5f);
+        ScriptReferences.instance.timerSystem.AddTime(plusTime);
+        ScriptReferences.instance.uiManager.SetPlusSecondsTextVis(0.5f, plusTime);
 
         //Plays sound
         AudioManager.instance.PlaySound("positive1");

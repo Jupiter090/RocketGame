@@ -57,11 +57,30 @@ public class ShopSystem : MonoBehaviour
                 case "moneyPowerUp":
                     item.levelAffectionTxt.text = $"Spawn rate: {item.levelAffection[item.upgradeLevel]}";
                     break;
-                default:
-                    Debug.Log($"Couldn't find an upgrade with that name! (Name: {itemName})");
+                case "pointsSpawnRate":
+                    item.levelAffectionTxt.text = $"Spawn rate: {item.levelAffection[item.upgradeLevel]}";
+                    break;
+                case "timeUpgrade":
+                    item.levelAffectionTxt.text = $"When point is picked up: +{item.levelAffection[item.upgradeLevel]}s";
+                    break;
+                case "arrowUpgrade":
+                    item.levelAffectionTxt.text = $"Activated: <sprite={item.upgradeLevel}>";
+                    break;
+                case "speedPowerUp":
+                    item.levelAffectionTxt.text = $"Spawn rate: {item.levelAffection[item.upgradeLevel]}";
+                    break;
+                case "scoreMultiplierPowerUp":
+                    item.levelAffectionTxt.text = $"Spawn rate: {item.levelAffection[item.upgradeLevel]}";
+                    break;
+                case "pointSpawnerPowerUp":
+                    item.levelAffectionTxt.text = $"Spawn rate: {item.levelAffection[item.upgradeLevel]}";
+                    break;
+                case "timePowerUp":
+                    item.levelAffectionTxt.text = $"Spawn rate: {item.levelAffection[item.upgradeLevel]}";
                     break;
             }
             SaveShop.Save(shopItemLists);
+            AudioManager.instance.PlaySound("click");
         }
     }
 
@@ -75,24 +94,50 @@ public class ShopSystem : MonoBehaviour
                 shopItemLists[i].buyButton.interactable = false;
                 shopItemLists[i].upgradeLvlTxt.text = "Upgrade level: <b>MAX</b>";
                 shopItemLists[i].priceTxt.gameObject.SetActive(false);
+                shopItemLists[i].upgradeLevel = itemList[i].upgradeLevel;
             }
             else
             {
             shopItemLists[i].upgradeLevel = itemList[i].upgradeLevel;
             shopItemLists[i].upgradeLvlTxt.text = $"Upgrade level: {itemList[i].upgradeLevel}";
-            shopItemLists[i].priceTxt.text = $"<color=white>Price: </color>{itemList[i].price[itemList[i].upgradeLevel]}<sprite=0>";
+            shopItemLists[i].priceTxt.text = $"<color=white>Price: </color>{shopItemLists[i].price[itemList[i].upgradeLevel]}<sprite=0>";
             }
 
+            //UI for special text for each one of the upgrades
             switch (itemList[i].upgradeName)
             {
                 case "startingTime":
-                    shopItemLists[i].levelAffectionTxt.text = $"Addded time: +{itemList[i].levelAffection[itemList[i].upgradeLevel]}s";
+                    shopItemLists[i].levelAffectionTxt.text = $"Addded time: +{shopItemLists[i].levelAffection[itemList[i].upgradeLevel]}s";
                     break;
                 case "speedMultiplier":
-                    shopItemLists[i].levelAffectionTxt.text = $"Current multiplier: {itemList[i].levelAffection[itemList[i].upgradeLevel]}x";
+                    shopItemLists[i].levelAffectionTxt.text = $"Current multiplier: {shopItemLists[i].levelAffection[itemList[i].upgradeLevel]}x";
                     break;
                 case "moneyMultiplier":
-                    shopItemLists[i].levelAffectionTxt.text = $"Current multiplier: {itemList[i].levelAffection[itemList[i].upgradeLevel]}x";
+                    shopItemLists[i].levelAffectionTxt.text = $"Current multiplier: {shopItemLists[i].levelAffection[itemList[i].upgradeLevel]}x";
+                    break;
+                case "moneyPowerUp":
+                    shopItemLists[i].levelAffectionTxt.text = $"Spawn rate: {shopItemLists[i].levelAffection[itemList[i].upgradeLevel]}";
+                    break;
+                case "pointsSpawnRate":
+                    shopItemLists[i].levelAffectionTxt.text = $"Spawn rate: {shopItemLists[i].levelAffection[itemList[i].upgradeLevel]}";
+                    break;
+                case "timeUpgrade":
+                    shopItemLists[i].levelAffectionTxt.text = $"When point is picked up: +{shopItemLists[i].levelAffection[itemList[i].upgradeLevel]}s";
+                    break;
+                case "arrowUpgrade":
+                    shopItemLists[i].levelAffectionTxt.text = $"Activated: <sprite={shopItemLists[i].upgradeLevel}>";
+                    break;
+                case "speedPowerUp":
+                    shopItemLists[i].levelAffectionTxt.text = $"Spawn rate: {shopItemLists[i].levelAffection[itemList[i].upgradeLevel]}";
+                    break;
+                case "scoreMultiplierPowerUp":
+                    shopItemLists[i].levelAffectionTxt.text = $"Spawn rate: {shopItemLists[i].levelAffection[itemList[i].upgradeLevel]}";
+                    break;
+                case "pointSpawnerPowerUp":
+                    shopItemLists[i].levelAffectionTxt.text = $"Spawn rate: {shopItemLists[i].levelAffection[itemList[i].upgradeLevel]}";
+                    break;
+                case "timePowerUp":
+                    shopItemLists[i].levelAffectionTxt.text = $"Spawn rate: {shopItemLists[i].levelAffection[itemList[i].upgradeLevel]}";
                     break;
             }
         }

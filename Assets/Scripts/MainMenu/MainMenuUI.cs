@@ -26,6 +26,7 @@ public class MainMenuUI : MonoBehaviour
     public void OnPlayButton()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
+        AudioManager.instance.PlaySound("click");
     }
 
     public void RefreshMoneyIndicators()
@@ -55,6 +56,7 @@ public class MainMenuUI : MonoBehaviour
                 dOF.focalLength.value = 40f;
             }
         }
+        AudioManager.instance.PlaySound("click");
     }
     public void BackToMainMenu()
     {
