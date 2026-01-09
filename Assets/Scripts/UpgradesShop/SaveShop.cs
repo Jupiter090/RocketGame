@@ -1,0 +1,48 @@
+using System;
+using System.IO;
+using UnityEngine;
+
+public class SaveShop : MonoBehaviour
+{
+    public static void Save(ShopItem[] shopItems)
+    {
+        string path = Application.persistentDataPath + "/shopData.data";
+
+        //Wrapper because need the class to be serializable
+        ShopItemList wrapper = new ShopItemList();
+        wrapper.shopItemsList = shopItems;
+
+        string json = JsonUtility.ToJson(wrapper, true);
+        string encryptedJson = Encryption.Encrypt(json);
+
+        File.WriteAllText(path, encryptedJson);
+        Debug.Log($"Saved shop data at: {path.Replace("/", @"\")}");
+    }
+
+    public static ShopItem[] Load()
+    {
+        string path = Application.persistentDataPath + "/shopData.data";
+        if(!File.Exists(path)) return null;
+        string json = File.ReadAllText(path);
+        string decryptedJson = Encryption.Decrypt(json);
+
+        ShopItemList wrapper = new ShopItemList();
+        wrapper = JsonUtility.FromJson<ShopItemList>(decryptedJson);
+        if(wrapper == null) return null;
+        return wrapper.shopItemsList;
+    }
+
+    public static void ResetData()
+    {
+        string path = Application.persistentDataPath + "/shopData.data";
+        string json = String.Empty;
+
+        File.WriteAllText(path, json);
+    }
+}
+
+[System.Serializable]
+public class ShopItemList
+{
+    public ShopItem[] shopItemsList;
+}
