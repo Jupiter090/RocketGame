@@ -50,7 +50,7 @@ public class EffectGiver : MonoBehaviour
             //UI
             speedEffProgressBar.fillAmount = 1 - t / speedEffTime;
 
-            //Moves this panel according in which order it was shown
+            //Moves this panel based on in which order it was shown
             speedEffPanelTransform.anchoredPosition = new Vector3(speedEffPanelTransform.anchoredPosition.x, 100 + 175 * speedEffIndex);
         }
         else

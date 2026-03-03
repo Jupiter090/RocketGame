@@ -21,6 +21,8 @@ public class MainMenuUI : MonoBehaviour
         activeMenu = menus[0];
         BackToMainMenu();
         RefreshMoneyIndicators();
+
+        DebugFunc();
     }
 
     public void OnPlayButton()
@@ -70,6 +72,21 @@ public class MainMenuUI : MonoBehaviour
         //Removes the extra blur added previously
         globalVolume.profile.TryGet(out dOF);
         dOF.focalLength.value = 23f;
+    }
+
+    #endregion
+
+        #region Debug
+
+    [Header("Debug")]
+    [SerializeField] private TMP_Text debugVersionTxt;
+
+    void DebugFunc()
+    {
+        if(!Debug.isDebugBuild) return;
+
+        debugVersionTxt.gameObject.SetActive(true);
+        debugVersionTxt.text = $"v {Application.version}";
     }
 
     #endregion

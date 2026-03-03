@@ -42,14 +42,14 @@ public class UIManager : MonoBehaviour
         scoreMultiplier = 1;
         scoreTxt.text = $"Score: {score}";
 
-        //This part is for when the scene is reloaded - IT'S REALLY IMPORTANT GAME DOESN'T WORK ON RELOAD WITHOUT THIS
+        //This part is for when the scene is reloaded - IT'S REALLY IMPORTANT THE GAME DOESN'T WORK ON RELOAD WITHOUT THIS PART OF CODE
         ScriptReferences.instance.ReassignVars();
         ScriptReferences.instance.upgradeApplier.ApplyUpgrades();
         ScriptReferences.instance.pointSpawner.FindAllPoints();
         closestPoint = FindClosestPoint(ScriptReferences.instance.pointSpawner.points);
 
         showPlusSecondsIndicator = false;
-    }
+        }
 
     void Update()
     {

@@ -1,0 +1,332 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4075319409190967241
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3521474041415766757}
+  - component: {fileID: 7464359311346910042}
+  m_Layer: 0
+  m_Name: ShopSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3521474041415766757
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4075319409190967241}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 18156.574, y: 4057.6812, z: 10.588321}
+  m_LocalScale: {x: 0.7954951, y: 0.7954951, z: 0.7954951}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7464359311346910042
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4075319409190967241}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eddbccfab4305e24ea5a5ba911d94630, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shopItemsBlueprints:
+  - upgradeName: startingTime
+    price:
+    - 20
+    - 30
+    - 50
+    - 75
+    - 100
+    - 150
+    - 200
+    - 275
+    - 350
+    - 450
+    levelAffection:
+    - 0
+    - 2.5
+    - 3
+    - 5
+    - 6
+    - 7.5
+    - 10
+    - 15
+    - 20
+    - 25
+    - 30
+    maxUpgradeLevel: 10
+    upgradeDescriptionTxt: 'Added time: +[LEVEL]s '
+    priceTxt: {fileID: 0}
+    levelAffectionTxt: {fileID: 0}
+    upgradeLvlTxt: {fileID: 0}
+    buyButton: {fileID: 0}
+  - upgradeName: speedMultiplier
+    price:
+    - 20
+    - 35
+    - 50
+    - 75
+    - 125
+    - 175
+    - 250
+    levelAffection:
+    - 1
+    - 1.1
+    - 1.25
+    - 1.33
+    - 1.5
+    - 1.66
+    - 1.75
+    - 2
+    maxUpgradeLevel: 7
+    upgradeDescriptionTxt: 'Current mutliplier: [LEVEL]x'
+    priceTxt: {fileID: 0}
+    levelAffectionTxt: {fileID: 0}
+    upgradeLvlTxt: {fileID: 0}
+    buyButton: {fileID: 0}
+  - upgradeName: moneyMultiplier
+    price:
+    - 10
+    - 20
+    - 35
+    - 50
+    - 75
+    - 100
+    - 200
+    - 250
+    - 300
+    - 325
+    - 350
+    - 375
+    - 400
+    - 450
+    levelAffection:
+    - 1
+    - 1.1
+    - 1.2
+    - 1.3
+    - 1.4
+    - 1.5
+    - 1.75
+    - 2
+    - 2.1
+    - 2.2
+    - 2.3
+    - 2.4
+    - 2.5
+    - 2.75
+    - 3
+    maxUpgradeLevel: 14
+    upgradeDescriptionTxt: 'Current multilplier: [LEVEL]x'
+    priceTxt: {fileID: 0}
+    levelAffectionTxt: {fileID: 0}
+    upgradeLvlTxt: {fileID: 0}
+    buyButton: {fileID: 0}
+  - upgradeName: moneyPowerUp
+    price:
+    - 100
+    - 200
+    - 250
+    - 275
+    - 300
+    - 350
+    levelAffection:
+    - 0
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    maxUpgradeLevel: 6
+    upgradeDescriptionTxt: 'Spawn rate: [LEVEL]'
+    priceTxt: {fileID: 0}
+    levelAffectionTxt: {fileID: 0}
+    upgradeLvlTxt: {fileID: 0}
+    buyButton: {fileID: 0}
+  - upgradeName: pointsSpawnRate
+    price:
+    - 15
+    - 30
+    - 50
+    - 75
+    - 100
+    - 110
+    - 125
+    - 130
+    - 150
+    - 200
+    levelAffection:
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    - 17
+    - 18
+    - 19
+    - 20
+    maxUpgradeLevel: 10
+    upgradeDescriptionTxt: 'Spawn rate: [LEVEL]'
+    priceTxt: {fileID: 0}
+    levelAffectionTxt: {fileID: 0}
+    upgradeLvlTxt: {fileID: 0}
+    buyButton: {fileID: 0}
+  - upgradeName: timeUpgrade
+    price:
+    - 30
+    - 60
+    - 90
+    - 125
+    - 150
+    - 175
+    - 225
+    - 275
+    - 350
+    - 450
+    levelAffection:
+    - 3.5
+    - 4
+    - 4.5
+    - 5
+    - 5.5
+    - 6
+    - 6.5
+    - 7
+    - 7.5
+    - 8
+    - 10
+    maxUpgradeLevel: 10
+    upgradeDescriptionTxt: 'When point is piced up: +[LEVEL]s'
+    priceTxt: {fileID: 0}
+    levelAffectionTxt: {fileID: 0}
+    upgradeLvlTxt: {fileID: 0}
+    buyButton: {fileID: 0}
+  - upgradeName: arrowUpgrade
+    price:
+    - 100
+    - 175
+    - 250
+    - 325
+    - 400
+    levelAffection:
+    - 0
+    - 5
+    - 10
+    - 15
+    - 30
+    - 0
+    maxUpgradeLevel: 5
+    upgradeDescriptionTxt: 'Arrow shown for: [LEVEL]s'
+    priceTxt: {fileID: 0}
+    levelAffectionTxt: {fileID: 0}
+    upgradeLvlTxt: {fileID: 0}
+    buyButton: {fileID: 0}
+  - upgradeName: speedPowerUp
+    price:
+    - 100
+    - 200
+    - 250
+    - 275
+    - 300
+    - 350
+    levelAffection:
+    - 0
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    maxUpgradeLevel: 6
+    upgradeDescriptionTxt: 'Spawn rate: [LEVEL]'
+    priceTxt: {fileID: 0}
+    levelAffectionTxt: {fileID: 0}
+    upgradeLvlTxt: {fileID: 0}
+    buyButton: {fileID: 0}
+  - upgradeName: scoreMultiplierPowerUp
+    price:
+    - 100
+    - 200
+    - 250
+    - 275
+    - 300
+    - 350
+    levelAffection:
+    - 0
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    maxUpgradeLevel: 6
+    upgradeDescriptionTxt: 'Spawn rate: [LEVEL]'
+    priceTxt: {fileID: 0}
+    levelAffectionTxt: {fileID: 0}
+    upgradeLvlTxt: {fileID: 0}
+    buyButton: {fileID: 0}
+  - upgradeName: pointSpawnerPowerUp
+    price:
+    - 100
+    - 200
+    - 250
+    - 275
+    - 300
+    - 350
+    levelAffection:
+    - 0
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    maxUpgradeLevel: 6
+    upgradeDescriptionTxt: 'Spawn rate: [LEVEL]'
+    priceTxt: {fileID: 0}
+    levelAffectionTxt: {fileID: 0}
+    upgradeLvlTxt: {fileID: 0}
+    buyButton: {fileID: 0}
+  - upgradeName: timePowerUp
+    price:
+    - 100
+    - 200
+    - 250
+    - 275
+    - 300
+    - 350
+    levelAffection:
+    - 0
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    maxUpgradeLevel: 6
+    upgradeDescriptionTxt: 'Spawn rate: [LEVEL]'
+    priceTxt: {fileID: 0}
+    levelAffectionTxt: {fileID: 0}
+    upgradeLvlTxt: {fileID: 0}
+    buyButton: {fileID: 0}
+  shopItemBlueprintsPrefab: {fileID: 120355615877801150, guid: 7939be587a21e7f4eaaa8d21c0aa6b7e, type: 3}
+  shopItems: []
+  shopItemParent: {fileID: 0}

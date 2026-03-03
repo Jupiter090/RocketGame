@@ -11,6 +11,7 @@ public class SaveShop : MonoBehaviour
         //Wrapper because need the class to be serializable
         ShopItemList wrapper = new ShopItemList();
         wrapper.shopItemsList = shopItems;
+        wrapper.SaveData();
 
         string json = JsonUtility.ToJson(wrapper, true);
         string encryptedJson = Encryption.Encrypt(json);
@@ -19,17 +20,18 @@ public class SaveShop : MonoBehaviour
         Debug.Log($"Saved shop data at: {path.Replace("/", @"\")}");
     }
 
-    public static ShopItem[] Load()
+    public static int[] Load()
     {
         string path = Application.persistentDataPath + "/shopData.data";
         if(!File.Exists(path)) return null;
         string json = File.ReadAllText(path);
         string decryptedJson = Encryption.Decrypt(json);
+        Debug.Log(path.Replace("/", @"\"));
 
         ShopItemList wrapper = new ShopItemList();
         wrapper = JsonUtility.FromJson<ShopItemList>(decryptedJson);
         if(wrapper == null) return null;
-        return wrapper.shopItemsList;
+        return wrapper.upgradeLevels;
     }
 
     public static void ResetData()
@@ -44,5 +46,18 @@ public class SaveShop : MonoBehaviour
 [System.Serializable]
 public class ShopItemList
 {
-    public ShopItem[] shopItemsList;
+
+    public ShopItem[] shopItemsList; 
+    public int[] upgradeLevels;
+
+    public void SaveData()
+    {
+        upgradeLevels = new int[shopItemsList.Length];
+        int i = 0;
+        foreach (var item in shopItemsList)
+        {
+            upgradeLevels[i] = item.upgradeLevel;
+            i++;
+        }
+    }
 }

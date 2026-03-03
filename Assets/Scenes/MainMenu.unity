@@ -919,7 +919,7 @@ RectTransform:
   m_Father: {fileID: 1721868970}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 0.7996303, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -2986,7 +2986,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: -300}
+  m_SizeDelta: {x: -0.000030517578, y: -300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &368061263
 MonoBehaviour:
@@ -3780,322 +3780,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 431139405}
   m_CullTransparentMesh: 1
---- !u!1 &466526735
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 466526737}
-  - component: {fileID: 466526736}
-  m_Layer: 0
-  m_Name: ShopSystem
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &466526736
+--- !u!114 &466526736 stripped
 MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+  m_PrefabInstance: {fileID: 7191706349160646610}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 466526735}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: eddbccfab4305e24ea5a5ba911d94630, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  shopItemLists:
-  - upgradeName: startingTime
-    price:
-    - 20
-    - 30
-    - 50
-    - 75
-    - 100
-    - 150
-    - 200
-    - 275
-    - 350
-    - 450
-    levelAffection:
-    - 0
-    - 2.5
-    - 3
-    - 5
-    - 6
-    - 7.5
-    - 10
-    - 15
-    - 20
-    - 25
-    - 30
-    upgradeLevel: 0
-    priceTxt: {fileID: 1452334172}
-    levelAffectionTxt: {fileID: 1538090887}
-    upgradeLvlTxt: {fileID: 507043291}
-    buyButton: {fileID: 296285063}
-  - upgradeName: speedMultiplier
-    price:
-    - 20
-    - 35
-    - 50
-    - 75
-    - 125
-    - 175
-    - 250
-    levelAffection:
-    - 1
-    - 1.1
-    - 1.25
-    - 1.33
-    - 1.5
-    - 1.66
-    - 1.75
-    - 2
-    upgradeLevel: 0
-    priceTxt: {fileID: 1835392688}
-    levelAffectionTxt: {fileID: 1986961697}
-    upgradeLvlTxt: {fileID: 713656028}
-    buyButton: {fileID: 1844294864}
-  - upgradeName: moneyMultiplier
-    price:
-    - 10
-    - 20
-    - 35
-    - 50
-    - 75
-    - 100
-    - 200
-    - 250
-    - 300
-    - 325
-    - 350
-    - 375
-    - 400
-    - 450
-    levelAffection:
-    - 1
-    - 1.1
-    - 1.2
-    - 1.3
-    - 1.4
-    - 1.5
-    - 1.75
-    - 2
-    - 2.1
-    - 2.2
-    - 2.3
-    - 2.4
-    - 2.5
-    - 2.75
-    - 3
-    upgradeLevel: 0
-    priceTxt: {fileID: 419126427}
-    levelAffectionTxt: {fileID: 1825013653}
-    upgradeLvlTxt: {fileID: 497509836}
-    buyButton: {fileID: 91512653}
-  - upgradeName: moneyPowerUp
-    price:
-    - 100
-    - 200
-    - 250
-    - 275
-    - 300
-    - 350
-    levelAffection:
-    - 0
-    - 5
-    - 6
-    - 7
-    - 8
-    - 9
-    - 10
-    upgradeLevel: 0
-    priceTxt: {fileID: 1651323385}
-    levelAffectionTxt: {fileID: 1917589510}
-    upgradeLvlTxt: {fileID: 1359755754}
-    buyButton: {fileID: 1975537771}
-  - upgradeName: pointsSpawnRate
-    price:
-    - 15
-    - 30
-    - 50
-    - 75
-    - 100
-    - 110
-    - 125
-    - 130
-    - 150
-    - 200
-    levelAffection:
-    - 10
-    - 11
-    - 12
-    - 13
-    - 14
-    - 15
-    - 16
-    - 17
-    - 18
-    - 19
-    - 20
-    upgradeLevel: 0
-    priceTxt: {fileID: 1741876104}
-    levelAffectionTxt: {fileID: 51811825}
-    upgradeLvlTxt: {fileID: 1143303035}
-    buyButton: {fileID: 1704411123}
-  - upgradeName: timeUpgrade
-    price:
-    - 30
-    - 60
-    - 90
-    - 125
-    - 150
-    - 175
-    - 225
-    - 275
-    - 350
-    - 450
-    levelAffection:
-    - 3.5
-    - 4
-    - 4.5
-    - 5
-    - 5.5
-    - 6
-    - 6.5
-    - 7
-    - 7.5
-    - 8
-    - 10
-    upgradeLevel: 0
-    priceTxt: {fileID: 1675031304}
-    levelAffectionTxt: {fileID: 1877078396}
-    upgradeLvlTxt: {fileID: 2102819228}
-    buyButton: {fileID: 1392441749}
-  - upgradeName: arrowUpgrade
-    price:
-    - 100
-    - 175
-    - 250
-    - 325
-    - 400
-    levelAffection:
-    - 0
-    - 5
-    - 10
-    - 15
-    - 30
-    - 0
-    upgradeLevel: 0
-    priceTxt: {fileID: 832233946}
-    levelAffectionTxt: {fileID: 1279321910}
-    upgradeLvlTxt: {fileID: 2132965821}
-    buyButton: {fileID: 1657810364}
-  - upgradeName: speedPowerUp
-    price:
-    - 100
-    - 200
-    - 250
-    - 275
-    - 300
-    - 350
-    levelAffection:
-    - 0
-    - 5
-    - 6
-    - 7
-    - 8
-    - 9
-    - 10
-    upgradeLevel: 0
-    priceTxt: {fileID: 2000802990}
-    levelAffectionTxt: {fileID: 1930791070}
-    upgradeLvlTxt: {fileID: 85724358}
-    buyButton: {fileID: 817400069}
-  - upgradeName: scoreMultiplierPowerUp
-    price:
-    - 100
-    - 200
-    - 250
-    - 275
-    - 300
-    - 350
-    levelAffection:
-    - 0
-    - 5
-    - 6
-    - 7
-    - 8
-    - 9
-    - 10
-    upgradeLevel: 0
-    priceTxt: {fileID: 1561444850}
-    levelAffectionTxt: {fileID: 1000987661}
-    upgradeLvlTxt: {fileID: 197572181}
-    buyButton: {fileID: 1572381603}
-  - upgradeName: pointSpawnerPowerUp
-    price:
-    - 100
-    - 200
-    - 250
-    - 275
-    - 300
-    - 350
-    levelAffection:
-    - 0
-    - 5
-    - 6
-    - 7
-    - 8
-    - 9
-    - 10
-    upgradeLevel: 0
-    priceTxt: {fileID: 863652068}
-    levelAffectionTxt: {fileID: 91633903}
-    upgradeLvlTxt: {fileID: 144403020}
-    buyButton: {fileID: 1580008170}
-  - upgradeName: timePowerUp
-    price:
-    - 100
-    - 200
-    - 250
-    - 275
-    - 300
-    - 350
-    levelAffection:
-    - 0
-    - 5
-    - 6
-    - 7
-    - 8
-    - 9
-    - 10
-    upgradeLevel: 0
-    priceTxt: {fileID: 1687456231}
-    levelAffectionTxt: {fileID: 2036454262}
-    upgradeLvlTxt: {fileID: 1014065915}
-    buyButton: {fileID: 1765575575}
---- !u!4 &466526737
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 466526735}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -38.47751, y: -159.63675, z: 9.982765}
-  m_LocalScale: {x: 0.75, y: 0.75, z: 0.75}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1146720921}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &476193948
 GameObject:
   m_ObjectHideFlags: 0
@@ -6213,14 +5908,14 @@ RectTransform:
   m_GameObject: {fileID: 614090342}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.0606601, y: 1.0606601, z: 1.0606601}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1146720921}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 1018.2338, y: 509.1169}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &614090344
@@ -6836,7 +6531,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &690028144
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7312,8 +7007,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 564872714}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.54397804}
-  m_AnchorMax: {x: 1, y: 0.9999994}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -8281,8 +7976,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 250.00003, y: 0}
+  m_SizeDelta: {x: 499.99994, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &846386441
 GameObject:
@@ -10470,6 +10165,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1097288506}
   m_CullTransparentMesh: 1
+--- !u!1 &1124595653
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1124595654}
+  m_Layer: 0
+  m_Name: ShopItems
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1124595654
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1124595653}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1735.2092, y: 475.47394, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1143303033
 GameObject:
   m_ObjectHideFlags: 0
@@ -10702,8 +10428,6 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 466526737}
-  - {fileID: 614090343}
   - {fileID: 1674166004}
   - {fileID: 690028146}
   - {fileID: 2080968442}
@@ -10734,6 +10458,7 @@ MonoBehaviour:
   moneyIndicators:
   - {fileID: 366527230}
   - {fileID: 249331337}
+  debugVersionTxt: {fileID: 1280126834}
 --- !u!1 &1161032768
 GameObject:
   m_ObjectHideFlags: 0
@@ -11326,9 +11051,9 @@ RectTransform:
   m_Father: {fileID: 730908896}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -32, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1236997627
 MonoBehaviour:
@@ -11836,6 +11561,143 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1279321908}
   m_CullTransparentMesh: 1
+--- !u!1 &1280126833
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1280126836}
+  - component: {fileID: 1280126835}
+  - component: {fileID: 1280126834}
+  m_Layer: 5
+  m_Name: DebugVersion
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!114 &1280126834
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1280126833}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: V 0.1
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 25
+  m_fontSizeBase: 25
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 1
+  m_VerticalAlignment: 1024
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &1280126835
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1280126833}
+  m_CullTransparentMesh: 1
+--- !u!224 &1280126836
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1280126833}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1674166004}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 200, y: 50}
+  m_Pivot: {x: 0, y: 0}
 --- !u!1 &1283183137
 GameObject:
   m_ObjectHideFlags: 0
@@ -13658,7 +13520,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: -10}
-  m_SizeDelta: {x: -400, y: 300}
+  m_SizeDelta: {x: -200, y: 300}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &1473814866
 MonoBehaviour:
@@ -13680,7 +13542,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 4145100776150910970, guid: 2fd30043b823bd3488bb44b0a3c6267a, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2fd30043b823bd3488bb44b0a3c6267a, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -14538,8 +14400,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 107625764}
   m_HandleRect: {fileID: 107625763}
   m_Direction: 0
-  m_Value: 0
-  m_Size: 1
+  m_Value: -0.0000002441407
+  m_Size: 0.7996303
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -15903,6 +15765,7 @@ RectTransform:
   - {fileID: 498394054}
   - {fileID: 191778005}
   - {fileID: 752784969}
+  - {fileID: 1280126836}
   m_Father: {fileID: 1146720921}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -16471,9 +16334,9 @@ RectTransform:
   m_Father: {fileID: 239498078}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: -32}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1704538543
 MonoBehaviour:
@@ -20199,7 +20062,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &2080968440
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20584,12 +20447,251 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &7191706349160646610
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3521474041415766757, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 18156.574
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521474041415766757, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 4057.6812
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521474041415766757, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 10.588321
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521474041415766757, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521474041415766757, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521474041415766757, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521474041415766757, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521474041415766757, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521474041415766757, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3521474041415766757, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4075319409190967241, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: m_Name
+      value: ShopSystem
+      objectReference: {fileID: 0}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemParent
+      value: 
+      objectReference: {fileID: 1124595653}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[0].priceTxt
+      value: 
+      objectReference: {fileID: 1452334172}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[1].priceTxt
+      value: 
+      objectReference: {fileID: 1835392688}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[2].priceTxt
+      value: 
+      objectReference: {fileID: 419126427}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[3].priceTxt
+      value: 
+      objectReference: {fileID: 1651323385}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[4].priceTxt
+      value: 
+      objectReference: {fileID: 1741876104}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[5].priceTxt
+      value: 
+      objectReference: {fileID: 1675031304}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[6].priceTxt
+      value: 
+      objectReference: {fileID: 832233946}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[7].priceTxt
+      value: 
+      objectReference: {fileID: 2000802990}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[8].priceTxt
+      value: 
+      objectReference: {fileID: 1561444850}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[9].priceTxt
+      value: 
+      objectReference: {fileID: 863652068}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[0].buyButton
+      value: 
+      objectReference: {fileID: 296285063}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[10].priceTxt
+      value: 
+      objectReference: {fileID: 1687456231}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[1].buyButton
+      value: 
+      objectReference: {fileID: 1844294864}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[2].buyButton
+      value: 
+      objectReference: {fileID: 91512653}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[3].buyButton
+      value: 
+      objectReference: {fileID: 1975537771}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[4].buyButton
+      value: 
+      objectReference: {fileID: 1704411123}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[5].buyButton
+      value: 
+      objectReference: {fileID: 1392441749}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[6].buyButton
+      value: 
+      objectReference: {fileID: 1657810364}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[7].buyButton
+      value: 
+      objectReference: {fileID: 817400069}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[8].buyButton
+      value: 
+      objectReference: {fileID: 1572381603}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[9].buyButton
+      value: 
+      objectReference: {fileID: 1580008170}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[10].buyButton
+      value: 
+      objectReference: {fileID: 1765575575}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[0].upgradeLvlTxt
+      value: 
+      objectReference: {fileID: 507043291}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[1].upgradeLvlTxt
+      value: 
+      objectReference: {fileID: 713656028}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[2].upgradeLvlTxt
+      value: 
+      objectReference: {fileID: 497509836}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[3].upgradeLvlTxt
+      value: 
+      objectReference: {fileID: 1359755754}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[4].upgradeLvlTxt
+      value: 
+      objectReference: {fileID: 1143303035}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[5].upgradeLvlTxt
+      value: 
+      objectReference: {fileID: 2102819228}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[6].upgradeLvlTxt
+      value: 
+      objectReference: {fileID: 2132965821}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[7].upgradeLvlTxt
+      value: 
+      objectReference: {fileID: 85724358}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[8].upgradeLvlTxt
+      value: 
+      objectReference: {fileID: 197572181}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[9].upgradeLvlTxt
+      value: 
+      objectReference: {fileID: 144403020}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[10].upgradeLvlTxt
+      value: 
+      objectReference: {fileID: 1014065915}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[0].levelAffectionTxt
+      value: 
+      objectReference: {fileID: 1538090887}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[1].levelAffectionTxt
+      value: 
+      objectReference: {fileID: 1986961697}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[2].levelAffectionTxt
+      value: 
+      objectReference: {fileID: 1825013653}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[3].levelAffectionTxt
+      value: 
+      objectReference: {fileID: 1917589510}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[4].levelAffectionTxt
+      value: 
+      objectReference: {fileID: 51811825}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[5].levelAffectionTxt
+      value: 
+      objectReference: {fileID: 1877078396}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[6].levelAffectionTxt
+      value: 
+      objectReference: {fileID: 1279321910}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[7].levelAffectionTxt
+      value: 
+      objectReference: {fileID: 1930791070}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[8].levelAffectionTxt
+      value: 
+      objectReference: {fileID: 1000987661}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[9].levelAffectionTxt
+      value: 
+      objectReference: {fileID: 91633903}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: shopItemsBlueprints.Array.data[10].levelAffectionTxt
+      value: 
+      objectReference: {fileID: 2036454262}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f98a71b74efe43248b91ad896746d006, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1638301353}
   - {fileID: 550793755}
+  - {fileID: 7191706349160646610}
+  - {fileID: 614090343}
   - {fileID: 1146720921}
   - {fileID: 56886696}
   - {fileID: 2143177916}
@@ -20598,3 +20700,4 @@ SceneRoots:
   - {fileID: 146764276}
   - {fileID: 1245019004}
   - {fileID: 121888365}
+  - {fileID: 1124595654}
