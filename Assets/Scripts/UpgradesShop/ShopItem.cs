@@ -8,7 +8,7 @@ public class ShopItem : MonoBehaviour
 
     public bool CanBuyUpgrade()
     {
-        return CurrencyManager.instance.GetMoneyAmount() > itemBlueprint.price[upgradeLevel];
+        return CurrencyManager.instance.GetMoneyAmount() >= itemBlueprint.price[upgradeLevel];
     }
 
     public void BuyUpgrade()

@@ -26,10 +26,17 @@ public class SaveShop : MonoBehaviour
         if(!File.Exists(path)) return null;
         string json = File.ReadAllText(path);
         string decryptedJson = Encryption.Decrypt(json);
-        Debug.Log(path.Replace("/", @"\"));
-
         ShopItemList wrapper = new ShopItemList();
-        wrapper = JsonUtility.FromJson<ShopItemList>(decryptedJson);
+        try
+        {
+            
+            wrapper = JsonUtility.FromJson<ShopItemList>(decryptedJson);    
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning($"Tried to load shop items but got an error {e}");
+            return null;
+        }
         if(wrapper == null) return null;
         return wrapper.upgradeLevels;
     }

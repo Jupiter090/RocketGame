@@ -12,6 +12,7 @@ public class ScriptReferences : MonoBehaviour
     public TimerSystem timerSystem;
     public EffectGiver effectGiver;
     public UpgradeApplier upgradeApplier;
+    public ShopSystem shopSystem;
 
     //Skins
     public string equipedSkin = "default";
@@ -44,6 +45,7 @@ public class ScriptReferences : MonoBehaviour
         timerSystem = FindAnyObjectByType<TimerSystem>();
         effectGiver = FindAnyObjectByType<EffectGiver>();
         upgradeApplier = FindAnyObjectByType<UpgradeApplier>();
+        shopSystem = FindAnyObjectByType<ShopSystem>();
         Debug.Log("Assigned scripts!");
     }
 }

@@ -44,6 +44,7 @@ public class UIManager : MonoBehaviour
 
         //This part is for when the scene is reloaded - IT'S REALLY IMPORTANT THE GAME DOESN'T WORK ON RELOAD WITHOUT THIS PART OF CODE
         ScriptReferences.instance.ReassignVars();
+        ScriptReferences.instance.shopSystem.LoadArrays();
         ScriptReferences.instance.upgradeApplier.ApplyUpgrades();
         ScriptReferences.instance.pointSpawner.FindAllPoints();
         closestPoint = FindClosestPoint(ScriptReferences.instance.pointSpawner.points);

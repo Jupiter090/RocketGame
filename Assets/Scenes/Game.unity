@@ -568,6 +568,7 @@ MonoBehaviour:
   timerSystem: {fileID: 0}
   effectGiver: {fileID: 0}
   upgradeApplier: {fileID: 0}
+  shopSystem: {fileID: 0}
   equipedSkin: default
 --- !u!4 &213252241
 Transform:
@@ -4042,7 +4043,7 @@ ParticleSystem:
       m_PreInfinity: 2
       m_PostInfinity: 2
       m_RotationOrder: 4
-  moveWithTransform: 0
+  moveWithTransform: 1
   moveWithCustomTransform: {fileID: 0}
   scalingMode: 1
   randomSeed: 0

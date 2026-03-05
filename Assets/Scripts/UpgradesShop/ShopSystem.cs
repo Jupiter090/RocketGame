@@ -10,6 +10,12 @@ public class ShopSystem : MonoBehaviour
 
     public void Start()
     {
+        if (shopItems != null) return;
+        LoadArrays();
+    }
+
+    public void LoadArrays()
+    {
         int[] itemsLevels = SaveShop.Load();
         shopItems = new ShopItem[shopItemsBlueprints.Length];
         //In case no save file was created before
