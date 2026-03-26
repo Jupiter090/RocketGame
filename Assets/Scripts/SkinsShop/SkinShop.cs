@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class SkinShop : MonoBehaviour
@@ -13,25 +14,21 @@ public class SkinShop : MonoBehaviour
 
     public void BuySkin(string skinName)
     {
-        foreach (SkinItem item in skins)
-        {
-            if(item.skinName != skinName) continue;
+        SkinItem item = Array.Find(skins, skin => skin.skinName == skinName);
+        if(item == null) return;
+        if(CurrencyManager.instance.GetMoneyAmount() <= item.skinPrice) return;
+        CurrencyManager.instance.UseMoney(item.skinPrice);
+        FindFirstObjectByType<MainMenuUI>().RefreshMoneyIndicators();
 
-            //Money part
-            if(CurrencyManager.instance.GetMoneyAmount() <= item.skinPrice) return;
-            CurrencyManager.instance.UseMoney(item.skinPrice);
-            FindFirstObjectByType<MainMenuUI>().RefreshMoneyIndicators();
+        //UI
+        item.buyButton.gameObject.SetActive(false);
+        item.equipButton.gameObject.SetActive(true);
+        item.priceTxt.gameObject.SetActive(false);
 
-            //UI
-            item.buyButton.gameObject.SetActive(false);
-            item.equipButton.gameObject.SetActive(true);
-            item.priceTxt.gameObject.SetActive(false);
+        //Technical part
+        item.isBought = true;
 
-            //Technical part
-            item.isBought = true;
-
-            SaveSkins.SaveSkinsToJson(skins, ScriptReferences.instance.equipedSkin);
-        }
+        SaveSkins.SaveSkinsToJson(skins, ScriptReferences.instance.equipedSkin);
         AudioManager.instance.PlaySound("click");
     }
 

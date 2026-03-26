@@ -173,6 +173,24 @@ MonoBehaviour:
     volume: 1
     isLoop: 0
     source: {fileID: 0}
+  - name: shoot
+    clip: {fileID: 8300000, guid: dd6e9a38dbac67442bd22162d0f3ade6, type: 3}
+    pitch: 1
+    volume: 1
+    isLoop: 0
+    source: {fileID: 0}
+  - name: hit
+    clip: {fileID: 8300000, guid: 04d7b05b33926a24880359f3d088cb35, type: 3}
+    pitch: 1
+    volume: 1
+    isLoop: 0
+    source: {fileID: 0}
+  - name: enemyDie
+    clip: {fileID: 8300000, guid: 1e3d9e0f54246c845a4be11f81d24204, type: 3}
+    pitch: 1
+    volume: 1
+    isLoop: 0
+    source: {fileID: 0}
 --- !u!4 &50004505
 Transform:
   m_ObjectHideFlags: 0
@@ -1250,6 +1268,8 @@ MonoBehaviour:
   timerSystem: {fileID: 0}
   effectGiver: {fileID: 0}
   upgradeApplier: {fileID: 0}
+  shopSystem: {fileID: 0}
+  healthManager: {fileID: 0}
   equipedSkin: default
 --- !u!4 &146764276
 Transform:

@@ -12,8 +12,9 @@ GameObject:
   - component: {fileID: 8305809689899327034}
   - component: {fileID: 5269052863396132777}
   - component: {fileID: 4525985254163126423}
+  - component: {fileID: 4140252427721989531}
   m_Layer: 0
-  m_Name: ArrowUpgrade
+  m_Name: PointSpawnPowerUp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -84,7 +85,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 0.5409476, g: 0.03137256, b: 0.99215686, a: 1}
+  m_Color: {r: 0.07816674, g: 0.03137256, b: 0.99215686, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -152,3 +153,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ponitPoofGO: {fileID: 1705060185788475781, guid: dc3a0c84067623f418d81cc1f2bdf833, type: 3}
+--- !u!114 &4140252427721989531
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8763281981046679100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6e6b4ef5d69a334a836a96b0cce823a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PowerUp

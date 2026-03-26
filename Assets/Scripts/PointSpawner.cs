@@ -6,15 +6,22 @@ using UnityEngine.SocialPlatforms.Impl;
 public class PointSpawner : MonoBehaviour
 {
 
+    
     //Point/effects prefabs
     [SerializeField] private GameObject point;
+    /*
     [SerializeField] private GameObject speedEffect;
     [SerializeField] private GameObject timePowerUp;
     [SerializeField] private GameObject scoreMultiplier;
     [SerializeField] private GameObject pointSpawnPowerUp;
     [SerializeField] private GameObject moneyPowerUp;
     [SerializeField] private GameObject arrowUpgrade;
+    [SerializeField] private GameObject regenPowerUp;
+    */
     private GameObject player;
+    
+    [SerializeField]
+    private List<PowerUp> powerUps;
 
     //Just for organisation in unity hierarchy
     [SerializeField] private GameObject pointsEmpty;
@@ -22,20 +29,25 @@ public class PointSpawner : MonoBehaviour
 
     //List of every point/effect
     public List<GameObject> points;
-    public List<GameObject> speedEffects;
-    public List<GameObject> timePowerUps;
-    public List<GameObject> scoreMultipliers;
-    public List<GameObject> pointSpawnPowerUps;
-    public List<GameObject> moneyPowerUps;
-    public List<GameObject> arrowUpgrades;
+    private List<GameObject> speedEffects;
+    private List<GameObject> timePowerUps;
+    private List<GameObject> scoreMultipliers;
+    private List<GameObject> pointSpawnPowerUps;
+    private List<GameObject> moneyPowerUps;
+    private List<GameObject> arrowUpgrades;
+    public List<GameObject> regenPowerUps;
 
+    /*
     //Upgrades
     public int moneyPowerUpAmount;
     public int speedPowerUpAmount;
     public int scoreMultiplierPowerUpAmount;
     public int pointSpawnerPowerUpAmount;
     public int timePowerUpAmount;
+    public int regenPowerUpAmount;
+    */
     public int pointsAmount;
+    
 
     void Start()
     {
@@ -96,6 +108,9 @@ public class PointSpawner : MonoBehaviour
                 case "ArrowUpgrade":
                     arrowUpgrades.Add(GO);
                     break;
+                case "RegenPowerUp":
+                    regenPowerUps.Add(GO);
+                    break;
                 default:
                     break;
             }
@@ -110,12 +125,15 @@ public class PointSpawner : MonoBehaviour
     public void SpawnEverything()
     {
         SpawnPoints(pointsAmount);
+        /*
         SpawnEffects(speedEffect, speedPowerUpAmount, 150, 150);
         SpawnEffects(timePowerUp, timePowerUpAmount, 150, 150);
         SpawnEffects(scoreMultiplier, scoreMultiplierPowerUpAmount, 150, 150);
         SpawnEffects(pointSpawnPowerUp, pointSpawnerPowerUpAmount, 150, 150);
         SpawnEffects(moneyPowerUp, moneyPowerUpAmount, 150, 150);
+        SpawnEffects(regenPowerUp, regenPowerUpAmount, 150, 150);
         if(ScriptReferences.instance.effectGiver.timeArrowUpgradeBought != 0) SpawnEffects(arrowUpgrade, 5, 125, 125);
+        */
     }
 
     #endregion
@@ -132,6 +150,7 @@ public class PointSpawner : MonoBehaviour
 
         ScriptReferences.instance.uiManager.closestPoint = ScriptReferences.instance.uiManager.FindClosestPoint(points);
     }
+    /*
 
     //Removes that point from the list of all points with that effect
     public void RemoveEffect(GameObject point, string effect)
@@ -166,6 +185,7 @@ public class PointSpawner : MonoBehaviour
                 break;
         }
     }
+    */
 
     public void FindAllPoints()
     {

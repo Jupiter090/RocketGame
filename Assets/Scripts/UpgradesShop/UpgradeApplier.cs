@@ -10,6 +10,7 @@ public class UpgradeApplier : MonoBehaviour
         upgrades = FindAnyObjectByType<ShopSystem>().shopItems;
         if(upgrades == null) return;
 
+        /*
         foreach(var item in upgrades)
         {
             switch (item.itemBlueprint.upgradeName)
@@ -21,7 +22,7 @@ public class UpgradeApplier : MonoBehaviour
                     ScriptReferences.instance.touchControl.speedMultiplier = item.itemBlueprint.levelAffection[item.upgradeLevel];
                     break;
                 case "moneyMultiplier":
-                    ScriptReferences.instance.timerSystem.moneyMultiplier = item.itemBlueprint.levelAffection[item.upgradeLevel];
+                    ScriptReferences.instance.uiManager.moneyMultiplier = item.itemBlueprint.levelAffection[item.upgradeLevel];
                     break;
                 case "moneyPowerUp":
                     ScriptReferences.instance.pointSpawner.moneyPowerUpAmount = (int)item.itemBlueprint.levelAffection[item.upgradeLevel];
@@ -55,6 +56,7 @@ public class UpgradeApplier : MonoBehaviour
 
             }
         }
+        */
         ScriptReferences.instance.pointSpawner.SpawnEverything();
     }
 

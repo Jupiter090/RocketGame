@@ -13,6 +13,7 @@ public class ScriptReferences : MonoBehaviour
     public EffectGiver effectGiver;
     public UpgradeApplier upgradeApplier;
     public ShopSystem shopSystem;
+    public HealthManager healthManager;
 
     //Skins
     public string equipedSkin = "default";
@@ -46,6 +47,7 @@ public class ScriptReferences : MonoBehaviour
         effectGiver = FindAnyObjectByType<EffectGiver>();
         upgradeApplier = FindAnyObjectByType<UpgradeApplier>();
         shopSystem = FindAnyObjectByType<ShopSystem>();
+        healthManager = FindAnyObjectByType<HealthManager>();
         Debug.Log("Assigned scripts!");
     }
 }

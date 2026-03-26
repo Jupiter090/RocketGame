@@ -1,3 +1,4 @@
+using System;
 using System.Runtime.InteropServices;
 using TMPro;
 using UnityEngine;
@@ -33,10 +34,7 @@ public class MainMenuUI : MonoBehaviour
 
     public void RefreshMoneyIndicators()
     {
-        foreach(TMP_Text txt in moneyIndicators)
-        {
-            txt.text = $"{CurrencyManager.instance.GetMoneyAmount()}<sprite=0>";
-        }
+        Array.ForEach(moneyIndicators, txt => txt.text = $"{CurrencyManager.instance.GetMoneyAmount()}<sprite=0>");
     }
 
     #region Menus
@@ -62,10 +60,7 @@ public class MainMenuUI : MonoBehaviour
     }
     public void BackToMainMenu()
     {
-        foreach(GameObject menu in menus)
-        {
-            menu.SetActive(false);
-        }
+        Array.ForEach(menus, menu => menu.SetActive(false));
         menus[0].SetActive(true);
         activeMenu = menus[0];
 

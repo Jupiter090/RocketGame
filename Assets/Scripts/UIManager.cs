@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.Collections;
+using System.Linq;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class UIManager : MonoBehaviour
 {
@@ -24,6 +26,8 @@ public class UIManager : MonoBehaviour
     float t = 0.0f;
 
     //Show message
+    [Space]
+    [Header("Message")]
     private string message;
     private float messageTime;
     private bool showMessage;
@@ -31,7 +35,48 @@ public class UIManager : MonoBehaviour
     [SerializeField] private TMP_Text messageBox;
 
     //Arrow
+    [Space]
+    [Header("Arrow")]
     [SerializeField] public GameObject arrow;
+
+    //Fail screen
+    [Space]
+    [Header("Fail screen")]
+    public GameObject failScreenOverlay;
+    public float moneyMultiplier = 1f;
+
+    //Health bar
+    [Space]
+    [Header("Health bar")]
+    [SerializeField] private GameObject healthIndicator;
+    private RectTransform healthIndicatorTransform;
+    [SerializeField] private GameObject healthPanel;
+    private bool changeHealthIndicator;
+    private float healthIndicatorScale;
+    [SerializeField] private float healthIndicatorChangeSpeed = 0.5f;
+    [SerializeField] GameObject hitIndicator;
+    RectTransform hitIndicatorTransform;
+    Image hitIndicatorImg;
+    [SerializeField] [Range(1f, 10f)]float hitIndicatorSpeed = 2f;
+    public enum DamageOrRegen{
+        Damage,
+        Regen
+    }
+    Dictionary<DamageOrRegen, Color> healthChangeTypeToColor = new Dictionary<DamageOrRegen, Color>(){
+        {DamageOrRegen.Damage, new Color(204f/255f, 51f/255f, 51f/255f)},
+        {DamageOrRegen.Regen, new Color(57f/255f, 255f/255f, 51f/255f)}
+    };
+
+    //Shooting
+    [Space]
+    [Header("Shooting")]
+    [SerializeField]
+    Button shootBtn;
+    [SerializeField]
+    GameObject loadingImgGO;
+    bool isShootingOnTimeOut;
+    float shootingDisabledFor = 1f;
+    float shootingTimeOut = 0f;
 
     void Start()
     {
@@ -50,6 +95,10 @@ public class UIManager : MonoBehaviour
         closestPoint = FindClosestPoint(ScriptReferences.instance.pointSpawner.points);
 
         showPlusSecondsIndicator = false;
+
+        healthIndicatorTransform = healthIndicator.GetComponent<RectTransform>();
+        hitIndicatorTransform = hitIndicator.GetComponent<RectTransform>();
+        hitIndicatorImg = hitIndicator.GetComponent<Image>();
         }
 
     void Update()
@@ -58,12 +107,14 @@ public class UIManager : MonoBehaviour
         ShowPlusSecondsText();
         ShowMessageOnScreen();
         RotateArrow();
+        ChangeHealthIndicatorSize();
+        ShootingTimeOut();
     }
     #region Score
     //Adds score
-    public void AddScore()
+    public void AddScore(int amount)
     {
-        score += 1 * scoreMultiplier;
+        score += amount * scoreMultiplier;
         scoreTxt.text = $"Score: {score}";
     }
     #endregion
@@ -77,20 +128,7 @@ public class UIManager : MonoBehaviour
     /// <returns></returns>
     public GameObject FindClosestPoint(List<GameObject> points)
     {
-        float smallestDistance = Vector2.Distance(points[0].transform.position, player.transform.position);
-        GameObject closestPoint = points[0];
-
-        for (int i = 1; i < points.Count; i++)
-        {
-            float currentDistance = Vector2.Distance(points[i].transform.position, player.transform.position);
-
-            if (currentDistance < smallestDistance)
-            {
-                smallestDistance = currentDistance;
-                closestPoint = points[i];
-            }
-        }
-        return closestPoint;
+        return points.OrderBy(p => Vector2.Distance(p.transform.position, player.transform.position)).First();
     }
 
     /// <summary>
@@ -211,5 +249,105 @@ public class UIManager : MonoBehaviour
         float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
         arrow.transform.rotation = Quaternion.Euler(0, 0, angle);
     }
+
+    public void UpdateHealthBarStatus()
+    {
+        float health = ScriptReferences.instance.healthManager.health;
+        float maxHealth = ScriptReferences.instance.healthManager.maxHealth;
+        healthPanel.SetActive(health != maxHealth);
+        
+        healthIndicatorScale = health / maxHealth;
+        changeHealthIndicator = true;
+    }
+
+    public void ChangeHealthIndicatorSize()
+    {
+        if(!changeHealthIndicator) return;
+
+        float nextY = Mathf.MoveTowards(healthIndicatorTransform.localScale.y, healthIndicatorScale, Time.deltaTime * healthIndicatorChangeSpeed);
+        healthIndicatorTransform.localScale = new Vector3(healthIndicatorTransform.localScale.x, nextY, healthIndicatorTransform.localScale.z);
+
+        changeHealthIndicator = !Mathf.Approximately(nextY, healthIndicatorScale);
+    }
+
+    public IEnumerator IndicateToPlayer(DamageOrRegen healtChangeType)
+    {
+        hitIndicatorImg.color = healthChangeTypeToColor[healtChangeType];
+        //The 1.25f value is value which is the size of the indicator which will be visible enough to the player
+        while(hitIndicatorTransform.localScale.x > 1.25f)
+        {
+            float scale = Mathf.MoveTowards(hitIndicatorTransform.localScale.x, 1.25f, Time.deltaTime * hitIndicatorSpeed);
+            hitIndicatorTransform.localScale = new Vector2(scale, scale);
+            yield return null;
+        }
+        yield return new WaitForSeconds(0.1f);
+        //The 1.75f value is value which is the size of the indicator which will not be visible enough to the player
+        while(hitIndicatorTransform.localScale.x < 1.75)
+        {
+            float scale = Mathf.MoveTowards(hitIndicatorTransform.localScale.x, 1.75f, Time.deltaTime * hitIndicatorSpeed);
+            hitIndicatorTransform.localScale = new Vector2(scale, scale);
+            yield return null;
+        }
+        yield break;
+    }
     #endregion
+
+    #region Shooting
+
+    public void OnShootButtonClick()
+    {
+        player.GetComponent<ShootingLogic>().Shoot();
+        isShootingOnTimeOut = true;
+        shootBtn.enabled = false;
+        loadingImgGO.GetComponent<RectTransform>().localScale = Vector2.zero;
+
+        AudioManager.instance.PlaySound("shoot");
+    }
+
+    public void OnShootButtonPressed()
+    {
+        TouchControl.buttonPressed = true;
+    }
+    public void OnShootButtonUnpressed()
+    {
+        TouchControl.buttonPressed = false;
+    }
+
+    void ShootingTimeOut()
+    {
+        if(!isShootingOnTimeOut) return;
+        //Once the time elapse
+        if(shootingTimeOut >= shootingDisabledFor)
+        {
+            isShootingOnTimeOut = false;
+            shootBtn.enabled = true;
+            shootingTimeOut = 0f;
+            return;
+        }
+        float size = Mathf.Lerp(0, 1, shootingTimeOut/shootingDisabledFor);
+        loadingImgGO.GetComponent<RectTransform>().localScale = new Vector2(size, size);
+        shootingTimeOut += Time.deltaTime;
+    }
+
+    #endregion
+
+    #region  Game Over Logic
+
+    public void GameOver()
+    {
+        //Shows player fail screen
+        ScriptReferences.instance.uiManager.SetOverlayActive(failScreenOverlay);
+        TMP_Text scoreTxt = failScreenOverlay.transform.GetChild(1).GetComponent<TMP_Text>();
+        scoreTxt.text = $"Score: {ScriptReferences.instance.uiManager.score}";
+        //Stops player from moving the rocket to differnt direction
+        TouchControl.hasEnded = true;
+        //Stops playing rocket's sound
+        AudioManager.instance.StopSound("rocketExhaust");
+        //Adds money to player based on the score
+        float money = MathF.Round(ScriptReferences.instance.uiManager.score * moneyMultiplier);
+        CurrencyManager.instance.AddMoney(money);
+    }
+
+    #endregion
+
 }

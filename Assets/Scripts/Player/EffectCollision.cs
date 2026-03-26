@@ -7,6 +7,8 @@ public class EffectCollision : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D collision)
     {
+        if(!collision.gameObject.CompareTag("Player")) return;
+
         //Plays 'poof' particles
         GameObject GO =Instantiate(ponitPoofGO);
         GO.transform.position = new Vector3(transform.position.x, transform.position.y, -10);
@@ -39,9 +41,12 @@ public class EffectCollision : MonoBehaviour
                 Debug.Log(transform.gameObject.name);
                 break;
         }
+        /*
         ScriptReferences.instance.pointSpawner.RemoveEffect(gameObject, transform.gameObject.name.Replace("(Clone)", ""));
+        */
         AudioManager.instance.PlaySound("effectPickUp");
 
+        Destroy(GO, 2f);
         Destroy(gameObject);
     }
 }

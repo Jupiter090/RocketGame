@@ -8,8 +8,9 @@ public class PointsCollision : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D collision)
     {
+        if(!collision.gameObject.CompareTag("Player")) return;
         //Adds score
-        ScriptReferences.instance.uiManager.AddScore();
+        ScriptReferences.instance.uiManager.AddScore(1);
 
         //Plays 'poof' particles
         GameObject GO = Instantiate(pointPoofGO);
@@ -26,6 +27,7 @@ public class PointsCollision : MonoBehaviour
         //Plays sound
         AudioManager.instance.PlaySound("positive1");
 
+        Destroy(GO, 2f);    
         Destroy(gameObject);
     }
 }

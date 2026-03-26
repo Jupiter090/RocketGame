@@ -1,11 +1,14 @@
 using System;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class TouchControl : MonoBehaviour
 {
     public GameObject centre;
     public GameObject touchDot;
     public GameObject joyStick;
+    [SerializeField]
+    private GameObject shootBtn;
 
     private GameObject player;
     private Rigidbody2D playerController;
@@ -15,11 +18,12 @@ public class TouchControl : MonoBehaviour
     [Range(1f, 100f)]
     [SerializeField] private float speed = 1f;
     public float speedMultiplier;
-    public ParticleSystem wooshParticles;
+    public static ParticleSystem wooshParticles;
 
     private bool isFirstTouch = true;
     private bool playedSound = false;
     public static bool hasEnded;
+    public static bool buttonPressed = false;
 
     void Start()
     {
@@ -61,7 +65,7 @@ public class TouchControl : MonoBehaviour
         if (centre.transform.position.x > touchDot.transform.position.x) moveX = -moveX;
         if (centre.transform.position.y > touchDot.transform.position.y) moveY = -moveY;
 
-        playerController.linearVelocity = new Vector2(moveX, moveY) * speed * speedMultiplier * Time.deltaTime;
+        playerController.linearVelocity = new Vector2(moveX, moveY) * speed * speedMultiplier * Time.fixedDeltaTime;
 
         //Rotates player based on which directions it's moving
         if(moveX != 0 || moveY != 0)
@@ -94,6 +98,22 @@ public class TouchControl : MonoBehaviour
         {
             ScriptReferences.instance.timerSystem.StartTimer();
             isFirstTouch = false;
+        }
+
+        //If the player press on the shoot button, the game register joystick
+        if((buttonPressed && Input.touchCount <= 1) || Vector2.Distance(joyStick.transform.position, shootBtn.transform.position) <= 500)
+        {
+            touchDot.GetComponent<RectTransform>().anchoredPosition = new Vector3(0f, 0f, 0f);
+            joyStick.SetActive(false);
+
+            //Disables particles behind player, if player isn't touching the screen
+            if (wooshParticles.isPlaying) wooshParticles.Stop();
+            if (playedSound)
+            {
+                AudioManager.instance.StopSound("rocketExhaust");
+                playedSound = false;
+            }
+            return;
         }
 
         //Sets the touchDot to touch position

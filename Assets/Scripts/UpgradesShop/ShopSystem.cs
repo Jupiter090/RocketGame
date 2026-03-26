@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using UnityEngine;
 
@@ -37,20 +38,18 @@ public class ShopSystem : MonoBehaviour
 
     public void BuyItem(string itemName)
     {
-
-        foreach(var item in shopItems)
-        {
-            if(item.itemBlueprint.upgradeName != itemName) continue;
-            if(!item.CanBuyUpgrade()) return;
-
-            item.BuyUpgrade();
-
-            SaveShop.Save(shopItems);
-            AudioManager.instance.PlaySound("click");
-            return;  
+        var item = Array.Find(shopItems, i => i.itemBlueprint.upgradeName == itemName);
+        if(item == null)
+        { 
+            Debug.Log($"Couldn't find any upgrades named {itemName}!");
+            return;
         }
+        if(!item.CanBuyUpgrade()) return;
+        item.BuyUpgrade();
+        SaveShop.Save(shopItems);
+        AudioManager.instance.PlaySound("click");
 
-        Debug.Log($"Couldn't find any upgrades named {itemName}!");
+        
     }
 
     public void LoadItems(int[] itemLevels)
