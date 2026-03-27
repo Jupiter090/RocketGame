@@ -75,6 +75,7 @@ MonoBehaviour:
     levelAffectionTxt: {fileID: 0}
     upgradeLvlTxt: {fileID: 0}
     buyButton: {fileID: 0}
+    upgrade: {fileID: 6625617379241329080, guid: 8e8db62f3d14bbe41bf83aefa3e230a0, type: 3}
   - upgradeName: speedMultiplier
     price:
     - 20
@@ -99,6 +100,7 @@ MonoBehaviour:
     levelAffectionTxt: {fileID: 0}
     upgradeLvlTxt: {fileID: 0}
     buyButton: {fileID: 0}
+    upgrade: {fileID: 5198033227174990679, guid: a92e19b4dc914c04fa4126808da5fb37, type: 3}
   - upgradeName: moneyMultiplier
     price:
     - 10
@@ -137,6 +139,7 @@ MonoBehaviour:
     levelAffectionTxt: {fileID: 0}
     upgradeLvlTxt: {fileID: 0}
     buyButton: {fileID: 0}
+    upgrade: {fileID: 5619445587829294685, guid: bba7db0d272b9eb46a4783aaded5120e, type: 3}
   - upgradeName: moneyPowerUp
     price:
     - 100
@@ -159,6 +162,7 @@ MonoBehaviour:
     levelAffectionTxt: {fileID: 0}
     upgradeLvlTxt: {fileID: 0}
     buyButton: {fileID: 0}
+    upgrade: {fileID: 8831033650176778938, guid: ba054008dcea22049a8fc4db40d4b45f, type: 3}
   - upgradeName: pointsSpawnRate
     price:
     - 15
@@ -189,6 +193,7 @@ MonoBehaviour:
     levelAffectionTxt: {fileID: 0}
     upgradeLvlTxt: {fileID: 0}
     buyButton: {fileID: 0}
+    upgrade: {fileID: 8600469916118094792, guid: 1df685651aea63748af214020272d1a3, type: 3}
   - upgradeName: timeUpgrade
     price:
     - 30
@@ -219,6 +224,7 @@ MonoBehaviour:
     levelAffectionTxt: {fileID: 0}
     upgradeLvlTxt: {fileID: 0}
     buyButton: {fileID: 0}
+    upgrade: {fileID: 8512513786176411724, guid: aaf23b8dd5176c149bc9457b9ab958c9, type: 3}
   - upgradeName: arrowUpgrade
     price:
     - 100
@@ -239,6 +245,7 @@ MonoBehaviour:
     levelAffectionTxt: {fileID: 0}
     upgradeLvlTxt: {fileID: 0}
     buyButton: {fileID: 0}
+    upgrade: {fileID: -4469389395224291666, guid: 4d94288ec0fa36444abdd451d3de3d07, type: 3}
   - upgradeName: speedPowerUp
     price:
     - 100
@@ -261,6 +268,7 @@ MonoBehaviour:
     levelAffectionTxt: {fileID: 0}
     upgradeLvlTxt: {fileID: 0}
     buyButton: {fileID: 0}
+    upgrade: {fileID: 2579273825544268606, guid: e8cd39adc1d90ca4cbd019eaceec83f1, type: 3}
   - upgradeName: scoreMultiplierPowerUp
     price:
     - 100
@@ -283,6 +291,7 @@ MonoBehaviour:
     levelAffectionTxt: {fileID: 0}
     upgradeLvlTxt: {fileID: 0}
     buyButton: {fileID: 0}
+    upgrade: {fileID: 2469095874230888740, guid: e6255f8c5fdae704e999af6040a91acc, type: 3}
   - upgradeName: pointSpawnerPowerUp
     price:
     - 100
@@ -305,6 +314,7 @@ MonoBehaviour:
     levelAffectionTxt: {fileID: 0}
     upgradeLvlTxt: {fileID: 0}
     buyButton: {fileID: 0}
+    upgrade: {fileID: 2356428700163266700, guid: 38a47f943c336b146b751732f3627e30, type: 3}
   - upgradeName: timePowerUp
     price:
     - 100
@@ -327,6 +337,56 @@ MonoBehaviour:
     levelAffectionTxt: {fileID: 0}
     upgradeLvlTxt: {fileID: 0}
     buyButton: {fileID: 0}
-  shopItemBlueprintsPrefab: {fileID: 120355615877801150, guid: 7939be587a21e7f4eaaa8d21c0aa6b7e, type: 3}
+    upgrade: {fileID: 3255101271391116087, guid: 969a14f889716f1409c32e331079a16f, type: 3}
+  - upgradeName: regenPowerUp
+    price:
+    - 100
+    - 200
+    - 250
+    - 275
+    - 300
+    - 350
+    levelAffection:
+    - 5
+    - 6
+    - 7
+    - 8
+    - 10
+    - 12
+    - 15
+    maxUpgradeLevel: 6
+    upgradeDescriptionTxt: 'Spawn rate: [LEVEL]'
+    priceTxt: {fileID: 0}
+    levelAffectionTxt: {fileID: 0}
+    upgradeLvlTxt: {fileID: 0}
+    buyButton: {fileID: 0}
+    upgrade: {fileID: 7346135792868322944, guid: bfaffc0589233bd40a399a91a5ab6dd5, type: 3}
+  - upgradeName: regenUpgrade
+    price:
+    - 100
+    - 125
+    - 150
+    - 175
+    - 225
+    - 275
+    - 325
+    - 400
+    levelAffection:
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    maxUpgradeLevel: 8
+    upgradeDescriptionTxt: 'HP regenerated: [LEVEL]'
+    priceTxt: {fileID: 0}
+    levelAffectionTxt: {fileID: 0}
+    upgradeLvlTxt: {fileID: 0}
+    buyButton: {fileID: 0}
+    upgrade: {fileID: 425593754281600126, guid: 7c32b44546d6efe4788cdee7daa0c363, type: 3}
   shopItems: []
   shopItemParent: {fileID: 0}

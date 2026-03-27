@@ -23,6 +23,6 @@ public class ShopItemBlueprint
     public TMP_Text upgradeLvlTxt;
     public Button buyButton;
 
-
+    public Upgrade upgrade;
    
 }

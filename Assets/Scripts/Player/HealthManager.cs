@@ -28,5 +28,6 @@ public class HealthManager : MonoBehaviour
         //Makes sure that health doesn't surpass maxHealth
         health += health + amount <= maxHealth ? amount : maxHealth - health;
         ScriptReferences.instance.uiManager.UpdateHealthBarStatus();
+        StartCoroutine(ScriptReferences.instance.uiManager.IndicateToPlayer(UIManager.DamageOrRegen.Regen));
     }
 }

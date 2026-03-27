@@ -9,8 +9,10 @@ public class SaveShop : MonoBehaviour
         string path = Application.persistentDataPath + "/shopData.data";
 
         //Wrapper because need the class to be serializable
-        ShopItemList wrapper = new ShopItemList();
-        wrapper.shopItemsList = shopItems;
+        ShopItemList wrapper = new ShopItemList
+        {
+            shopItemsList = shopItems
+        };
         wrapper.SaveData();
 
         string json = JsonUtility.ToJson(wrapper, true);

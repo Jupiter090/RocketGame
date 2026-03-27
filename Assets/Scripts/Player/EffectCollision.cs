@@ -1,9 +1,17 @@
 using Unity.VisualScripting;
 using UnityEngine;
 
+[RequireComponent(typeof(PowerUp))]
 public class EffectCollision : MonoBehaviour
 {
-    public GameObject ponitPoofGO;
+    [SerializeField]private GameObject ponitPoofGO;
+
+    private PowerUp powerUp;
+
+    private void Start()
+    {
+        powerUp = GetComponent<PowerUp>();
+    }
 
     void OnTriggerEnter2D(Collider2D collision)
     {
@@ -15,37 +23,11 @@ public class EffectCollision : MonoBehaviour
         ParticleSystem PS = GO.GetComponent<ParticleSystem>();
         PS.Play();
 
-        switch (transform.gameObject.name.Replace("(Clone)", ""))
-        {
-            case "SpeedEffect":
-                //Puts speed effect on player for 5 seconds
-                ScriptReferences.instance.effectGiver.GivePlayerSpeedEffect(5f);
-                break;
-            case "TimePowerUp":
-                ScriptReferences.instance.effectGiver.TimePowerUp();
-                break;
-            case "ScoreMultiplier":
-                ScriptReferences.instance.effectGiver.GivePlayerScoreMultiplier(15f);
-                break;
-            case "PointSpawnPowerUp":
-                ScriptReferences.instance.effectGiver.ApplySpawnPointPU();
-                break;
-            case "MoneyPowerUp":
-                ScriptReferences.instance.effectGiver.ApplyMoneyPU();
-                break;
-            case "ArrowUpgrade":
-                ScriptReferences.instance.effectGiver.ApplyArrowUpgrade();
-                break;
-            default:
-                Debug.Log("Tried to give an effect but there wasn't any effect found with this name!", transform.gameObject);
-                Debug.Log(transform.gameObject.name);
-                break;
-        }
-        /*
-        ScriptReferences.instance.pointSpawner.RemoveEffect(gameObject, transform.gameObject.name.Replace("(Clone)", ""));
-        */
+        powerUp.ApplyPowerUp();
+        
+        ScriptReferences.instance.pointSpawner.RemoveEffect(gameObject, powerUp);
+        
         AudioManager.instance.PlaySound("effectPickUp");
-
         Destroy(GO, 2f);
         Destroy(gameObject);
     }

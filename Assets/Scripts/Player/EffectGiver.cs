@@ -6,227 +6,158 @@ using UnityEngine.UI;
 
 public class EffectGiver : MonoBehaviour
 {
+    private bool isArrowPowerUpActive = false;
+    private bool isSpeedPowerUpActive = false;
+    private bool isScoreMultiplierPowerUpActive = false;
 
-    #region Speed Effect
-    private bool isSpeedEffActive = false;
-    private float speedEffTime = 0.0f;
-    [SerializeField] private GameObject speedEffPanel;
-    private RectTransform speedEffPanelTransform;
-    [SerializeField] private Image speedEffProgressBar;
-    //Time that has passed since the timer has started
-    private float t = 0f;
-    //UI
-    private int speedEffIndex = 0;
+    [SerializeField] private GameObject arrowPowerUpPanel;
+    [SerializeField] private GameObject speedPowerUpPanel;
+    [SerializeField] private GameObject scoreMultiplierPowerUpPanel;
 
-    public void GivePlayerSpeedEffect(float time)
+    private RectTransform arrowPowerUpPanelTransform;
+    private RectTransform speedPowerUpPanelTransform;
+    private RectTransform scoreMultiplierPowerUpPanelTransform;
+
+    [SerializeField] private Image arrowPowerUpProgressBar;
+    [SerializeField] private Image speedPowerUpProgressBar;
+    [SerializeField] private Image scoreMultiplierPowerUpProgressBar;
+
+    private int arrowPowerUpIndex = 0;
+    private int speedPowerUpIndex = 0;
+    private int scoreMultiplierPowerUpIndex = 0;
+
+    //Times based on how long the effect will last
+    public float arrowPowerUpTime;
+    public float speedPowerUpTime;
+    public float scoreMultiplierPowerUpTime;
+
+    private float arrowPowerUpTimeElapsed = 0f;
+    private float speedPowerUpTimeElapsed = 0f;
+    private float scoreMultiplierPowerUpTimeElapsed = 0f;
+
+    private void Start()
     {
-        if (isSpeedEffActive)
-        {
-            t = 0;
-            return;
-        }
+        arrowPowerUpPanelTransform = arrowPowerUpPanel.GetComponent<RectTransform>();
+        speedPowerUpPanelTransform = speedPowerUpPanel.GetComponent<RectTransform>();
+        scoreMultiplierPowerUpPanelTransform = scoreMultiplierPowerUpPanel.GetComponent<RectTransform>();
+    }
 
-        //Activates speed effect
-        isSpeedEffActive = true;
-        speedEffTime = time;
-        ScriptReferences.instance.touchControl.speedMultiplier *= 2;
+    private void Update()
+    {
+        RunArrowPowerUp();
+        RunScoreMultiplierPowerUp();
+        RunSpeedPowerUp();
+    }
+
+    public void ActivateArrowPowerUp()
+    {
+        //Init
+        isArrowPowerUpActive = true;
+        arrowPowerUpTimeElapsed = 0f;
+
+        //Logic
+        ScriptReferences.instance.uiManager.arrow.SetActive(true);
 
         //UI
-        speedEffPanel.SetActive(true);
-        if(isScoreMultiActive) speedEffPanelTransform.anchoredPosition = new Vector3(speedEffPanelTransform.anchoredPosition.x, speedEffPanelTransform.anchoredPosition.y + 175);
-        speedEffProgressBar.fillAmount = 1;
-        //This is the algorithm that moves all of the other panels above this one
-        scoreMultiIndex += !isScoreMultiActive ? 1 : 0;
-        arrowUpgradeIndex += !isArrowUpgradeActive ? 1 : 0;
+        arrowPowerUpPanel.SetActive(true);
+        arrowPowerUpIndex += isSpeedPowerUpActive ? 1 : 0;
+        arrowPowerUpIndex += isScoreMultiplierPowerUpActive ? 1 : 0;
     }
-
-    //Runs until the time of the speed effect is up
-    private void RunSpeedEffect()
+    public void ActivateSpeedPowerUp()
     {
-        if (!isSpeedEffActive) return;
-        if (t <= speedEffTime)
-        {
-            t += Time.deltaTime;
-            //UI
-            speedEffProgressBar.fillAmount = 1 - t / speedEffTime;
+        //Init
+        isSpeedPowerUpActive = true;
+        speedPowerUpTimeElapsed = 0f;
 
-            //Moves this panel based on in which order it was shown
-            speedEffPanelTransform.anchoredPosition = new Vector3(speedEffPanelTransform.anchoredPosition.x, 100 + 175 * speedEffIndex);
-        }
-        else
-        {
-            t = 0;
-            ScriptReferences.instance.touchControl.speedMultiplier /= 2;
-            isSpeedEffActive = false;
-            //UI
-            speedEffPanel.SetActive(false);
-            if(isScoreMultiActive && scoreMultiIndex !=0 && !(scoreMultiIndex-1==arrowUpgradeIndex && arrowUpgradeIndex==0 && isArrowUpgradeActive)) scoreMultiIndex--;
-            if(isArrowUpgradeActive && arrowUpgradeIndex !=0 && !(arrowUpgradeIndex-1==scoreMultiIndex && scoreMultiIndex==0 && isScoreMultiActive)) arrowUpgradeIndex--;
-        }
+        //Logic
+        ScriptReferences.instance.touchControl.speedMultiplier *= 2;
+        
+        //UI
+        speedPowerUpPanel.SetActive(true);
+        scoreMultiplierPowerUpIndex += isScoreMultiplierPowerUpActive ? 1 : 0;
+        scoreMultiplierPowerUpIndex += isArrowPowerUpActive ? 1 : 0;
     }
-
-    #endregion
-
-    #region Time Power Up
-
-    public void TimePowerUp()
+    public void ActivateScoreMultiplierPowerUp()
     {
-        ScriptReferences.instance.timerSystem.AddTime(10f);
-        ScriptReferences.instance.uiManager.SetPlusSecondsTextVis(0.5f, 10f);
-    }
+        //Init
+        isScoreMultiplierPowerUpActive = true;
+        scoreMultiplierPowerUpTimeElapsed = 0f;
 
-    #endregion
-
-    #region Score Multiplier
-    private bool isScoreMultiActive = false;
-    private float scoreMultiTime = 0.0f;
-    [SerializeField] private GameObject scoreMultiPanel;
-    private RectTransform scoreMultiPanelTransform;
-    [SerializeField] private Image scoreMultiProgressBar;
-    //Time that has passed since the timer has started
-    private float t2 = 0f;
-    //UI
-    private int scoreMultiIndex;
-
-    public void GivePlayerScoreMultiplier(float time)
-    {
-        if (isScoreMultiActive)
-        {
-            t2 = 0;
-            scoreMultiTime = time;
-            return;
-        }
-
-        //Activates speed effect
-        isScoreMultiActive = true;
-        scoreMultiTime = time;
+        //Logic
         ScriptReferences.instance.uiManager.scoreMultiplier = 2;
 
         //UI
-        scoreMultiPanel.SetActive(true);
-
-        speedEffIndex += !isSpeedEffActive ? 1 : 0;
-        arrowUpgradeIndex += !isArrowUpgradeActive ? 1 : 0;
+        scoreMultiplierPowerUpPanel.SetActive(true);
+        scoreMultiplierPowerUpIndex += isArrowPowerUpActive ? 1 : 0;
+        scoreMultiplierPowerUpIndex += isSpeedPowerUpActive ? 1 : 0;
     }
 
-    //Runs until the time of the score mutliplier is up
-    private void RunScoreMultiplier()
+    private void RunArrowPowerUp()
     {
-        if (!isScoreMultiActive) return;
-        if (t2 <= scoreMultiTime)
+        if(!isArrowPowerUpActive) return;
+
+        //The effect time has elapsed
+        if(arrowPowerUpTimeElapsed > arrowPowerUpTime)
         {
-            t2 += Time.deltaTime;
-            //UI
-            scoreMultiProgressBar.fillAmount = 1 - t2 / scoreMultiTime;
-            //Moves this panel according in which order it was shown
-            scoreMultiPanelTransform.anchoredPosition = new Vector3(scoreMultiPanelTransform.anchoredPosition.x, 100 + 175 * scoreMultiIndex);
+            isArrowPowerUpActive = false;
+            ScriptReferences.instance.uiManager.arrow.SetActive(false);
+            arrowPowerUpPanel.SetActive(false);
+            arrowPowerUpTimeElapsed = 0f;
+
+            speedPowerUpIndex -= speedPowerUpIndex > arrowPowerUpIndex ? 1 : 0;
+            scoreMultiplierPowerUpIndex -= scoreMultiplierPowerUpIndex > arrowPowerUpIndex ? 1 : 0;
+            arrowPowerUpIndex = 0;
+            return;
         }
-        //Deactivates the effect
-        else
+        arrowPowerUpTimeElapsed += Time.deltaTime;
+        arrowPowerUpProgressBar.fillAmount = 1 - arrowPowerUpTimeElapsed / arrowPowerUpTime;
+        //Moves the panel up and down based on the other effects active
+        arrowPowerUpPanelTransform.anchoredPosition = new Vector2(arrowPowerUpPanelTransform.anchoredPosition.x, 100 + 175 * arrowPowerUpIndex);
+    }
+
+    private void RunSpeedPowerUp()
+    {
+        if(!isSpeedPowerUpActive) return;
+
+        //The effect time has elapsed
+        if(speedPowerUpTimeElapsed > speedPowerUpTime)
         {
-            t2 = 0;
-            isScoreMultiActive = false;
+            isSpeedPowerUpActive = false;
+            ScriptReferences.instance.touchControl.speedMultiplier /= 2;
+            speedPowerUpPanel.SetActive(false);
+            speedPowerUpTimeElapsed = 0f;
+
+            arrowPowerUpIndex -= arrowPowerUpIndex > speedPowerUpIndex ? 1 : 0;
+            scoreMultiplierPowerUpIndex -= scoreMultiplierPowerUpIndex > speedPowerUpIndex ? 1 : 0;
+            speedPowerUpIndex = 0;
+            return;
+        }
+        speedPowerUpTimeElapsed += Time.deltaTime;
+        speedPowerUpProgressBar.fillAmount = 1 -speedPowerUpTimeElapsed / speedPowerUpTime;
+        //Moves the panel up and down based on the other effects active
+        speedPowerUpPanelTransform.anchoredPosition = new Vector2(speedPowerUpPanelTransform.anchoredPosition.x, 100 + 175 * speedPowerUpIndex);
+    }
+
+    private void RunScoreMultiplierPowerUp()
+    {
+        if(!isScoreMultiplierPowerUpActive) return;
+
+        //The effect time has elapsed
+        if(scoreMultiplierPowerUpTimeElapsed > scoreMultiplierPowerUpTime)
+        {
+            isScoreMultiplierPowerUpActive = false;
             ScriptReferences.instance.uiManager.scoreMultiplier = 1;
-            //UI
-            scoreMultiPanel.SetActive(false);
-            if(isSpeedEffActive && speedEffIndex !=0 && !(speedEffIndex-1==arrowUpgradeIndex && arrowUpgradeIndex==0 && isArrowUpgradeActive)) speedEffIndex--;
-            if(isArrowUpgradeActive && arrowUpgradeIndex !=0 && !(arrowUpgradeIndex-1==speedEffIndex && speedEffIndex==0 && isSpeedEffActive)) arrowUpgradeIndex--;
-        }
-    }
+            scoreMultiplierPowerUpPanel.SetActive(false);
+            scoreMultiplierPowerUpTimeElapsed = 0f;
 
-    #endregion
-
-    #region Arrow Upgrade
-
-    private bool isArrowUpgradeActive = false;
-    public int timeArrowUpgradeBought = 0;
-    private float timeArrowIsShownFor = 0f;
-    private float timeElapsed = 0f;
-    [SerializeField] private GameObject arrowUpgradePanel;
-    private RectTransform arrowUpgradePanelTransform;
-    [SerializeField] private Image arrowUpgradeProgressBar;
-    //UI
-    private int arrowUpgradeIndex = 0;
-
-
-    public void ApplyArrowUpgrade()
-    {
-        if (isArrowUpgradeActive)
-        {
-            timeElapsed = 0f;
-            arrowUpgradeProgressBar.fillAmount = 1;
+            arrowPowerUpIndex -= arrowPowerUpIndex > scoreMultiplierPowerUpIndex ? 1 : 0;
+            speedPowerUpIndex -= speedPowerUpIndex > scoreMultiplierPowerUpIndex ? 1 : 0;
+            scoreMultiplierPowerUpIndex = 0;
             return;
         }
-        isArrowUpgradeActive = true;
-        timeArrowIsShownFor = timeArrowUpgradeBought;
-
-        ScriptReferences.instance.uiManager.arrow.SetActive(true);
-        arrowUpgradePanel.SetActive(true);
-        arrowUpgradeProgressBar.fillAmount = 1;
-
-        scoreMultiIndex += !isScoreMultiActive ? 1 : 0;
-        speedEffIndex += !isSpeedEffActive ? 1 : 0;
-    }
-
-    public void RunArrowUpgrade()
-    {
-        if(!isArrowUpgradeActive) return;
-        if(timeElapsed <= timeArrowIsShownFor)
-        {
-            timeElapsed += Time.deltaTime;
-            //UI
-            arrowUpgradeProgressBar.fillAmount = 1 - timeElapsed / timeArrowIsShownFor;
-            arrowUpgradePanelTransform.anchoredPosition = new Vector3(arrowUpgradePanelTransform.anchoredPosition.x, 100 + 175 * arrowUpgradeIndex);
-            return;
-        }
-        //When time has elapsed
-        timeElapsed = 0;
-        arrowUpgradePanel.SetActive(false);
-        isArrowUpgradeActive = false;
-        //Disables the arrow
-        ScriptReferences.instance.uiManager.arrow.SetActive(false);
-        if(isScoreMultiActive && scoreMultiIndex !=0 && !(scoreMultiIndex-1==speedEffIndex && speedEffIndex==0 && isSpeedEffActive)) scoreMultiIndex--;
-        if(isSpeedEffActive && speedEffIndex !=0 && !(speedEffIndex-1==scoreMultiIndex && scoreMultiIndex==0 && isScoreMultiActive)) speedEffIndex--;
-    }
-
-    #endregion
-
-    #region Point Spawn Power Up
-
-    public void ApplySpawnPointPU()
-    {
-        ScriptReferences.instance.pointSpawner.SpawnPoints(5);
-        ScriptReferences.instance.uiManager.ShowMessage("Spawned 5 points", 2);
-        ScriptReferences.instance.uiManager.FindClosestPoint(ScriptReferences.instance.pointSpawner.points);
-    }
-
-    #endregion
-    
-    #region Money Power Up
-
-    public void ApplyMoneyPU()
-    {
-        CurrencyManager.instance.AddMoney(5);
-        ScriptReferences.instance.uiManager.ShowMessage("+5 <sprite=0>", 2);
-    }
-
-    #endregion
-
-    void Start()
-    {
-        speedEffPanelTransform = speedEffPanel.GetComponent<RectTransform>();
-        scoreMultiPanelTransform = scoreMultiPanel.GetComponent<RectTransform>();
-        arrowUpgradePanelTransform = arrowUpgradePanel.GetComponent<RectTransform>();
-    }
-
-    void Update()
-    {
-        RunSpeedEffect();
-        RunScoreMultiplier();
-        RunArrowUpgrade();
-
-        if(!isSpeedEffActive) speedEffIndex = 0;
-        if(!isScoreMultiActive) scoreMultiIndex = 0;
-        if(!isArrowUpgradeActive) arrowUpgradeIndex = 0;
+        scoreMultiplierPowerUpTimeElapsed += Time.deltaTime;
+        scoreMultiplierPowerUpProgressBar.fillAmount = 1 - scoreMultiplierPowerUpTimeElapsed / scoreMultiplierPowerUpTime;
+        //Moves the panel up and down based on the other effects active
+        scoreMultiplierPowerUpPanelTransform.anchoredPosition = new Vector2(scoreMultiplierPowerUpPanelTransform.anchoredPosition.x, 100 + 175 * scoreMultiplierPowerUpIndex);
     }
 }

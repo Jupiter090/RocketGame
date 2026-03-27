@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8305809689899327034}
   - component: {fileID: 5269052863396132777}
   - component: {fileID: 4525985254163126423}
-  - component: {fileID: -5455776184381492656}
+  - component: {fileID: 2676442628406732140}
   m_Layer: 0
   m_Name: MoneyPowerUp
   m_TagString: Untagged
@@ -153,7 +153,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   ponitPoofGO: {fileID: 1705060185788475781, guid: dc3a0c84067623f418d81cc1f2bdf833, type: 3}
---- !u!114 &-5455776184381492656
+--- !u!114 &2676442628406732140
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -162,6 +162,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 8763281981046679100}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c6e6b4ef5d69a334a836a96b0cce823a, type: 3}
+  m_Script: {fileID: 11500000, guid: f3319d49288c9964881bc152c3334883, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PowerUp
+  m_EditorClassIdentifier: Assembly-CSharp::MoneyPowerUp
+  amount: 0
