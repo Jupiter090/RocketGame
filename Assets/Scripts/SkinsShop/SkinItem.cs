@@ -7,6 +7,7 @@ public class SkinItem
 {
     [Header("Item info")]
     public string skinName;
+    public GameObject skinObject;
     public float skinPrice;
     public bool isBought = false;
     public bool isEquiped = false;

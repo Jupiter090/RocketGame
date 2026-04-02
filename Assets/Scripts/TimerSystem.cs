@@ -30,13 +30,10 @@ public class TimerSystem : MonoBehaviour
         if(timeLeft <= 0 && !TouchControl.hasEnded)
         {
             ScriptReferences.instance.uiManager.GameOver();   
-        }
-
-        
-        if(timeLeft <= 0)
-        {
             return;
         }
+
+        if(timeLeft <= 0) return;
 
         timerTxt.text = $"{timeLeft} s";
     }

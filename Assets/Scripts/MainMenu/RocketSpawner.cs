@@ -56,7 +56,5 @@ public class RocketSpawner : MonoBehaviour
         GameObject pointInst = Instantiate(point);
         pointInst.transform.position = pointPos;
         pointInst.transform.localScale = new Vector2(0.4f, 0.4f);
-
-        Debug.Log($"Spawned a rocket at x:{xAxis} and y:{yAxis}");
     }
 }

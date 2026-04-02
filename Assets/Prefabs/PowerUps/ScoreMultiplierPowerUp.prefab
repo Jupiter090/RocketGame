@@ -166,3 +166,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScoreMultiplierPowerUp
   amount: 0
+  points: []
+  index: 0
+  type: 1

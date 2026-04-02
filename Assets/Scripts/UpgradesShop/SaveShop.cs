@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using EasyTextEffects.Editor.MyBoxCopy.Extensions;
 using UnityEngine;
 
 public class SaveShop : MonoBehaviour
@@ -9,17 +10,15 @@ public class SaveShop : MonoBehaviour
         string path = Application.persistentDataPath + "/shopData.data";
 
         //Wrapper because need the class to be serializable
-        ShopItemList wrapper = new ShopItemList
-        {
-            shopItemsList = shopItems
-        };
-        wrapper.SaveData();
+        ShopItemList wrapper = new();
+        wrapper.SaveData(shopItems);
 
         string json = JsonUtility.ToJson(wrapper, true);
+        //Just prevention from players going into the files and changing the values
         string encryptedJson = Encryption.Encrypt(json);
 
         File.WriteAllText(path, encryptedJson);
-        Debug.Log($"Saved shop data at: {path.Replace("/", @"\")}");
+        Debug.Log($"Saved upgrades' data at: {path.Replace("/", @"\")}");
     }
 
     public static int[] Load()
@@ -28,10 +27,9 @@ public class SaveShop : MonoBehaviour
         if(!File.Exists(path)) return null;
         string json = File.ReadAllText(path);
         string decryptedJson = Encryption.Decrypt(json);
-        ShopItemList wrapper = new ShopItemList();
+        ShopItemList wrapper = new();
         try
         {
-            
             wrapper = JsonUtility.FromJson<ShopItemList>(decryptedJson);    
         }
         catch (Exception e)
@@ -39,6 +37,7 @@ public class SaveShop : MonoBehaviour
             Debug.LogWarning($"Tried to load shop items but got an error {e}");
             return null;
         }
+        Debug.Log($"Loaded upgrades' data from: {path.Replace("/", @"\")}");
         if(wrapper == null) return null;
         return wrapper.upgradeLevels;
     }
@@ -46,27 +45,23 @@ public class SaveShop : MonoBehaviour
     public static void ResetData()
     {
         string path = Application.persistentDataPath + "/shopData.data";
-        string json = String.Empty;
 
-        File.WriteAllText(path, json);
+        File.WriteAllText(path, string.Empty);
     }
 }
 
 [System.Serializable]
 public class ShopItemList
 {
-
-    public ShopItem[] shopItemsList; 
     public int[] upgradeLevels;
 
-    public void SaveData()
+    public void SaveData(ShopItem[] itemList)
     {
-        upgradeLevels = new int[shopItemsList.Length];
-        int i = 0;
-        foreach (var item in shopItemsList)
+        upgradeLevels = new int[itemList.Length];
+        //Saves on which level the upgrade is
+        for (int i = 0; i < itemList.Length; i++)
         {
-            upgradeLevels[i] = item.upgradeLevel;
-            i++;
+            upgradeLevels[i] = itemList[i].upgradeLevel;
         }
     }
 }

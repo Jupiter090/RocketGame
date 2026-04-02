@@ -4,7 +4,7 @@ using UnityEngine;
 public class CameraController : MonoBehaviour
 {
     public GameObject localPoint;
-    private GameObject player;
+    GameObject player;
 
     public bool isCentered = true;
     
@@ -26,7 +26,7 @@ public class CameraController : MonoBehaviour
         if(distance >= 4)
         {
             direction = direction.normalized * 4.1f;
-            Vector3 pos = new Vector3(player.transform.position.x - direction.x, player.transform.position.y - direction.y, -10);
+            Vector3 pos = new(player.transform.position.x - direction.x, player.transform.position.y - direction.y, -10);
             transform.position = pos;
         }
     }

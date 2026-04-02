@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,19 +6,21 @@ public class PointSpawner : MonoBehaviour
 
     
     //Point prefabs
-    [SerializeField] private GameObject point;
-    private GameObject player;
+    [SerializeField] GameObject point;
+    GameObject player;
     
     public List<PowerUp> powerUps;
 
     //Just for organisation in unity hierarchy
-    [SerializeField] private GameObject pointsEmpty;
-    [SerializeField] private GameObject effectsEmpty;
+    [SerializeField] GameObject pointsEmpty;
+    [SerializeField] GameObject effectsEmpty;
 
     //List of every point
     public List<GameObject> points;
 
     public int pointsAmount;
+
+    [SerializeField] EnemySpawner enemySpawner;
     
 
     void Start()
@@ -31,40 +32,48 @@ public class PointSpawner : MonoBehaviour
 
     #region  Spawning
 
-    public void SpawnPoints(int amount)
+    public void SpawnPoints(int amount, float rangeX = 100f, float rangeY = 100f)
     {
         for (int i = 0; i < amount; i++)
         {
-            GameObject GO = Instantiate(point);
+            //Chooses the position of where the point should spawn in some kind of range from the player
+            float xPos = Random.Range(player.transform.position.x - rangeX, player.transform.position.x + rangeX);
+            float yPos = Random.Range(player.transform.position.y - rangeY, player.transform.position.y + rangeY);
 
-            float xPos = UnityEngine.Random.Range(player.transform.position.x - 100, player.transform.position.x + 100);
-            float yPos = UnityEngine.Random.Range(player.transform.position.y - 100, player.transform.position.y + 100);
-            GO.transform.position = new Vector3(xPos, yPos);
-            points.Add(GO);
-            GO.transform.SetParent(pointsEmpty.transform);
+            GameObject pointGO = Instantiate(point);
+            pointGO.transform.position = new Vector3(xPos, yPos);
+            pointGO.transform.SetParent(pointsEmpty.transform);
+
+            points.Add(pointGO);
+            
+            //Spawning of enemies in radius of 5 around the point, the chances of the enemy spawning are in the enemySpawner class
+            Vector2 enemyPos = new (Random.Range(xPos + 5, xPos - 5), Random.Range(yPos + 5, yPos - 5));
+            enemySpawner.TryToSpawnEnemy(EnemySpawner.EnemyTiers.Tier1, enemyPos);
         }
     }
 
     /// <summary>
-    /// Spawns effect points around players. These special points can give the player a variety of effects, power-ups or boosts.
+    /// Spawns power ups around players. These special points can give the player a variety of effects, power-ups or boosts.
     /// </summary>
-    public void SpawnEffects(GameObject effect, int amount, float rangeX, float rangeY)
+    public void SpawnPowerUp(GameObject powerUp, int amount, float rangeX, float rangeY)
     {
         for (int i = 0; i < amount; i++)
         {
-            GameObject GO = Instantiate(effect);
+            //Chooses the position of where the power up should spawn in some kind of range from the player
+            float xPos = Random.Range(player.transform.position.x - rangeX, player.transform.position.x + rangeX);
+            float yPos = Random.Range(player.transform.position.y - rangeY, player.transform.position.y + rangeY);
 
-            //Spawns the effects random in some kind of range from the player
-            float xPos = UnityEngine.Random.Range(player.transform.position.x - rangeX, player.transform.position.x + rangeX);
-            float yPos = UnityEngine.Random.Range(player.transform.position.y - rangeY, player.transform.position.y + rangeY);
-            GO.transform.position = new Vector3(xPos, yPos);
-            GO.transform.SetParent(effectsEmpty.transform);
+            GameObject effectGO = Instantiate(powerUp);
+            effectGO.transform.position = new Vector3(xPos, yPos);
+            effectGO.transform.SetParent(effectsEmpty.transform);
 
-            //Adds the effect to its coresponding list
-            PowerUp pu = effect.GetComponent<PowerUp>();
-            pu.points.Add(GO);
+            //Adds the power up to it's coresponding list
+            PowerUp pu = powerUp.GetComponent<PowerUp>();
+            pu.points.Add(effectGO);
 
-            Debug.Log($"Spawned {GO.name} in x: {xPos}, and y: {yPos}", GO);
+            //Spawning of enemies in radius of 5 around the point, the chances of the enemy spawning are in the enemySpawner class
+            Vector2 enemyPos = new (Random.Range(xPos + 5, xPos + 5), Random.Range(yPos + 5, yPos + 5));
+            enemySpawner.TryToSpawnEnemy(EnemySpawner.EnemyTiers.Tier1, enemyPos);
         }
     }
 
@@ -73,8 +82,8 @@ public class PointSpawner : MonoBehaviour
     /// </summary>
     public void SpawnEverything()
     {
-        SpawnPoints(pointsAmount);
-        powerUps.ForEach(powerUp => SpawnEffects(powerUp.gameObject, powerUp.amount, 150, 150));
+        SpawnPoints(pointsAmount, 100, 100);
+        powerUps.ForEach(powerUp => SpawnPowerUp(powerUp.gameObject, powerUp.amount, 150, 150));
     }
 
     #endregion
@@ -93,12 +102,12 @@ public class PointSpawner : MonoBehaviour
     }
     
 
-    //Removes that point from the list of all points with that effect
-    public void RemoveEffect(GameObject point, PowerUp powerUp)
+    //Removes that point from the list of all points with that power up
+    public void RemovePowerUp(GameObject point, PowerUp powerUp)
     {
-        PowerUp effect = powerUps.Find(PU => PU.GetType() == powerUp.GetType());
-        effect.RemovePoint(point);
-        if(effect.points.Count == 0) SpawnEffects(effect.gameObject, effect.amount, 150, 150);
+        PowerUp powerUp_ = powerUps.Find(PU => PU.GetType() == powerUp.GetType());
+        powerUp_.RemovePoint(point);
+        if(powerUp_.points.Count == 0) SpawnPowerUp(powerUp_.gameObject, powerUp_.amount, 150, 150);
     }
     
 

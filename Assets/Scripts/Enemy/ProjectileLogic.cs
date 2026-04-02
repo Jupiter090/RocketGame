@@ -10,8 +10,8 @@ public class ProjectileLogic : MonoBehaviour
     public Vector2 direction;
     private GameObject player;
 
-    [SerializeField] [Range(1f, 5f)]
-    float projectileDamage = 1f;
+    [SerializeField] [Range(1f, 20f)]
+    int projectileDamage = 1;
 
     void Start()
     {
@@ -61,5 +61,10 @@ public class ProjectileLogic : MonoBehaviour
         }
         Destroy(gameObject);
         Destroy(ps, 1f);
+    }
+
+    public void SetProjectileDamage(int damage)
+    {
+        projectileDamage = damage;
     }
 }

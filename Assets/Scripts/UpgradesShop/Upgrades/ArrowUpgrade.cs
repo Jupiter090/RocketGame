@@ -11,6 +11,6 @@ public class ArrowUpgrade : Upgrade
             return;
         }
         power.amount = item.upgradeLevel == 0 ? 0 : 5;
-        ScriptReferences.instance.effectGiver.arrowPowerUpTime = (int)item.itemBlueprint.levelAffection[item.upgradeLevel];
+        FindAnyObjectByType<ArrowPowerUpManager>(findObjectsInactive: UnityEngine.FindObjectsInactive.Include).SetTime(item.itemBlueprint.levelAffection[item.upgradeLevel]);
     }
 }

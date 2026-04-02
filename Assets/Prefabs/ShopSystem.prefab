@@ -26,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 4075319409190967241}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 18156.574, y: 4057.6812, z: 10.588321}
+  m_LocalPosition: {x: 900.49207, y: -128.55598, z: 10.588321}
   m_LocalScale: {x: 0.7954951, y: 0.7954951, z: 0.7954951}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -388,5 +388,92 @@ MonoBehaviour:
     upgradeLvlTxt: {fileID: 0}
     buyButton: {fileID: 0}
     upgrade: {fileID: 425593754281600126, guid: 7c32b44546d6efe4788cdee7daa0c363, type: 3}
+  - upgradeName: maxHealthUpgrade
+    price:
+    - 25
+    - 50
+    - 75
+    - 100
+    - 150
+    - 200
+    - 250
+    - 325
+    - 400
+    - 500
+    - 600
+    levelAffection:
+    - 100
+    - 105
+    - 110
+    - 120
+    - 130
+    - 140
+    - 150
+    - 160
+    - 170
+    - 180
+    - 190
+    - 200
+    maxUpgradeLevel: 11
+    upgradeDescriptionTxt: 'Maximum health: [LEVEL] HP'
+    priceTxt: {fileID: 0}
+    levelAffectionTxt: {fileID: 0}
+    upgradeLvlTxt: {fileID: 0}
+    buyButton: {fileID: 0}
+    upgrade: {fileID: 4201151678255586069, guid: 80d9bfa51e6c6c64ba1dc0719edb4e98, type: 3}
+  - upgradeName: projectileDamageUpgrade
+    price:
+    - 50
+    - 150
+    - 200
+    - 250
+    - 350
+    - 400
+    - 500
+    - 600
+    levelAffection:
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    maxUpgradeLevel: 8
+    upgradeDescriptionTxt: 'Damage dealt: [LEVEL] HP'
+    priceTxt: {fileID: 0}
+    levelAffectionTxt: {fileID: 0}
+    upgradeLvlTxt: {fileID: 0}
+    buyButton: {fileID: 0}
+    upgrade: {fileID: 9218871451127270886, guid: 85a41d6951719f34892b758855734987, type: 3}
+  - upgradeName: shootingTimeoutUpgrade
+    price:
+    - 50
+    - 150
+    - 200
+    - 250
+    - 350
+    - 400
+    - 500
+    - 600
+    levelAffection:
+    - 1
+    - 0.9
+    - 0.8
+    - 0.7
+    - 0.6
+    - 0.5
+    - 0.4
+    - 0.3
+    - 0.2
+    maxUpgradeLevel: 8
+    upgradeDescriptionTxt: 'Timeout: [LEVEL]s'
+    priceTxt: {fileID: 0}
+    levelAffectionTxt: {fileID: 0}
+    upgradeLvlTxt: {fileID: 0}
+    buyButton: {fileID: 0}
+    upgrade: {fileID: 1627505281962863434, guid: 89c343a65b56a214b9e0b2acfbd36617, type: 3}
   shopItems: []
   shopItemParent: {fileID: 0}

@@ -25,15 +25,13 @@ public class ShopSystem : MonoBehaviour
         //In case no save file was created before
         if(itemsLevels == null)
         {
-            int i = 0;
-            foreach(var item in shopItemsBlueprints)
+            for (int i = 0; i < shopItemsBlueprints.Length; i++)
             {
                 GameObject itemGO = new GameObject("shopItem");
                 itemGO.transform.SetParent(shopItemParent.transform);
                 shopItems[i] = itemGO.AddComponent(typeof(ShopItem)) as ShopItem;
-                itemGO.AddComponent(item.upgrade.GetType());
-                shopItems[i].itemBlueprint = item;
-                i++;
+                itemGO.AddComponent(shopItemsBlueprints[i].upgrade.GetType());
+                shopItems[i].itemBlueprint = shopItemsBlueprints[i];
             }
             return;
         }
@@ -58,21 +56,19 @@ public class ShopSystem : MonoBehaviour
 
     public void LoadItems(int[] itemLevels)
     {
-        int i = 0;
-        foreach(var level in itemLevels)
+        for (int i = 0; i < itemLevels.Length; i++)
         {
-            GameObject itemGO = new GameObject("shopItem");
+            GameObject itemGO = new("shopItem");
             itemGO.transform.SetParent(shopItemParent.transform);
             shopItems[i] = itemGO.AddComponent(typeof(ShopItem)) as ShopItem;
             itemGO.AddComponent(shopItemsBlueprints[i].upgrade.GetType());
-            shopItems[i].LoadUpgrade(level, shopItemsBlueprints[i]);
-            i++;
+            shopItems[i].LoadUpgrade(itemLevels[i], shopItemsBlueprints[i]);
         }
         if(itemLevels.Length == shopItemsBlueprints.Length) return;
         //Executes only if there were more upgrades added with an update
-        for (int j = i; j < shopItemsBlueprints.Length; j++)
+        for (int j = itemLevels.Length-1; j < shopItemsBlueprints.Length; j++)
         {
-            GameObject itemGO = new GameObject("shopItem");
+            GameObject itemGO = new("shopItem");
             itemGO.transform.SetParent(shopItemParent.transform);
             shopItems[j] = itemGO.AddComponent(typeof(ShopItem)) as ShopItem;
             itemGO.AddComponent(shopItemsBlueprints[j].upgrade.GetType());

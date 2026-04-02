@@ -318,14 +318,15 @@ MonoBehaviour:
   movementSpeed: 5
   deacelarationSpeed: 3
   minimumDistanceFromPlayer: 5
-  viewDistance: 7
+  viewDistance: 8
   hand: {fileID: 3484570303229386786}
-  maxHealth: 50
+  maxHealth: 25
   healthBar: {fileID: 1445181936944431697}
   healthIndicator: {fileID: 164204447343973105}
   healthBarDecreasmentSpeed: 0.5
   dieParticleSystemGO: {fileID: 6310917558023367070, guid: 55b58b28da7374743a7d5a77654e5dca, type: 3}
-  rewardForKilling: 1
+  rewardForKilling: 2
+  tier: 0
 --- !u!61 &1837414759770775906
 BoxCollider2D:
   m_ObjectHideFlags: 0

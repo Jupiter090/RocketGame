@@ -10,13 +10,12 @@ public class ScriptReferences : MonoBehaviour
     public UIManager uiManager;
     public PointSpawner pointSpawner;
     public TimerSystem timerSystem;
-    public EffectGiver effectGiver;
     public UpgradeApplier upgradeApplier;
     public ShopSystem shopSystem;
     public HealthManager healthManager;
 
     //Skins
-    public string equipedSkin = "default";
+    public SkinItem equippedSkin;
 
     void Awake()
     {
@@ -44,7 +43,6 @@ public class ScriptReferences : MonoBehaviour
         uiManager = FindFirstObjectByType<UIManager>();
         pointSpawner = FindFirstObjectByType<PointSpawner>();
         timerSystem = FindAnyObjectByType<TimerSystem>();
-        effectGiver = FindAnyObjectByType<EffectGiver>();
         upgradeApplier = FindAnyObjectByType<UpgradeApplier>();
         shopSystem = FindAnyObjectByType<ShopSystem>();
         healthManager = FindAnyObjectByType<HealthManager>();

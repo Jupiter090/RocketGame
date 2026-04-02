@@ -4,32 +4,28 @@ using UnityEngine.EventSystems;
 
 public class TouchControl : MonoBehaviour
 {
-    public GameObject centre;
-    public GameObject touchDot;
-    public GameObject joyStick;
-    [SerializeField]
-    private GameObject shootBtn;
+    [SerializeField] GameObject centre;
+    [SerializeField] GameObject touchDot;
+    [SerializeField] GameObject joyStick;
+    [SerializeField] GameObject shootBtn;
 
     private GameObject player;
     private Rigidbody2D playerController;
 
-    public Renderer backgroudRenderer;
+    [SerializeField] Renderer backgroudRenderer;
 
-    [Range(1f, 100f)]
-    [SerializeField] private float speed = 1f;
+    [Range(1f, 100f)] [SerializeField] private float speed = 1f;
     public float speedMultiplier;
     public static ParticleSystem wooshParticles;
 
     private bool isFirstTouch = true;
     private bool playedSound = false;
-    public static bool hasEnded;
-    public static bool buttonPressed = false;
+    public static bool hasEnded = false;
 
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player");
         playerController = player.GetComponent<Rigidbody2D>();
-        hasEnded = false;
     }
 
     void Update()
@@ -58,14 +54,11 @@ public class TouchControl : MonoBehaviour
     void FixedUpdate()
     {
         //Calculates x and y distances between touch and centre
-        float moveX = Vector2.Distance(new Vector2(centre.transform.position.x, 0), new Vector2(touchDot.transform.position.x, 0));
-        float moveY = Vector2.Distance(new Vector2(0, centre.transform.position.y), new Vector2(0, touchDot.transform.position.y));
+        Vector2 move = touchDot.transform.position - centre.transform.position;
+        float moveX = move.x;
+        float moveY = move.y;
 
-        //If touchDot is to the left of center or down to center it negates the axis
-        if (centre.transform.position.x > touchDot.transform.position.x) moveX = -moveX;
-        if (centre.transform.position.y > touchDot.transform.position.y) moveY = -moveY;
-
-        playerController.linearVelocity = new Vector2(moveX, moveY) * speed * speedMultiplier * Time.fixedDeltaTime;
+        playerController.linearVelocity = speed * speedMultiplier * Time.fixedDeltaTime * new Vector2(moveX, moveY);
 
         //Rotates player based on which directions it's moving
         if(moveX != 0 || moveY != 0)
@@ -101,18 +94,9 @@ public class TouchControl : MonoBehaviour
         }
 
         //If the player press on the shoot button, the game register joystick
-        if((buttonPressed && Input.touchCount <= 1) || Vector2.Distance(joyStick.transform.position, shootBtn.transform.position) <= 500)
+        if(Vector2.Distance(joyStick.transform.position, shootBtn.transform.position) <= 500)
         {
-            touchDot.GetComponent<RectTransform>().anchoredPosition = new Vector3(0f, 0f, 0f);
             joyStick.SetActive(false);
-
-            //Disables particles behind player, if player isn't touching the screen
-            if (wooshParticles.isPlaying) wooshParticles.Stop();
-            if (playedSound)
-            {
-                AudioManager.instance.StopSound("rocketExhaust");
-                playedSound = false;
-            }
             return;
         }
 

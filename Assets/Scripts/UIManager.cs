@@ -9,82 +9,84 @@ using UnityEngine.UI;
 
 public class UIManager : MonoBehaviour
 {
-    public TMP_Text scoreTxt;
-    public int score;
-    public int scoreMultiplier;
+    //Score
+    [Header("Score")]
+    [SerializeField] TMP_Text scoreTxt;
+    [SerializeField] int score = 0;
+    [SerializeField] public int scoreMultiplier = 1;
 
     private GameObject player;
 
+    //Closest point
+    [Header("Closest point")]
     public GameObject closestPoint;
-    public TMP_Text closestDistanceTxt;
+    [SerializeField] TMP_Text closestDistanceTxt;
 
-    public GameObject[] overlayPanels;
+    [Header("Overlays")]
+    [SerializeField] List<GameObject> overlayPanels;
 
-    public TMP_Text plusSecondsIndicator;
-    private bool showPlusSecondsIndicator;
-    float interval = 0.0f;
-    float t = 0.0f;
+    [Header("Added time indicator")]
+    [SerializeField] TMP_Text plusSecondsIndicator;
+    bool showPlusSecondsIndicator = false;
+    float timeToShowForPlusSecondsText = 0.0f;
+    float timePlusSecondsTxtShownFor = 0.0f;
 
-    //Show message
     [Space]
     [Header("Message")]
     private string message;
     private float messageTime;
     private bool showMessage;
-    private float messageAppearencaTime = 0f;
+    private float messageAppearanceTime = 0f;
     [SerializeField] private TMP_Text messageBox;
 
-    //Arrow
     [Space]
     [Header("Arrow")]
-    [SerializeField] public GameObject arrow;
+    public GameObject arrow;
 
-    //Fail screen
     [Space]
     [Header("Fail screen")]
-    public GameObject failScreenOverlay;
+    [SerializeField] GameObject failScreenOverlay;
     public float moneyMultiplier = 1f;
 
-    //Health bar
     [Space]
     [Header("Health bar")]
-    [SerializeField] private GameObject healthIndicator;
-    private RectTransform healthIndicatorTransform;
-    [SerializeField] private GameObject healthPanel;
-    private bool changeHealthIndicator;
-    private float healthIndicatorScale;
-    [SerializeField] private float healthIndicatorChangeSpeed = 0.5f;
+    [SerializeField] GameObject healthIndicator;
+    RectTransform healthIndicatorTransform;
+    [SerializeField] GameObject healthPanel;
+    bool changeHealthIndicator;
+    float healthIndicatorScale;
+    [SerializeField] float healthIndicatorChangeSpeed = 0.5f;
+
+    [Space]
+    [Header("Hit indicator")]
     [SerializeField] GameObject hitIndicator;
     RectTransform hitIndicatorTransform;
     Image hitIndicatorImg;
-    [SerializeField] [Range(1f, 10f)]float hitIndicatorSpeed = 2f;
+    [SerializeField] [Range(1f, 10f)] float hitIndicatorSpeed = 2f;
+    [SerializeField] float indicatorScaleWhenShown = 1.25f;
+    [SerializeField] float indicatorScaleWhenHidden = 1.75f;
     public enum DamageOrRegen{
         Damage,
         Regen
     }
-    Dictionary<DamageOrRegen, Color> healthChangeTypeToColor = new Dictionary<DamageOrRegen, Color>(){
+    Dictionary<DamageOrRegen, Color> HealthChangeTypeToColor = new Dictionary<DamageOrRegen, Color>(){
         {DamageOrRegen.Damage, new Color(204f/255f, 51f/255f, 51f/255f)},
         {DamageOrRegen.Regen, new Color(57f/255f, 255f/255f, 51f/255f)}
     };
 
-    //Shooting
     [Space]
     [Header("Shooting")]
-    [SerializeField]
-    Button shootBtn;
-    [SerializeField]
-    GameObject loadingImgGO;
-    bool isShootingOnTimeOut;
-    float shootingDisabledFor = 1f;
-    float shootingTimeOut = 0f;
+    [SerializeField] Button shootBtn;
+    [SerializeField] GameObject loadingImgGO;
+    bool isShootingOnCooldown;
+    [Range(1f, 0.1f)] public float shootingCooldown = 1f;
+    float shootingDisabledFor = 0f;
 
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player");
 
         //Sets score text
-        score = 0;
-        scoreMultiplier = 1;
         scoreTxt.text = $"Score: {score}";
 
         //This part is for when the scene is reloaded - IT'S REALLY IMPORTANT THE GAME DOESN'T WORK ON RELOAD WITHOUT THIS PART OF CODE
@@ -94,8 +96,7 @@ public class UIManager : MonoBehaviour
         ScriptReferences.instance.pointSpawner.FindAllPoints();
         closestPoint = FindClosestPoint(ScriptReferences.instance.pointSpawner.points);
 
-        showPlusSecondsIndicator = false;
-
+        //Health indicators components
         healthIndicatorTransform = healthIndicator.GetComponent<RectTransform>();
         hitIndicatorTransform = hitIndicator.GetComponent<RectTransform>();
         hitIndicatorImg = hitIndicator.GetComponent<Image>();
@@ -152,7 +153,13 @@ public class UIManager : MonoBehaviour
     /// <param name="overlay"></param>
     public void SetOverlayActive(GameObject overlay)
     {
-        for (int i = 0; i < overlayPanels.Length; i++)
+        if (!overlayPanels.Contains(overlay))
+        {
+            Debug.LogAssertion("This overlay isn't included in the overlay list!", overlay);
+            return;
+        }
+
+        for (int i = 0; i < overlayPanels.Count; i++)
         {
             overlayPanels[i].SetActive(false);
         }
@@ -173,70 +180,67 @@ public class UIManager : MonoBehaviour
         AudioManager.instance.PlaySound("click");
     }
 
-    private void ShowPlusSecondsText()
+    void ShowPlusSecondsText()
     {
-        if (showPlusSecondsIndicator)
+        if (!showPlusSecondsIndicator) return;
+        if (timePlusSecondsTxtShownFor < timeToShowForPlusSecondsText / 2)
         {
-
-            if (t < interval)
-            {
-                float a = Mathf.Lerp(0, interval, t/interval);
-                plusSecondsIndicator.color = new Color(plusSecondsIndicator.color.r, plusSecondsIndicator.color.g, plusSecondsIndicator.color.b, a);
-                t += Time.deltaTime;
-                return;
-            }
-            if(t < 2 * interval)
-            {
-                float a = Mathf.Lerp(interval, 0, (t-interval)/interval);
-                plusSecondsIndicator.color = new Color(plusSecondsIndicator.color.r, plusSecondsIndicator.color.g, plusSecondsIndicator.color.b, a);
-                t += Time.deltaTime;
-                return;
-            }
-            plusSecondsIndicator.color = new Color(plusSecondsIndicator.color.r, plusSecondsIndicator.color.g, plusSecondsIndicator.color.b, 0);
-            t=0;
-            showPlusSecondsIndicator = false;
+            float a = Mathf.Lerp(0, 1, timePlusSecondsTxtShownFor/(timeToShowForPlusSecondsText/2));
+            plusSecondsIndicator.color = new Color(plusSecondsIndicator.color.r, plusSecondsIndicator.color.g, plusSecondsIndicator.color.b, a);
+            timePlusSecondsTxtShownFor += Time.deltaTime;
+            return;
         }
+        if(timePlusSecondsTxtShownFor < timeToShowForPlusSecondsText)
+        {
+            float a = Mathf.Lerp(1, 0, timePlusSecondsTxtShownFor/timeToShowForPlusSecondsText);
+            plusSecondsIndicator.color = new Color(plusSecondsIndicator.color.r, plusSecondsIndicator.color.g, plusSecondsIndicator.color.b, a);
+            timePlusSecondsTxtShownFor += Time.deltaTime;
+            return;
+        }
+        plusSecondsIndicator.color = new Color(plusSecondsIndicator.color.r, plusSecondsIndicator.color.g, plusSecondsIndicator.color.b, 0);
+        timePlusSecondsTxtShownFor=0;
+        showPlusSecondsIndicator = false;
     }
 
     public void SetPlusSecondsTextVis(float intervalF, float fillAmount)
     {
-        interval = intervalF;
+        timeToShowForPlusSecondsText = intervalF;
         plusSecondsIndicator.text = $"+ {fillAmount}s";
         showPlusSecondsIndicator = true;
     }
 
-    public void ShowMessage(string mess, float time)
+    public void ShowMessage(string msg, float time)
     {
         showMessage = true;
-        message = mess;
+        message = msg;
         messageTime = time;
-        messageAppearencaTime = 0;
+        messageAppearanceTime = 0;
     }
 
     private void ShowMessageOnScreen()
     {
         if(!showMessage) return;
 
-        if(messageAppearencaTime < messageTime / 2)
+        if(messageAppearanceTime < messageTime/2)
         {
             messageBox.text = message;
-            float a = Mathf.Lerp(0, 1, messageAppearencaTime/messageTime);
+            float a = Mathf.Lerp(0, 1, messageAppearanceTime/(messageTime/2));
             messageBox.color = new Color(messageBox.color.r, messageBox.color.g, messageBox.color.b, a);
 
-            messageAppearencaTime += Time.deltaTime;
+            messageAppearanceTime += Time.deltaTime;
         }
-        else if(messageAppearencaTime < messageTime)
+        if(messageAppearanceTime < messageTime)
         {
-            float a = Mathf.Lerp(1, 0, messageAppearencaTime/messageTime);
+            float a = Mathf.Lerp(1, 0, messageAppearanceTime/messageTime);
             messageBox.color = new Color(messageBox.color.r, messageBox.color.g, messageBox.color.b, a);
 
-            messageAppearencaTime += Time.deltaTime;
+            messageAppearanceTime += Time.deltaTime;
         }
         else
         {
             messageBox.color = new Color(messageBox.color.r, messageBox.color.g, messageBox.color.b, 0);
-            messageBox.text = String.Empty;
-            messageAppearencaTime = 0f;
+            messageBox.text = string.Empty;
+            messageAppearanceTime = 0f;
             showMessage = false;
         }
     }
@@ -252,7 +256,7 @@ public class UIManager : MonoBehaviour
 
     public void UpdateHealthBarStatus()
     {
-        float health = ScriptReferences.instance.healthManager.health;
+        float health = ScriptReferences.instance.healthManager.GetHealth();
         float maxHealth = ScriptReferences.instance.healthManager.maxHealth;
         healthPanel.SetActive(health != maxHealth);
         
@@ -272,19 +276,19 @@ public class UIManager : MonoBehaviour
 
     public IEnumerator IndicateToPlayer(DamageOrRegen healtChangeType)
     {
-        hitIndicatorImg.color = healthChangeTypeToColor[healtChangeType];
-        //The 1.25f value is value which is the size of the indicator which will be visible enough to the player
-        while(hitIndicatorTransform.localScale.x > 1.25f)
+        hitIndicatorImg.color = HealthChangeTypeToColor[healtChangeType];
+        //The transition into the players screen
+        while(hitIndicatorTransform.localScale.x > indicatorScaleWhenShown)
         {
-            float scale = Mathf.MoveTowards(hitIndicatorTransform.localScale.x, 1.25f, Time.deltaTime * hitIndicatorSpeed);
+            float scale = Mathf.MoveTowards(hitIndicatorTransform.localScale.x, indicatorScaleWhenShown, Time.deltaTime * hitIndicatorSpeed);
             hitIndicatorTransform.localScale = new Vector2(scale, scale);
             yield return null;
         }
         yield return new WaitForSeconds(0.1f);
-        //The 1.75f value is value which is the size of the indicator which will not be visible enough to the player
-        while(hitIndicatorTransform.localScale.x < 1.75)
+        //The transition out of the players screen
+        while(hitIndicatorTransform.localScale.x < indicatorScaleWhenHidden)
         {
-            float scale = Mathf.MoveTowards(hitIndicatorTransform.localScale.x, 1.75f, Time.deltaTime * hitIndicatorSpeed);
+            float scale = Mathf.MoveTowards(hitIndicatorTransform.localScale.x, indicatorScaleWhenHidden, Time.deltaTime * hitIndicatorSpeed);
             hitIndicatorTransform.localScale = new Vector2(scale, scale);
             yield return null;
         }
@@ -297,36 +301,27 @@ public class UIManager : MonoBehaviour
     public void OnShootButtonClick()
     {
         player.GetComponent<ShootingLogic>().Shoot();
-        isShootingOnTimeOut = true;
+        isShootingOnCooldown = true;
         shootBtn.enabled = false;
         loadingImgGO.GetComponent<RectTransform>().localScale = Vector2.zero;
 
         AudioManager.instance.PlaySound("shoot");
     }
 
-    public void OnShootButtonPressed()
-    {
-        TouchControl.buttonPressed = true;
-    }
-    public void OnShootButtonUnpressed()
-    {
-        TouchControl.buttonPressed = false;
-    }
-
     void ShootingTimeOut()
     {
-        if(!isShootingOnTimeOut) return;
-        //Once the time elapse
-        if(shootingTimeOut >= shootingDisabledFor)
+        if(!isShootingOnCooldown) return;
+        //Once the time elapses
+        if(shootingDisabledFor >= shootingCooldown)
         {
-            isShootingOnTimeOut = false;
+            isShootingOnCooldown = false;
             shootBtn.enabled = true;
-            shootingTimeOut = 0f;
+            shootingDisabledFor = 0f;
             return;
         }
-        float size = Mathf.Lerp(0, 1, shootingTimeOut/shootingDisabledFor);
+        float size = Mathf.Lerp(0, 1, shootingDisabledFor/shootingCooldown);
         loadingImgGO.GetComponent<RectTransform>().localScale = new Vector2(size, size);
-        shootingTimeOut += Time.deltaTime;
+        shootingDisabledFor += Time.deltaTime;
     }
 
     #endregion

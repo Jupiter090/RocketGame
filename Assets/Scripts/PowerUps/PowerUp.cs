@@ -3,8 +3,8 @@ using UnityEngine;
 
 public abstract class PowerUp : MonoBehaviour
 {
-    public int amount;
-    public List<GameObject> points;
+    [HideInInspector] public int amount;
+    [HideInInspector] public List<GameObject> points;
 
     public abstract void ApplyPowerUp();
 

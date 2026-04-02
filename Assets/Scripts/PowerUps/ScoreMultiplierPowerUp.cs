@@ -2,6 +2,6 @@ public class ScoreMultiplierPowerUp : PowerUp
 {
     public override void ApplyPowerUp()
     {
-        ScriptReferences.instance.effectGiver.ActivateScoreMultiplierPowerUp();
+        FindAnyObjectByType<ScoreMultiplierManager>(findObjectsInactive: UnityEngine.FindObjectsInactive.Include).ActivatePowerUp();
     }
 }

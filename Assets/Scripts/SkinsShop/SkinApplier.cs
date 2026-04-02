@@ -1,19 +1,24 @@
-using System;
-using System.Linq;
-using EasyTextEffects.Editor.MyBoxCopy.Extensions;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class SkinApplier : MonoBehaviour
 {
-    [SerializeField] private GameObject[] skins;
+    private List<SkinItem> skins;
     GameObject playerSkin;
 
     void Start()
     {
         playerSkin = GameObject.FindGameObjectWithTag("Player").transform.GetChild(0).gameObject;
         Transform player = playerSkin.transform.parent;
+        skins = FindFirstObjectByType<SkinShop>().skins;
 
-        GameObject p = Instantiate(Array.Find(skins, skin => skin.name == ScriptReferences.instance.equipedSkin));
+        if(ScriptReferences.instance.equippedSkin.skinObject == null)
+        {
+            Debug.LogError("The equipped skin variable wasn't assigned!");
+            Application.Quit();
+            return;
+        }
+        GameObject p = Instantiate(ScriptReferences.instance.equippedSkin.skinObject);
         p.transform.SetPositionAndRotation(playerSkin.transform.position, playerSkin.transform.rotation);
         p.transform.SetParent(player);
 

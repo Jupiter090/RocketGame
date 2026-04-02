@@ -4,7 +4,9 @@ using UnityEngine.UI;
 public class HealthManager : MonoBehaviour
 {
     public float maxHealth = 100f;
-    public float health = 100f;
+    [HideInInspector] float health = 100f;
+
+    [SerializeField] private GameObject metalDieEffect;
 
 
     void Start()
@@ -20,6 +22,11 @@ public class HealthManager : MonoBehaviour
 
         //Game over
         if(health > 0) return;
+        gameObject.transform.GetChild(0).gameObject.SetActive(false);
+        GameObject dieEffect = Instantiate(metalDieEffect);
+        dieEffect.transform.position = transform.position;
+        Destroy(dieEffect, 2f);
+
         ScriptReferences.instance.uiManager.GameOver();
     }
 
@@ -29,5 +36,10 @@ public class HealthManager : MonoBehaviour
         health += health + amount <= maxHealth ? amount : maxHealth - health;
         ScriptReferences.instance.uiManager.UpdateHealthBarStatus();
         StartCoroutine(ScriptReferences.instance.uiManager.IndicateToPlayer(UIManager.DamageOrRegen.Regen));
+    }
+
+    public float GetHealth()
+    {
+        return health;
     }
 }

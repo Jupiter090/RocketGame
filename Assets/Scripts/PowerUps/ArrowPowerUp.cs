@@ -2,6 +2,6 @@ public class ArrowPowerUp : PowerUp
 {
     public override void ApplyPowerUp()
     {
-        ScriptReferences.instance.effectGiver.ActivateArrowPowerUp();
+        FindFirstObjectByType<ArrowPowerUpManager>(findObjectsInactive: UnityEngine.FindObjectsInactive.Include).ActivatePowerUp();
     }
 }

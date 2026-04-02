@@ -14,9 +14,12 @@ public class ShopItemBlueprint
     public float[] levelAffection;
     public int maxUpgradeLevel;
 
+    [Space]
+    [Header("Item description")]
     [Tooltip("Put '[LEVEL]' where you want the upgrade's level to be displayed")]
     public string upgradeDescriptionTxt;
 
+    [Space]
     [Header("UI")]
     public TMP_Text priceTxt;
     public TMP_Text levelAffectionTxt;

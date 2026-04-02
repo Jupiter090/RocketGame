@@ -36,23 +36,16 @@ public class Encryption
 
     public static string Decrypt(string cipherText)
     {
-        using (Aes aes = Aes.Create())
-        {
-            aes.Key = Encoding.UTF8.GetBytes(key);
-            aes.IV = new byte[16];
+        using Aes aes = Aes.Create();
+        aes.Key = Encoding.UTF8.GetBytes(key);
+        aes.IV = new byte[16];
 
-            ICryptoTransform decryptor = aes.CreateDecryptor(aes.Key, aes.IV);
+        ICryptoTransform decryptor = aes.CreateDecryptor(aes.Key, aes.IV);
 
-            using(MemoryStream ms = new MemoryStream(Convert.FromBase64String(cipherText)))
-            {
-                using (CryptoStream cs = new CryptoStream(ms, decryptor, CryptoStreamMode.Read))
-                {
-                    using (StreamReader sr = new StreamReader(cs))
-                    {
-                        return sr.ReadToEnd();
-                    }
-                }
-            }
-        }
+        using MemoryStream ms = new(Convert.FromBase64String(cipherText));
+        using CryptoStream cs = new(ms, decryptor, CryptoStreamMode.Read);
+
+        using StreamReader sr = new(cs);
+        return sr.ReadToEnd();
     }
 }

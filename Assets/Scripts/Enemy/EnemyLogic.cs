@@ -9,7 +9,7 @@ public class EnemyLogic : MonoBehaviour
     private Rigidbody2D rb;
     private GameObject player;
     private bool wasPlayerInSight = false;
-    public bool isPlayerInSight = false;
+    [HideInInspector]public bool isPlayerInSight = false;
     private bool isShooting = false;
 
     [Header("Movement")]
@@ -20,8 +20,8 @@ public class EnemyLogic : MonoBehaviour
 
     [Range(1f, 10f)] [SerializeField]
     private float minimumDistanceFromPlayer = 1f;
-    [Range(1f, 10f)] [SerializeField]
-    private float viewDistance = 1f;
+    [Range(1f, 20f)] [SerializeField]
+    public float viewDistance = 1f;
 
     [Header("Enemy's hand")]
     [SerializeField]
@@ -43,8 +43,13 @@ public class EnemyLogic : MonoBehaviour
 
     [Space]
     [Header("Rewards")]
-    [SerializeField] [Range(1, 10f)]
-    int rewardForKilling;
+    [SerializeField] [Range(1, 10f)] int currencyForKilling;
+    [SerializeField] [Range(1, 10f)] int timeForKilling;
+    
+
+    [Space]
+    [Header("Misc")]
+    public EnemySpawner.EnemyTiers tier;
 
     float time = 0f;
 
@@ -126,7 +131,8 @@ public class EnemyLogic : MonoBehaviour
 
         Destroy(gameObject);
         Destroy(particleSys, 3f);
-        ScriptReferences.instance.uiManager.AddScore(rewardForKilling);
+        ScriptReferences.instance.uiManager.AddScore(currencyForKilling);
+        ScriptReferences.instance.timerSystem.AddTime(timeForKilling);
     }
 
     public void UpdateHealthBarSize()

@@ -8,6 +8,7 @@ public class PointsCollision : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D collision)
     {
+        //If the point is touched like player's projectile it will not count as collected
         if(!collision.gameObject.CompareTag("Player")) return;
         //Adds score
         ScriptReferences.instance.uiManager.AddScore(1);
@@ -15,14 +16,12 @@ public class PointsCollision : MonoBehaviour
         //Plays 'poof' particles
         GameObject GO = Instantiate(pointPoofGO);
         GO.transform.position = new Vector3(transform.position.x, transform.position.y, -10);
-        ParticleSystem PS = GO.GetComponent<ParticleSystem>();
-        PS.Play();
 
         ScriptReferences.instance.pointSpawner.RemovePoint(gameObject);
 
         //Adds time to player
         ScriptReferences.instance.timerSystem.AddTime(plusTime);
-        ScriptReferences.instance.uiManager.SetPlusSecondsTextVis(0.5f, plusTime);
+        ScriptReferences.instance.uiManager.SetPlusSecondsTextVis(1f, plusTime);
 
         //Plays sound
         AudioManager.instance.PlaySound("positive1");
