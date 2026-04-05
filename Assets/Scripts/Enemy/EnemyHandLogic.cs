@@ -2,21 +2,23 @@ using UnityEngine;
 
 public class EnemyHandLogic : MonoBehaviour
 {
-    private GameObject player;
+     GameObject player;
+     EnemyLogic logic;
 
-    [SerializeField] private GameObject projectile;
-    [Range(5f, 20f)] [SerializeField] private float projectileSpeed = 10f;
-    [SerializeField] private GameObject projectileSpawnPoint;
+    [SerializeField] GameObject projectile;
+    [Range(5f, 20f)] [SerializeField] float projectileSpeed = 10f;
+    [SerializeField] GameObject projectileSpawnPoint;
     ProjectilePool projectilePool;
     ParticlePool particlePool;
 
     float angle;
 
-    private Vector2 direction;
+    Vector2 direction;
 
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player");
+        logic = GetComponentInParent<EnemyLogic>();
         if(projectilePool == null)
         {
             Debug.LogWarning("The projectile pool variable wasn't set, deleting this enemy!");
@@ -34,8 +36,8 @@ public class EnemyHandLogic : MonoBehaviour
     {
         direction = (Vector2)player.transform.position - (Vector2)transform.position;
         angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg + 180f;
-        //Prevents the hand from rotating if player isn't in sight
-        if(!transform.parent.GetComponent<EnemyLogic>().isPlayerInSight) return;
+        //Prevents the hand from rotating if the enemy is idling
+        if(logic.GetState() == EnemyLogic.State.Idle) return;
         transform.rotation = Quaternion.Euler(0, 0, angle);
     }
 

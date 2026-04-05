@@ -3130,7 +3130,7 @@ MonoBehaviour:
   chanceOfT2EnemySpawning: 0
   chanceOfT3EnemySpawning: 0
   enemyPrefabs:
-  - {fileID: 343295813228264818, guid: 7ab719ffe25fe0a4c929606eafb5a444, type: 3}
+  - {fileID: 343295813228264818, guid: ba8859b2de8b8b14783f3db1e1ebc391, type: 3}
   projectilePool: {fileID: 1376831046}
   particlePool: {fileID: 1155725826}
 --- !u!1 &1435799224
