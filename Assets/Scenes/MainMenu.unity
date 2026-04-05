@@ -1540,7 +1540,6 @@ MonoBehaviour:
   uiManager: {fileID: 0}
   pointSpawner: {fileID: 0}
   timerSystem: {fileID: 0}
-  effectGiver: {fileID: 0}
   upgradeApplier: {fileID: 0}
   shopSystem: {fileID: 0}
   healthManager: {fileID: 0}

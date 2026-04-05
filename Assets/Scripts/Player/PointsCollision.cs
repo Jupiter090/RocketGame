@@ -2,9 +2,24 @@ using UnityEngine;
 
 public class PointsCollision : MonoBehaviour
 {
-    public GameObject pointPoofGO;
+    [SerializeField] GameObject pointPoofGO;
+    ParticlePool pool;
 
     public static float plusTime = 5f;
+
+    public void Initialize(ParticlePool particlePool)
+    {
+        pool = particlePool;
+    }
+
+    void Start()
+    {
+        if(pool == null)
+        {
+            Debug.LogWarning("This point doesn't have particle pool assigned, deleting this point!");
+            Destroy(gameObject);
+        }       
+    }
 
     void OnTriggerEnter2D(Collider2D collision)
     {
@@ -14,19 +29,18 @@ public class PointsCollision : MonoBehaviour
         ScriptReferences.instance.uiManager.AddScore(1);
 
         //Plays 'poof' particles
-        GameObject GO = Instantiate(pointPoofGO);
+        GameObject GO = pool.SpawnParticle(pointPoofGO);
         GO.transform.position = new Vector3(transform.position.x, transform.position.y, -10);
 
         ScriptReferences.instance.pointSpawner.RemovePoint(gameObject);
 
         //Adds time to player
-        ScriptReferences.instance.timerSystem.AddTime(plusTime);
-        ScriptReferences.instance.uiManager.SetPlusSecondsTextVis(1f, plusTime);
+        ScriptReferences.instance.timerSystem.AddTime(plusTime, true);
 
         //Plays sound
         AudioManager.instance.PlaySound("positive1");
 
-        Destroy(GO, 2f);    
+        StartCoroutine(pool.DespawnParticle(GO, 2f));    
         Destroy(gameObject);
     }
 }

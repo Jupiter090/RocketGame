@@ -192,6 +192,8 @@ GameObject:
   - component: {fileID: 343295813228264818}
   - component: {fileID: 1837414759770775906}
   - component: {fileID: 3775638354749852167}
+  - component: {fileID: -1493214908116911488}
+  - component: {fileID: -8435865853094343542}
   m_Layer: 0
   m_Name: Enemy1
   m_TagString: Enemy
@@ -320,12 +322,6 @@ MonoBehaviour:
   minimumDistanceFromPlayer: 5
   viewDistance: 8
   hand: {fileID: 3484570303229386786}
-  maxHealth: 25
-  healthBar: {fileID: 1445181936944431697}
-  healthIndicator: {fileID: 164204447343973105}
-  healthBarDecreasmentSpeed: 0.5
-  dieParticleSystemGO: {fileID: 6310917558023367070, guid: 55b58b28da7374743a7d5a77654e5dca, type: 3}
-  rewardForKilling: 2
   tier: 0
 --- !u!61 &1837414759770775906
 BoxCollider2D:
@@ -380,7 +376,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2937921152906982872}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e67cf2d24de010f43bdf9fca1edc70a0, type: 3}
   m_Name: 
@@ -396,6 +392,50 @@ MonoBehaviour:
   - {fileID: 651438207, guid: a4f41dd5759d3fd4c9d478e420faa373, type: 3}
   - {fileID: -1988296596, guid: a4f41dd5759d3fd4c9d478e420faa373, type: 3}
   frameDelay: 0.05
+--- !u!114 &-1493214908116911488
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2937921152906982872}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a28050669d89fe459da7879fcfd14ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealthManager
+  maxHealth: 25
+  healthBar: {fileID: 1445181936944431697}
+  healthIndicator: {fileID: 164204447343973105}
+  healthBarDecreasmentSpeed: 0.25
+  dieParticleSystemGO: {fileID: 6310917558023367070, guid: 55b58b28da7374743a7d5a77654e5dca, type: 3}
+  currencyForKilling: 2
+  timeForKilling: 3
+--- !u!114 &-8435865853094343542
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2937921152906982872}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 198e6e39764a7fc4cb9db20fbcc7293c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimationManager
+  animations:
+  - animationName: idleAnimation
+    frames:
+    - {fileID: -1988296596, guid: a4f41dd5759d3fd4c9d478e420faa373, type: 3}
+    - {fileID: 651438207, guid: a4f41dd5759d3fd4c9d478e420faa373, type: 3}
+    - {fileID: 1819058508, guid: a4f41dd5759d3fd4c9d478e420faa373, type: 3}
+    - {fileID: -1072671518, guid: a4f41dd5759d3fd4c9d478e420faa373, type: 3}
+    - {fileID: 1036863286, guid: a4f41dd5759d3fd4c9d478e420faa373, type: 3}
+    - {fileID: -1072671518, guid: a4f41dd5759d3fd4c9d478e420faa373, type: 3}
+    - {fileID: 1819058508, guid: a4f41dd5759d3fd4c9d478e420faa373, type: 3}
+    - {fileID: 651438207, guid: a4f41dd5759d3fd4c9d478e420faa373, type: 3}
+    - {fileID: -1988296596, guid: a4f41dd5759d3fd4c9d478e420faa373, type: 3}
+    frameDelay: 0.05
 --- !u!1 &3484570303229386786
 GameObject:
   m_ObjectHideFlags: 0

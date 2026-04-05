@@ -16,7 +16,9 @@ public class EnemySpawner : MonoBehaviour
     public List<EnemyLogic> enemyPrefabs;
     Dictionary<EnemyTiers, float> tierToChance;
 
-    private GameObject player;
+    GameObject player;
+    [SerializeField] ProjectilePool projectilePool;
+    [SerializeField] ParticlePool particlePool;
 
     void Awake()
     {
@@ -38,8 +40,15 @@ public class EnemySpawner : MonoBehaviour
 
         //If the enemy tries to spawn so the player is already in it's viewing distance it will not spawn
         if(Vector2.Distance(player.transform.position, pos) <= logic.viewDistance) return;
+
+        //Initializes the enemy and it's variables
         GameObject enemy = Instantiate(logic.gameObject);
         enemy.transform.position = pos;
+
+        EnemyHealthManager enemyHealth = enemy.GetComponent<EnemyHealthManager>();
+        EnemyHandLogic handLogic = enemy.GetComponentInChildren<EnemyHandLogic>();
+        enemyHealth.Initialize(particlePool);
+        handLogic.Initialize(projectilePool, particlePool);
     }
     public void TryToSpawnEnemy(EnemyTiers tier, Vector2 pos)
     {

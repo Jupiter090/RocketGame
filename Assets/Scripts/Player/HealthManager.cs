@@ -6,8 +6,8 @@ public class HealthManager : MonoBehaviour
     public float maxHealth = 100f;
     [HideInInspector] float health = 100f;
 
-    [SerializeField] private GameObject metalDieEffect;
-
+    [SerializeField] GameObject metalDieEffect;
+    [SerializeField] ParticlePool pool;
 
     void Start()
     {
@@ -23,9 +23,9 @@ public class HealthManager : MonoBehaviour
         //Game over
         if(health > 0) return;
         gameObject.transform.GetChild(0).gameObject.SetActive(false);
-        GameObject dieEffect = Instantiate(metalDieEffect);
+        GameObject dieEffect = pool.SpawnParticle(metalDieEffect);
         dieEffect.transform.position = transform.position;
-        Destroy(dieEffect, 2f);
+        StartCoroutine(pool.DespawnParticle(dieEffect, 2f));
 
         ScriptReferences.instance.uiManager.GameOver();
     }

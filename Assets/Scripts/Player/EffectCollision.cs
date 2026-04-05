@@ -7,10 +7,21 @@ public class EffectCollision : MonoBehaviour
     [SerializeField] GameObject ponitPoofGO;
 
     PowerUp powerUp;
+    ParticlePool pool;
 
     void Start()
     {
         powerUp = GetComponent<PowerUp>();
+        if(pool == null)
+        {
+            Debug.LogWarning("This power up point doesn't have particle pool assigned, deleting this power up point!");
+            Destroy(gameObject);
+        }
+    }
+
+    public void Initialize(ParticlePool particlePool)
+    {
+        pool = particlePool;
     }
 
     void OnTriggerEnter2D(Collider2D collision)
@@ -19,7 +30,7 @@ public class EffectCollision : MonoBehaviour
         if(!collision.gameObject.CompareTag("Player")) return;
 
         //Plays 'poof' particles
-        GameObject particles =Instantiate(ponitPoofGO);
+        GameObject particles = pool.SpawnParticle(ponitPoofGO);
         particles.transform.position = new Vector3(transform.position.x, transform.position.y, -10);
 
         powerUp.ApplyPowerUp();
@@ -27,7 +38,7 @@ public class EffectCollision : MonoBehaviour
         ScriptReferences.instance.pointSpawner.RemovePowerUp(gameObject, powerUp);
         
         AudioManager.instance.PlaySound("effectPickUp");
-        Destroy(particles, 2f);
+        StartCoroutine(pool.DespawnParticle(particles, 2f));
         Destroy(gameObject);
     }
 }

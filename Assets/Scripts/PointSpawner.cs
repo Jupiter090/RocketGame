@@ -21,6 +21,7 @@ public class PointSpawner : MonoBehaviour
     public int pointsAmount;
 
     [SerializeField] EnemySpawner enemySpawner;
+    [SerializeField] ParticlePool particlePool;
     
 
     void Start()
@@ -44,6 +45,9 @@ public class PointSpawner : MonoBehaviour
             pointGO.transform.position = new Vector3(xPos, yPos);
             pointGO.transform.SetParent(pointsEmpty.transform);
 
+            PointsCollision collision = pointGO.GetComponent<PointsCollision>();
+            collision.Initialize(particlePool);
+
             points.Add(pointGO);
             
             //Spawning of enemies in radius of 5 around the point, the chances of the enemy spawning are in the enemySpawner class
@@ -66,6 +70,9 @@ public class PointSpawner : MonoBehaviour
             GameObject effectGO = Instantiate(powerUp);
             effectGO.transform.position = new Vector3(xPos, yPos);
             effectGO.transform.SetParent(effectsEmpty.transform);
+
+            EffectCollision collision = effectGO.GetComponent<EffectCollision>();
+            collision.Initialize(particlePool);
 
             //Adds the power up to it's coresponding list
             PowerUp pu = powerUp.GetComponent<PowerUp>();

@@ -1,4 +1,4 @@
-using System;
+using System.Collections;
 using UnityEngine;
 
 public class CameraController : MonoBehaviour
@@ -7,9 +7,6 @@ public class CameraController : MonoBehaviour
     GameObject player;
 
     public bool isCentered = true;
-    
-    [Range(1f, 20f)]
-    public float cameraSpeed = 1f;
 
     public void Start()
     {
@@ -29,5 +26,27 @@ public class CameraController : MonoBehaviour
             Vector3 pos = new(player.transform.position.x - direction.x, player.transform.position.y - direction.y, -10);
             transform.position = pos;
         }
+    }
+
+    IEnumerator ShakeCamera(float time, float intensity)
+    {
+        Debug.Log("Shake");
+        Vector3 originalPos = transform.position;
+        float timeElapsed = 0f;
+        while (timeElapsed < time)
+        {
+            timeElapsed += Time.deltaTime;
+            Vector3 shakeOffset = new Vector3(Random.Range(-1f, 1f) * intensity, Random.Range(-1f, 1f) * intensity, -10);
+            transform.position = transform.position + shakeOffset;
+            
+            yield return null;
+        }
+        transform.position = originalPos;
+        yield return null;
+    }
+
+    public void ShakeCameraEffect(float time, float intensity)
+    {
+        StartCoroutine(ShakeCamera(time, intensity));
     }
 }

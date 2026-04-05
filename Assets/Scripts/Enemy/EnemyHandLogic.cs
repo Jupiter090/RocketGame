@@ -4,12 +4,11 @@ public class EnemyHandLogic : MonoBehaviour
 {
     private GameObject player;
 
-    [SerializeField]
-    private GameObject projectile;
-    [Range(5f, 20f)] [SerializeField]
-    private float projectileSpeed = 10f;
-    [SerializeField]
-    private GameObject projectileSpawnPoint;
+    [SerializeField] private GameObject projectile;
+    [Range(5f, 20f)] [SerializeField] private float projectileSpeed = 10f;
+    [SerializeField] private GameObject projectileSpawnPoint;
+    ProjectilePool projectilePool;
+    ParticlePool particlePool;
 
     float angle;
 
@@ -18,6 +17,17 @@ public class EnemyHandLogic : MonoBehaviour
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player");
+        if(projectilePool == null)
+        {
+            Debug.LogWarning("The projectile pool variable wasn't set, deleting this enemy!");
+            Destroy(gameObject);
+        }
+    }
+
+    public void Initialize(ProjectilePool projectilePool, ParticlePool particlePool)
+    {
+        this.projectilePool = projectilePool;
+        this.particlePool = particlePool;
     }
 
     void Update()
@@ -31,7 +41,8 @@ public class EnemyHandLogic : MonoBehaviour
 
     public void SpawnProjectile()
     {
-        GameObject proj = Instantiate(projectile);
+        GameObject proj = projectilePool.SpawnProjectile(ProjectilePool.Sender.Enemy);
+        proj.GetComponent<ProjectileLogic>().Initialize(projectilePool, particlePool);
 
         //Initializing the projectile's and hand's position and rotation
         transform.rotation = Quaternion.Euler(0, 0, angle);

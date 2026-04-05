@@ -406,6 +406,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &79203867
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 79203868}
+  m_Layer: 0
+  m_Name: ProjectilesEmpty
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &79203868
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 79203867}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -36.02547, y: 18.52248, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &132238953
 GameObject:
   m_ObjectHideFlags: 0
@@ -960,7 +991,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   localPoint: {fileID: 779673893}
   isCentered: 1
-  cameraSpeed: 10
 --- !u!1 &573706051
 GameObject:
   m_ObjectHideFlags: 0
@@ -1720,6 +1750,7 @@ MonoBehaviour:
   points: []
   pointsAmount: 0
   enemySpawner: {fileID: 1416750691}
+  particlePool: {fileID: 1155725826}
 --- !u!1 &948639497
 GameObject:
   m_ObjectHideFlags: 0
@@ -2254,7 +2285,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1066819503}
   m_CullTransparentMesh: 1
---- !u!1 &1137070506
+--- !u!1 &1155725825
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2262,42 +2293,48 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1137070507}
-  - component: {fileID: 1137070508}
+  - component: {fileID: 1155725827}
+  - component: {fileID: 1155725826}
   m_Layer: 0
-  m_Name: EffectGiver
+  m_Name: ParticlePool
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1137070507
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1137070506}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1903357563}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1137070508
+--- !u!114 &1155725826
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1137070506}
+  m_GameObject: {fileID: 1155725825}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 19507e4140ae85a41816f434ad1d565b, type: 3}
+  m_Script: {fileID: 11500000, guid: 0cdbdabdfab6d5f4d9a97b7711e5e220, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParticlePool
+  particlePrefabs:
+  - {fileID: 6310917558023367070, guid: 55b58b28da7374743a7d5a77654e5dca, type: 3}
+  - {fileID: 1705060185788475781, guid: dc3a0c84067623f418d81cc1f2bdf833, type: 3}
+  - {fileID: 2681091369254169026, guid: 813e256eded05cb42b1e3d02033036ce, type: 3}
+  poolSize: 15
+  emptyGO: {fileID: 2017823283}
+--- !u!4 &1155725827
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1155725825}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -35.332447, y: 18.498837, z: -0.008100157}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1903357563}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1184215132
 GameObject:
   m_ObjectHideFlags: 0
@@ -2904,6 +2941,54 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1373406300}
   m_CullTransparentMesh: 1
+--- !u!1 &1376831044
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1376831045}
+  - component: {fileID: 1376831046}
+  m_Layer: 0
+  m_Name: ProjectilePool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1376831045
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1376831044}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -35.332283, y: 18.498856, z: -0.008100157}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1903357563}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1376831046
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1376831044}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: febd7d5a7ce0ba64f9e9c4b49af4d137, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProjectilePool
+  playerProjectilePrefab: {fileID: 7441582890950174459, guid: e967b049bccf0864296bbea8a721cce5, type: 3}
+  enemyProjectilePrefab: {fileID: 7441582890950174459, guid: cbf883e3b3417684ebffe4e8ab07a532, type: 3}
+  poolSize: 30
+  projectilesEmptyGO: {fileID: 79203867}
 --- !u!1 &1386934659
 GameObject:
   m_ObjectHideFlags: 0
@@ -3046,6 +3131,8 @@ MonoBehaviour:
   chanceOfT3EnemySpawning: 0
   enemyPrefabs:
   - {fileID: 343295813228264818, guid: 7ab719ffe25fe0a4c929606eafb5a444, type: 3}
+  projectilePool: {fileID: 1376831046}
+  particlePool: {fileID: 1155725826}
 --- !u!1 &1435799224
 GameObject:
   m_ObjectHideFlags: 0
@@ -4269,10 +4356,11 @@ Transform:
   - {fileID: 918130985}
   - {fileID: 1977521320}
   - {fileID: 295811365}
-  - {fileID: 1137070507}
   - {fileID: 1787147129}
   - {fileID: 1435799225}
   - {fileID: 1416750690}
+  - {fileID: 1376831045}
+  - {fileID: 1155725827}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1912490612
@@ -4814,6 +4902,37 @@ MonoBehaviour:
   shootBtn: {fileID: 1295895413}
   loadingImgGO: {fileID: 259782101}
   shootingCooldown: 1
+--- !u!1 &2017823283
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2017823284}
+  m_Layer: 0
+  m_Name: ParticlesEmpty
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2017823284
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2017823283}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -21.8966, y: 29.51161, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2062934976
 GameObject:
   m_ObjectHideFlags: 0
@@ -5120,6 +5239,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShootingLogic
   projectile: {fileID: 7441582890950174459, guid: e967b049bccf0864296bbea8a721cce5, type: 3}
+  projectilePool: {fileID: 1376831046}
+  particlePool: {fileID: 1155725826}
   projectileSpeed: 15
   projectileDamage: 1
 --- !u!1 &3072828286104047290
@@ -5242,8 +5363,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthManager
   maxHealth: 100
-  health: 100
   metalDieEffect: {fileID: 6310917558023367070, guid: 55b58b28da7374743a7d5a77654e5dca, type: 3}
+  pool: {fileID: 1155725826}
 --- !u!61 &8108403715420858455
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -10112,3 +10233,5 @@ SceneRoots:
   - {fileID: 1867696608}
   - {fileID: 1753347706}
   - {fileID: 1491442878}
+  - {fileID: 79203868}
+  - {fileID: 2017823284}

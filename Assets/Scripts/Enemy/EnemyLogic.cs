@@ -26,25 +26,6 @@ public class EnemyLogic : MonoBehaviour
     [Header("Enemy's hand")]
     [SerializeField]
     private GameObject hand;
-
-    [Space]
-    [Header("Enemy health")]
-    [SerializeField]
-    float maxHealth = 100;
-    float health = 100;
-    [SerializeField]
-    GameObject healthBar;
-    [SerializeField]
-    RectTransform healthIndicator;
-    [SerializeField] [Range(0.1f, 1f)]
-    float healthBarDecreasmentSpeed = 0.5f;
-    [SerializeField]
-    GameObject dieParticleSystemGO;
-
-    [Space]
-    [Header("Rewards")]
-    [SerializeField] [Range(1, 10f)] int currencyForKilling;
-    [SerializeField] [Range(1, 10f)] int timeForKilling;
     
 
     [Space]
@@ -52,6 +33,7 @@ public class EnemyLogic : MonoBehaviour
     public EnemySpawner.EnemyTiers tier;
 
     float time = 0f;
+    Vector2 distance;
 
     void Start()
     {
@@ -60,14 +42,12 @@ public class EnemyLogic : MonoBehaviour
 
         rb = GetComponent<Rigidbody2D>();
         player = GameObject.FindGameObjectWithTag("Player");
-        health = maxHealth;
     }
 
     void Update()
     {
         CheckIfPlayerIsInSight();
         CheckIfCanShoot();
-        UpdateHealthBarSize();
     }
 
     void FixedUpdate()
@@ -90,8 +70,9 @@ public class EnemyLogic : MonoBehaviour
     
     void CheckIfPlayerIsInSight()
     {
-       //Checks if player is in the radius around the enemy
-        if(Vector2.Distance(player.transform.position, transform.position) > viewDistance) {isPlayerInSight = false; return;}
+        //Checks if player is in the radius around the enemy
+        distance = player.transform.position - transform.position;
+        if(distance.sqrMagnitude > viewDistance*viewDistance) {isPlayerInSight = false; return;}
         //Makes sure when player leave the field of view of enemy it takes at least 2 seconds to comeback into it and start shooting againg,
         //otherwise player could just jumpt inbetween in and out of the view and the enemy would shoot ridiculous amount
         if(time < 2f) return;
@@ -116,28 +97,5 @@ public class EnemyLogic : MonoBehaviour
     {
         hand.GetComponent<EnemyHandLogic>().SpawnProjectile();
         AudioManager.instance.PlaySound("shoot");
-    }
-
-    public void TakeDamage(float amount)
-    {
-        health-=amount;
-        healthBar.SetActive(true);
-        if(health > 0) return;
-
-        //If the enemy dies
-        GameObject particleSys = Instantiate(dieParticleSystemGO);
-        particleSys.transform.position = transform.position;
-        AudioManager.instance.PlaySound("enemyDie");
-
-        Destroy(gameObject);
-        Destroy(particleSys, 3f);
-        ScriptReferences.instance.uiManager.AddScore(currencyForKilling);
-        ScriptReferences.instance.timerSystem.AddTime(timeForKilling);
-    }
-
-    public void UpdateHealthBarSize()
-    {
-        float sizeX = Mathf.MoveTowards(healthIndicator.localScale.x, health/maxHealth, Time.deltaTime * healthBarDecreasmentSpeed);
-        healthIndicator.localScale = new Vector2(sizeX, healthIndicator.localScale.y);
     }
 }

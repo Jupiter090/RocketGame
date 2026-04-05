@@ -20,9 +20,11 @@ public class TimerSystem : MonoBehaviour
         timeLeft = MathF.Round(timeLeft, 1);
     }
     
-    public void AddTime(float amount)
+    public void AddTime(float amount, bool showAddedTimeText = false)
     {
         timeLeft += amount;
+        if(!showAddedTimeText) return;
+        ScriptReferences.instance.uiManager.SetPlusSecondsTextVis(0.5f, amount);
     }
 
     void Update()
