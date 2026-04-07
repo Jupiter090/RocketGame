@@ -1,10 +1,24 @@
+using UnityEngine;
+
 public class ScoreMultiplierPowerUpUpgrade : Upgrade
 {
+    PowerUpsSpawner spawner;
+
+    void Awake()
+    {
+        spawner = FindAnyObjectByType<PowerUpsSpawner>();
+
+        if(spawner == null)
+        {
+            Debug.LogAssertion("Couldn't find any PowerUpsSpawner!");
+        }
+    }
+
     public override void ApplyUpgrade()
     {
         base.ApplyUpgrade();
-        power = ScriptReferences.instance.pointSpawner.powerUps.Find(powerUp => powerUp is ScoreMultiplierPowerUp);
-        power.amount = (int)item.itemBlueprint.levelAffection[item.upgradeLevel];
+        power = spawner.powerUps.Find(powerUp => powerUp is ScoreMultiplierPowerUp);
+        power.SetAmountToSpawn((int)item.itemBlueprint.levelAffection[item.upgradeLevel]);
         FindAnyObjectByType<ScoreMultiplierManager>(findObjectsInactive: UnityEngine.FindObjectsInactive.Include).SetTime(15f);
     }
 }

@@ -7,6 +7,7 @@ public class PointsCollision : MonoBehaviour
     ScoreLogic scoreLogic;
 
     public static float plusTime = 5f;
+    const float DELAY_FOR_PARTICLES_DESPAWN = 2f;
 
     public void Initialize(ParticlePool particlePool, ScoreLogic scoreLogic)
     {
@@ -33,6 +34,7 @@ public class PointsCollision : MonoBehaviour
         //Plays 'poof' particles
         GameObject GO = pool.SpawnParticle(pointPoofGO);
         GO.transform.position = new Vector3(transform.position.x, transform.position.y, -10);
+        pool.DespawnParticle(GO, DELAY_FOR_PARTICLES_DESPAWN);
 
         ScriptReferences.instance.pointSpawner.RemovePoint(gameObject);
 
@@ -40,9 +42,6 @@ public class PointsCollision : MonoBehaviour
         ScriptReferences.instance.timerSystem.AddTime(plusTime, true);
 
         //Plays sound
-        AudioManager.instance.PlaySound("positive1");
-
-        StartCoroutine(pool.DespawnParticle(GO, 2f));    
-        Destroy(gameObject);
+        AudioManager.instance.PlaySound("positive1");   
     }
 }

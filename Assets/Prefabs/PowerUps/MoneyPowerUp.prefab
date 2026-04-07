@@ -152,7 +152,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73952637b73567a4188f9ebaa3716b02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ponitPoofGO: {fileID: 1705060185788475781, guid: dc3a0c84067623f418d81cc1f2bdf833, type: 3}
+  pointPoofGO: {fileID: 1705060185788475781, guid: dc3a0c84067623f418d81cc1f2bdf833, type: 3}
 --- !u!114 &2676442628406732140
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -165,4 +165,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3319d49288c9964881bc152c3334883, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoneyPowerUp
-  amount: 0

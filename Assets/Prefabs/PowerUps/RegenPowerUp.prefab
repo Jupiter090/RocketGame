@@ -152,7 +152,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73952637b73567a4188f9ebaa3716b02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ponitPoofGO: {fileID: 1705060185788475781, guid: dc3a0c84067623f418d81cc1f2bdf833, type: 3}
+  pointPoofGO: {fileID: 1705060185788475781, guid: dc3a0c84067623f418d81cc1f2bdf833, type: 3}
 --- !u!114 &185212369278879760
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -165,5 +165,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 306dcaa1379994944abe9b3242e33961, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RegenPowerUp
-  amount: 0
-  points: []
+  healthToRegenerate: 7

@@ -8,7 +8,7 @@ public class ScriptReferences : MonoBehaviour
     public TouchControl touchControl;
     public CameraController cameraController;
     public UIManager uiManager;
-    public PointSpawner pointSpawner;
+    public PointsSpawner pointSpawner;
     public TimerSystem timerSystem;
     public UpgradeApplier upgradeApplier;
     public ShopSystem shopSystem;
@@ -41,7 +41,7 @@ public class ScriptReferences : MonoBehaviour
         touchControl = FindFirstObjectByType<TouchControl>();
         cameraController = FindFirstObjectByType<CameraController>();
         uiManager = FindFirstObjectByType<UIManager>();
-        pointSpawner = FindFirstObjectByType<PointSpawner>();
+        pointSpawner = FindFirstObjectByType<PointsSpawner>();
         timerSystem = FindAnyObjectByType<TimerSystem>();
         upgradeApplier = FindAnyObjectByType<UpgradeApplier>();
         shopSystem = FindAnyObjectByType<ShopSystem>();

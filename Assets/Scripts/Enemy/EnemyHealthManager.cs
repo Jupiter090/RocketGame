@@ -57,7 +57,7 @@ public class EnemyHealthManager : MonoBehaviour
         AudioManager.instance.PlaySound("enemyDie");
 
         Destroy(gameObject);
-        StartCoroutine(particlePool.DespawnParticle(particleSys, DELAY_ON_PARTICLE_DESPAWN));
+        StartCoroutine(particlePool.CountdownToDespawnParticle(particleSys, DELAY_ON_PARTICLE_DESPAWN));
 
         scoreLogic.AddScore(currencyForKilling);
         ScriptReferences.instance.timerSystem.AddTime(timeForKilling, true);

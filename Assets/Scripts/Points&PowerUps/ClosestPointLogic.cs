@@ -5,7 +5,7 @@ using UnityEngine;
 public class ClosestPointLogic : MonoBehaviour
 {
     [SerializeField] GameObject player;
-    [SerializeField] PointSpawner pointSpawner;
+    [SerializeField] PointsSpawner pointSpawner;
 
     GameObject closestPoint;
 
@@ -24,6 +24,7 @@ public class ClosestPointLogic : MonoBehaviour
         GameObject closestPoint = points[0];
         foreach (GameObject point in points)
         {
+            if(!point.activeInHierarchy) continue;
             float distance = (point.transform.position - player.transform.position).sqrMagnitude;
             if(distance > smallestDistance) continue;
 

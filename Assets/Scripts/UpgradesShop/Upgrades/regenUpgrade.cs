@@ -1,10 +1,24 @@
+using UnityEngine;
+
 public class RegenUpgrade : Upgrade
 {
     RegenPowerUp regen;
+    PowerUpsSpawner spawner;
+
+    void Awake()
+    {
+        spawner = FindAnyObjectByType<PowerUpsSpawner>();
+
+        if(spawner == null)
+        {
+            Debug.LogAssertion("Couldn't find any PowerUpsSpawner!");
+        }
+    }
+
     public override void ApplyUpgrade()
     {
         base.ApplyUpgrade();
-        regen = ScriptReferences.instance.pointSpawner.powerUps.Find(powerUp => powerUp is RegenPowerUp) as RegenPowerUp;
+        regen = spawner.powerUps.Find(powerUp => powerUp is RegenPowerUp) as RegenPowerUp;
         regen.healthToRegenerate = (int)item.itemBlueprint.levelAffection[item.upgradeLevel];
     }
 }

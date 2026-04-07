@@ -63,7 +63,7 @@ public class ParticlePool : MonoBehaviour
         return particle;
     }
 
-    public IEnumerator DespawnParticle(GameObject particle, float delay = 0f)
+    public IEnumerator CountdownToDespawnParticle(GameObject particle, float delay)
     {
         yield return new WaitForSeconds(delay);
 
@@ -74,5 +74,10 @@ public class ParticlePool : MonoBehaviour
         }
         particle.SetActive(false);
         prefabToDictionary[particleInfo.prefab].Enqueue(particle);
+    }
+
+    public void DespawnParticle(GameObject particle, float delay = 0f)
+    {
+        StartCoroutine(CountdownToDespawnParticle(particle, delay));
     }
 }

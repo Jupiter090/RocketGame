@@ -152,7 +152,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73952637b73567a4188f9ebaa3716b02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ponitPoofGO: {fileID: 1705060185788475781, guid: dc3a0c84067623f418d81cc1f2bdf833, type: 3}
+  pointPoofGO: {fileID: 1705060185788475781, guid: dc3a0c84067623f418d81cc1f2bdf833, type: 3}
 --- !u!114 &-4252230222026257298
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -165,7 +165,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 37838a09a202d544481d7a16136be31a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpeedPowerUp
-  amount: 0
-  points: []
-  index: 0
-  type: 2

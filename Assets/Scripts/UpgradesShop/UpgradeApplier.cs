@@ -14,7 +14,7 @@ public class UpgradeApplier : MonoBehaviour
 
         upgrades.ForEach(upgrade => upgrade.GetComponent<Upgrade>().ApplyUpgrade());
         
-        ScriptReferences.instance.pointSpawner.SpawnEverything();
+        ScriptReferences.instance.pointSpawner.SpawnAllPointsAndEffects();
     }
 
 }

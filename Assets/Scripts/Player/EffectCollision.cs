@@ -4,10 +4,13 @@ using UnityEngine;
 [RequireComponent(typeof(PowerUp))]
 public class EffectCollision : MonoBehaviour
 {
-    [SerializeField] GameObject ponitPoofGO;
+    [SerializeField] GameObject pointPoofGO;
 
     PowerUp powerUp;
     ParticlePool pool;
+    PowerUpsSpawner powerUpsSpawner;
+
+    const float DELAY_FOR_PARTICLES_DESPAWN = 2f;
 
     void Start()
     {
@@ -19,9 +22,10 @@ public class EffectCollision : MonoBehaviour
         }
     }
 
-    public void Initialize(ParticlePool particlePool)
+    public void Initialize(ParticlePool particlePool, PowerUpsSpawner powerUpsSpawner)
     {
         pool = particlePool;
+        this.powerUpsSpawner = powerUpsSpawner;
     }
 
     void OnTriggerEnter2D(Collider2D collision)
@@ -30,15 +34,14 @@ public class EffectCollision : MonoBehaviour
         if(!collision.gameObject.CompareTag("Player")) return;
 
         //Plays 'poof' particles
-        GameObject particles = pool.SpawnParticle(ponitPoofGO);
+        GameObject particles = pool.SpawnParticle(pointPoofGO);
         particles.transform.position = new Vector3(transform.position.x, transform.position.y, -10);
+        pool.DespawnParticle(particles, DELAY_FOR_PARTICLES_DESPAWN);
 
         powerUp.ApplyPowerUp();
         
-        ScriptReferences.instance.pointSpawner.RemovePowerUp(gameObject, powerUp);
+        powerUpsSpawner.RemovePowerUp(gameObject, powerUp);
         
         AudioManager.instance.PlaySound("effectPickUp");
-        StartCoroutine(pool.DespawnParticle(particles, 2f));
-        Destroy(gameObject);
     }
 }

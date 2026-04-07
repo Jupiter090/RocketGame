@@ -24,6 +24,6 @@ public class PointSpawnPowerUp : PowerUp
     {
         ScriptReferences.instance.pointSpawner.SpawnPoints(5);
         messageUI.ShowMessage("Spawned 5 points", SHOW_MESSAGE_FOR);
-        closestPointLogic.FindClosestPoint(ScriptReferences.instance.pointSpawner.points);
+        closestPointLogic.FindClosestPoint(ScriptReferences.instance.pointSpawner.GetPoints());
     }
 }

@@ -3,6 +3,7 @@ using UnityEngine;
 public class ArrowUpgrade : Upgrade
 {
     PointingArrowUI pointingArrowUI;
+    PowerUpsSpawner spawner;
 
     void Awake()
     {
@@ -12,19 +13,25 @@ public class ArrowUpgrade : Upgrade
         {
             Debug.LogAssertion("There wasn't any pointingArrowUI found!");
         }
+        spawner = FindAnyObjectByType<PowerUpsSpawner>();
+
+        if(spawner == null)
+        {
+            Debug.LogAssertion("Couldn't find any PowerUpsSpawner!");
+        }
     }
 
     public override void ApplyUpgrade()
     {
         base.ApplyUpgrade();
-        power = ScriptReferences.instance.pointSpawner.powerUps.Find(powerUp => powerUp is ArrowPowerUp);
+        power = spawner.powerUps.Find(powerUp => powerUp is ArrowPowerUp);
         if(item.upgradeLevel == 5)
         {
             pointingArrowUI.ActivateArrow();
-            power.amount = 0;
+            power.SetAmountToSpawn(0);
             return;
         }
-        power.amount = item.upgradeLevel == 0 ? 0 : 5;
+        power.SetAmountToSpawn(item.upgradeLevel == 0 ? 0 : 5);
         FindAnyObjectByType<ArrowPowerUpManager>(findObjectsInactive: UnityEngine.FindObjectsInactive.Include).SetTime(item.itemBlueprint.levelAffection[item.upgradeLevel]);
     }
 }
