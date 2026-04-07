@@ -1,12 +1,26 @@
+using UnityEngine;
+
 public class ArrowUpgrade : Upgrade
 {
+    PointingArrowUI pointingArrowUI;
+
+    void Awake()
+    {
+        pointingArrowUI = FindAnyObjectByType<PointingArrowUI>();
+
+        if(pointingArrowUI == null)
+        {
+            Debug.LogAssertion("There wasn't any pointingArrowUI found!");
+        }
+    }
+
     public override void ApplyUpgrade()
     {
         base.ApplyUpgrade();
         power = ScriptReferences.instance.pointSpawner.powerUps.Find(powerUp => powerUp is ArrowPowerUp);
         if(item.upgradeLevel == 5)
         {
-            ScriptReferences.instance.uiManager.arrow.SetActive(true);
+            pointingArrowUI.ActivateArrow();
             power.amount = 0;
             return;
         }

@@ -1,8 +1,22 @@
+using UnityEngine;
+
 public class MoneyMultiplierUpgrade : Upgrade
 {
+    GameOverUI gameOverUI;
+
+    void Awake()
+    {
+        gameOverUI = FindAnyObjectByType<GameOverUI>();
+        if(gameOverUI == null)
+        {
+            Debug.LogAssertion("Couldn't find any GameOverUI!");
+        }
+
+    }
+
     public override void ApplyUpgrade()
     {
         base.ApplyUpgrade();
-        ScriptReferences.instance.uiManager.moneyMultiplier = item.itemBlueprint.levelAffection[item.upgradeLevel];
+        gameOverUI.moneyMultiplier = item.itemBlueprint.levelAffection[item.upgradeLevel];
     }
 }

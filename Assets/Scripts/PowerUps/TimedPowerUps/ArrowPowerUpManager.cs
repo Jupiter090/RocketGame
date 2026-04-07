@@ -1,15 +1,19 @@
+using UnityEngine;
+
 public class ArrowPowerUpManager : TimedPowerUp
 {
+    [SerializeField] PointingArrowUI pointingArrowUI;
+
     public override void ActivatePowerUp()
     {
         base.ActivatePowerUp();
 
         //Logic
-        ScriptReferences.instance.uiManager.arrow.SetActive(true);
+        pointingArrowUI.ActivateArrow();
     }
     protected override void StopTimedPowerUp()
     {
         base.StopTimedPowerUp();
-        ScriptReferences.instance.uiManager.arrow.SetActive(false);
+        pointingArrowUI.DeactivateArrow();
     }
 }

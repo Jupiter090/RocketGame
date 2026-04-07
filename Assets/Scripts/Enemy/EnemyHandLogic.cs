@@ -19,23 +19,25 @@ public class EnemyHandLogic : MonoBehaviour
     {
         player = GameObject.FindGameObjectWithTag("Player");
         logic = GetComponentInParent<EnemyLogic>();
-        if(projectilePool == null)
-        {
-            Debug.LogWarning("The projectile pool variable wasn't set, deleting this enemy!");
-            Destroy(gameObject);
-        }
     }
 
     public void Initialize(ProjectilePool projectilePool, ParticlePool particlePool)
     {
         this.projectilePool = projectilePool;
         this.particlePool = particlePool;
+
+        if(this.projectilePool == null || this.particlePool == null)
+        {
+            Debug.LogWarning("The projectile pool variable wasn't set, deactivating this enemy!");
+            gameObject.transform.parent.gameObject.SetActive(false);
+        }
     }
 
     void Update()
     {
-        direction = (Vector2)player.transform.position - (Vector2)transform.position;
+        direction = player.transform.position - transform.position;
         angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg + 180f;
+
         //Prevents the hand from rotating if the enemy is idling
         if(logic.GetState() == EnemyLogic.State.Idle) return;
         transform.rotation = Quaternion.Euler(0, 0, angle);

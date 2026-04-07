@@ -5,8 +5,11 @@ using UnityEngine.SocialPlatforms.Impl;
 
 public class TimerSystem : MonoBehaviour
 {
-    public float timeLeft;
-    public TMP_Text timerTxt;
+    [SerializeField] float timeLeft;
+    [SerializeField] TMP_Text timerTxt;
+
+    [SerializeField] GameOverUI gameOverUI;
+    [SerializeField] AddedTimeUI addedTimeUI;
 
     public void StartTimer()
     {
@@ -24,14 +27,14 @@ public class TimerSystem : MonoBehaviour
     {
         timeLeft += amount;
         if(!showAddedTimeText) return;
-        ScriptReferences.instance.uiManager.SetPlusSecondsTextVis(0.5f, amount);
+        addedTimeUI.SetAddedTimeTextVis(0.5f, amount);
     }
 
     void Update()
     {   //Ends game once time has ran out
         if(timeLeft <= 0 && !TouchControl.hasEnded)
         {
-            ScriptReferences.instance.uiManager.GameOver();   
+            gameOverUI.GameOver();   
             return;
         }
 

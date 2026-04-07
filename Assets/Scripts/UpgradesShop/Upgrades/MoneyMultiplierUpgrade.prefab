@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7910582231925655836}
   - component: {fileID: 5619445587829294685}
+  - component: {fileID: 6947732948129372722}
   m_Layer: 0
   m_Name: MoneyMultiplierUpgrade
   m_TagString: Untagged
@@ -26,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 1877277880542059364}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.65238, y: 75.41475, z: 0}
+  m_LocalPosition: {x: 62.93337, y: -39.34435, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -44,3 +45,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d1870b00e0f3ac4298c42bb670c1fb2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MoneyMultiplierUpgrade
+  gameOverUI: {fileID: 0}
+--- !u!114 &6947732948129372722
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1877277880542059364}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d72b2b4391774e546955cf9a6576b9d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShopItem
+  itemBlueprint:
+    upgradeName: 
+    price: []
+    levelAffection: []
+    maxUpgradeLevel: 0
+    upgradeDescriptionTxt: 
+    priceTxt: {fileID: 0}
+    levelAffectionTxt: {fileID: 0}
+    upgradeLvlTxt: {fileID: 0}
+    buyButton: {fileID: 0}
+    upgrade: {fileID: 0}
+  upgradeLevel: 0

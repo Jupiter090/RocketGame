@@ -1,7 +1,10 @@
 fileFormatVersion: 2
-guid: a4f41dd5759d3fd4c9d478e420faa373
+guid: 0708e2b7df71f2e45890626f30c48bf3
 TextureImporter:
-  internalIDToNameTable: []
+  internalIDToNameTable:
+  - first:
+      213: -1312425610674050113
+    second: Enemy1_idle_anim_1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -123,7 +126,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Enemy1_0
+      name: Enemy1_idle_anim_1_0
       rect:
         serializedVersion: 2
         x: 0
@@ -136,16 +139,16 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: -1
       bones: []
-      spriteID: 17f2ad878cb1546459f80b9bc6a8ae4e
-      internalID: -203553672
+      spriteID: fbbe5a15cd359cde0800000000000000
+      internalID: -1312425610674050113
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy1_1
+      name: Enemy1_idle_anim_1_1
       rect:
         serializedVersion: 2
         x: 1024
@@ -160,14 +163,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: c48d25c492b07084585556f988f7a180
-      internalID: -1988296596
+      spriteID: bdf3ef763c20cd64bb0991f64338624f
+      internalID: -149696865
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy1_2
+      name: Enemy1_idle_anim_1_2
       rect:
         serializedVersion: 2
         x: 2048
@@ -182,14 +185,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 40fbdd9fb61a3574e89705c96c8c8626
-      internalID: 651438207
+      spriteID: 88f4113003f263a4ca2bff15e60f8fe1
+      internalID: -1056572374
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy1_3
+      name: Enemy1_idle_anim_1_3
       rect:
         serializedVersion: 2
         x: 0
@@ -204,14 +207,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 5809a40cb4ab5d047ab9cb89d207dd75
-      internalID: 1819058508
+      spriteID: 619c548ca3429d94c98f5e18de099257
+      internalID: 529366341
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy1_4
+      name: Enemy1_idle_anim_1_4
       rect:
         serializedVersion: 2
         x: 1024
@@ -226,14 +229,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 3b61674a3e1db87428f378fecccdaf19
-      internalID: -1072671518
+      spriteID: 65f09de1790192e4dbf1f81cb6ca94ed
+      internalID: -1916153853
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Enemy1_5
+      name: Enemy1_idle_anim_1_5
       rect:
         serializedVersion: 2
         x: 2048
@@ -248,8 +251,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 4fed82da66c6b0f44be51fca0edbb1dc
-      internalID: 1036863286
+      spriteID: 8ba81c9b5003a5c41b880dcb8442d1d0
+      internalID: 191116704
       vertices: []
       indices: 
       edges: []
@@ -258,8 +261,8 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
-    internalID: 1537655665
+    spriteID: 06560107c487b1b4d86b60db141cf213
+    internalID: 0
     vertices: []
     indices: 
     edges: []
@@ -272,12 +275,12 @@ TextureImporter:
       - key: SpriteEditor.SliceSettings
         value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":2.0},"gridSpriteSize":{"x":1024.0,"y":1024.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Enemy1_0: -203553672
-      Enemy1_1: -1988296596
-      Enemy1_2: 651438207
-      Enemy1_3: 1819058508
-      Enemy1_4: -1072671518
-      Enemy1_5: 1036863286
+      Enemy1_idle_anim_1_0: -1312425610674050113
+      Enemy1_idle_anim_1_1: -149696865
+      Enemy1_idle_anim_1_2: -1056572374
+      Enemy1_idle_anim_1_3: 529366341
+      Enemy1_idle_anim_1_4: -1916153853
+      Enemy1_idle_anim_1_5: 191116704
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

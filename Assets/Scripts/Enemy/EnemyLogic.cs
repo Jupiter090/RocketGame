@@ -8,15 +8,14 @@ public class EnemyLogic : MonoBehaviour
     Rigidbody2D rb;
     GameObject player;
     AnimationManager animationManager;
+    EnemyHandLogic handLogic;
     Vector2 direction;
-
-    [HideInInspector]public bool isPlayerInSight = false;
 
     [Header("Movement")]
     [Range(1f,10f)] [SerializeField] [Tooltip("Speed which the enemy is moving towards the player")]
     private float movementSpeed = 1f;
     [Range(1f, 10f)] [SerializeField] [Tooltip("Speed which the enemy decacelarates after the player is too close")]
-    private float deacelarationSpeed = 3f;
+    private float decelerationSpeed = 3f;
 
     [Range(1f, 10f)] [SerializeField]
     private float distanceToShootFrom = 1f;
@@ -31,7 +30,7 @@ public class EnemyLogic : MonoBehaviour
     [Space]
     [Header("Misc")]
     public EnemySpawner.EnemyTiers tier;
-    [SerializeField] [Range(0.5f, 10f)] float cooldownOnShooting = 2f;
+    [SerializeField] [Range(0.5f, 10f)] float  cooldownOnShooting = 2f;
 
 
     public enum State{Idle, Chase, Shoot}
@@ -44,6 +43,7 @@ public class EnemyLogic : MonoBehaviour
 
         rb = GetComponent<Rigidbody2D>();
         animationManager = GetComponent<AnimationManager>();
+        handLogic = GetComponentInChildren<EnemyHandLogic>();
         player = GameObject.FindGameObjectWithTag("Player");
 
         OnIdleState();
@@ -97,7 +97,8 @@ public class EnemyLogic : MonoBehaviour
             int delay = UnityEngine.Random.Range(1, 11);
             yield return new WaitForSeconds(delay);
 
-            animationManager.PlayAnimation("idleAnimation");
+            int version = UnityEngine.Random.Range(1, 3);
+            animationManager.PlayAnimation("idleAnimation" + version);
         }
     }
 
@@ -108,7 +109,8 @@ public class EnemyLogic : MonoBehaviour
     void OnChaseState()
     {
         currentState = State.Chase;
-        CancelInvoke();
+        animationManager.PlayAnimation("chaseAnimation");
+        CancelInvoke(nameof(Shoot));
     }
 
     void FixedUpdateChaseState()
@@ -139,7 +141,7 @@ public class EnemyLogic : MonoBehaviour
         direction = player.transform.position - transform.position;
 
         //Smooth slowing down of the enemy when it's near player
-        rb.linearVelocity = Vector2.Lerp(rb.linearVelocity, Vector2.zero, Time.fixedDeltaTime * deacelarationSpeed);
+        rb.linearVelocity = Vector2.Lerp(rb.linearVelocity, Vector2.zero, Time.fixedDeltaTime * decelerationSpeed);
 
         if(direction.sqrMagnitude > (distanceToShootFrom * distanceToShootFrom))
         {
@@ -149,7 +151,7 @@ public class EnemyLogic : MonoBehaviour
 
     void Shoot()
     {
-        hand.GetComponent<EnemyHandLogic>().SpawnProjectile();
+        handLogic.SpawnProjectile();
         AudioManager.instance.PlaySound("shoot");
     }
 

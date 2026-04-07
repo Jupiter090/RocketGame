@@ -4,12 +4,14 @@ public class PointsCollision : MonoBehaviour
 {
     [SerializeField] GameObject pointPoofGO;
     ParticlePool pool;
+    ScoreLogic scoreLogic;
 
     public static float plusTime = 5f;
 
-    public void Initialize(ParticlePool particlePool)
+    public void Initialize(ParticlePool particlePool, ScoreLogic scoreLogic)
     {
         pool = particlePool;
+        this.scoreLogic = scoreLogic;
     }
 
     void Start()
@@ -26,7 +28,7 @@ public class PointsCollision : MonoBehaviour
         //If the point is touched like player's projectile it will not count as collected
         if(!collision.gameObject.CompareTag("Player")) return;
         //Adds score
-        ScriptReferences.instance.uiManager.AddScore(1);
+        scoreLogic.AddScore(1);
 
         //Plays 'poof' particles
         GameObject GO = pool.SpawnParticle(pointPoofGO);

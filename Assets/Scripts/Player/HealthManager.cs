@@ -3,11 +3,15 @@ using UnityEngine.UI;
 
 public class HealthManager : MonoBehaviour
 {
-    public float maxHealth = 100f;
+    [SerializeField] float maxHealth = 100f;
     [HideInInspector] float health = 100f;
 
     [SerializeField] GameObject metalDieEffect;
     [SerializeField] ParticlePool pool;
+    [SerializeField] HitIndicatorUI hitIndicatorUI;
+
+    [SerializeField] GameOverUI gameOverUI;
+    [SerializeField] PlayerHealthBarUI healthBarUI;
 
     void Start()
     {
@@ -17,8 +21,8 @@ public class HealthManager : MonoBehaviour
     public void TakeDamage(float amount)
     {
         health -= amount;
-        ScriptReferences.instance.uiManager.UpdateHealthBarStatus();
-        StartCoroutine(ScriptReferences.instance.uiManager.IndicateToPlayer(UIManager.DamageOrRegen.Damage));
+        healthBarUI.UpdateHealthBarStatus();
+        StartCoroutine(hitIndicatorUI.IndicateToPlayer(HitIndicatorUI.DamageOrRegen.Damage));
 
         //Game over
         if(health > 0) return;
@@ -27,19 +31,27 @@ public class HealthManager : MonoBehaviour
         dieEffect.transform.position = transform.position;
         StartCoroutine(pool.DespawnParticle(dieEffect, 2f));
 
-        ScriptReferences.instance.uiManager.GameOver();
+        gameOverUI.GameOver();
     }
 
     public void AddHealth(float amount)
     {
         //Makes sure that health doesn't surpass maxHealth
         health += health + amount <= maxHealth ? amount : maxHealth - health;
-        ScriptReferences.instance.uiManager.UpdateHealthBarStatus();
-        StartCoroutine(ScriptReferences.instance.uiManager.IndicateToPlayer(UIManager.DamageOrRegen.Regen));
+        healthBarUI.UpdateHealthBarStatus();
+        StartCoroutine(hitIndicatorUI.IndicateToPlayer(HitIndicatorUI.DamageOrRegen.Regen));
     }
 
     public float GetHealth()
     {
         return health;
+    }
+    public float GetMaxHealth()
+    {
+        return maxHealth;
+    }
+    public void SetMaxHealth(float maxHealth)
+    {
+        this.maxHealth = maxHealth;
     }
 }

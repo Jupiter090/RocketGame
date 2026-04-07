@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SocialPlatforms.Impl;
 
 public class PointSpawner : MonoBehaviour
 {
@@ -22,6 +23,8 @@ public class PointSpawner : MonoBehaviour
 
     [SerializeField] EnemySpawner enemySpawner;
     [SerializeField] ParticlePool particlePool;
+    [SerializeField] ScoreLogic scoreLogic;
+    [SerializeField] ClosestPointLogic closestPointLogic;
     
 
     void Start()
@@ -46,7 +49,7 @@ public class PointSpawner : MonoBehaviour
             pointGO.transform.SetParent(pointsEmpty.transform);
 
             PointsCollision collision = pointGO.GetComponent<PointsCollision>();
-            collision.Initialize(particlePool);
+            collision.Initialize(particlePool, scoreLogic);
 
             points.Add(pointGO);
             
@@ -90,6 +93,7 @@ public class PointSpawner : MonoBehaviour
     public void SpawnEverything()
     {
         SpawnPoints(pointsAmount, 100, 100);
+        closestPointLogic.FindClosestPoint(points);
         powerUps.ForEach(powerUp => SpawnPowerUp(powerUp.gameObject, powerUp.amount, 150, 150));
     }
 
@@ -105,7 +109,7 @@ public class PointSpawner : MonoBehaviour
             SpawnEverything();
         }
 
-        ScriptReferences.instance.uiManager.closestPoint = ScriptReferences.instance.uiManager.FindClosestPoint(points);
+        closestPointLogic.FindClosestPoint(points);
     }
     
 

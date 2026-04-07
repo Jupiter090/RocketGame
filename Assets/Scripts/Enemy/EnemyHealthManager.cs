@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class EnemyHealthManager : MonoBehaviour
@@ -24,43 +25,51 @@ public class EnemyHealthManager : MonoBehaviour
     [Space]
     [Header("Misc")]
     ParticlePool particlePool;
+    ScoreLogic scoreLogic;
+
+    const float DELAY_ON_PARTICLE_DESPAWN = 2f;
 
     void Start()
     {
         health = maxHealth;
     }
 
-    public void Initialize(ParticlePool particlePool)
+    public void Initialize(ParticlePool particlePool, ScoreLogic scoreLogic)
     {
         this.particlePool = particlePool;
-    }
-
-    void Update()
-    {
-        UpdateHealthBarSize();
+        this.scoreLogic = scoreLogic;
     }
 
     public void TakeDamage(float amount)
     {
         health-=amount;
         healthBar.SetActive(true);
-        if(health > 0) return;
+
+        //Updates health bar
+        StartCoroutine(UpdateHealthBarSize());
 
         //If the enemy dies
+        if(health > 0) return;
+        //Effects & sounds
         ScriptReferences.instance.cameraController.ShakeCameraEffect(0.25f, 0.25f);
         GameObject particleSys = particlePool.SpawnParticle(dieParticleSystemGO);
         particleSys.transform.position = transform.position;
         AudioManager.instance.PlaySound("enemyDie");
 
         Destroy(gameObject);
-        StartCoroutine(particlePool.DespawnParticle(particleSys, 2f));
-        ScriptReferences.instance.uiManager.AddScore(currencyForKilling);
+        StartCoroutine(particlePool.DespawnParticle(particleSys, DELAY_ON_PARTICLE_DESPAWN));
+
+        scoreLogic.AddScore(currencyForKilling);
         ScriptReferences.instance.timerSystem.AddTime(timeForKilling, true);
     }
 
-    public void UpdateHealthBarSize()
+    IEnumerator UpdateHealthBarSize()
     {
-        float sizeX = Mathf.MoveTowards(healthIndicator.localScale.x, health/maxHealth, Time.deltaTime * healthBarDecreasmentSpeed);
-        healthIndicator.localScale = new Vector2(sizeX, healthIndicator.localScale.y);
+        while (healthIndicator.localScale.x != health/maxHealth)
+        {
+            float sizeX = Mathf.MoveTowards(healthIndicator.localScale.x, health/maxHealth, Time.deltaTime * healthBarDecreasmentSpeed);
+            healthIndicator.localScale = new Vector2(sizeX, healthIndicator.localScale.y);
+            yield return null;
+        }
     }
 }
