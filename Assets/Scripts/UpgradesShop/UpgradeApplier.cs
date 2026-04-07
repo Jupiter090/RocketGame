@@ -7,6 +7,8 @@ public class UpgradeApplier : MonoBehaviour
 
     private ShopItem[] upgrades;
 
+    [SerializeField] PointsSpawner pointsSpawner;
+
     public void ApplyUpgrades()
     {
         upgrades = FindAnyObjectByType<ShopSystem>().shopItems;
@@ -14,7 +16,7 @@ public class UpgradeApplier : MonoBehaviour
 
         upgrades.ForEach(upgrade => upgrade.GetComponent<Upgrade>().ApplyUpgrade());
         
-        ScriptReferences.instance.pointSpawner.SpawnAllPointsAndEffects();
+        pointsSpawner.SpawnAllPointsAndEffects();
     }
 
 }

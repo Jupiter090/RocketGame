@@ -35,6 +35,8 @@ public class AddedTimeUI : MonoBehaviour
             float a = Mathf.Lerp(0, 1, timeAddedTimeTxtShownFor/timeToShowForAddedTimeTxt);
             addedTimeIndicator.color = new Color(addedTimeIndicator.color.r, addedTimeIndicator.color.g, addedTimeIndicator.color.b, a);
             timeAddedTimeTxtShownFor -= Time.deltaTime;
+
+            yield return null;
         }
 
         //After the transition is completed

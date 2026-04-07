@@ -1,6 +1,5 @@
+using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
-using EasyTextEffects.Editor.MyBoxCopy.Extensions;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -25,36 +24,34 @@ public abstract class TimedPowerUp : MonoBehaviour
     {
         panelTransform = panel.GetComponent<RectTransform>();
         timedPowerUps.Add(this);
-    }
-
-    void Update()
-    {
-        RunPowerUp();
+        gameObject.SetActive(false);
     }
 
     public virtual void ActivatePowerUp()
     {
-        isActive = true;
         timeElapsed = 0f;
-        index = amountOfPowerUpsActive;
-        amountOfPowerUpsActive++;
+        if(!isActive) index = amountOfPowerUpsActive;
+        if(!isActive) amountOfPowerUpsActive++;
+        isActive = true;
 
         panel.SetActive(true);
+        StartCoroutine(RunPowerUp());
     }
 
-    void RunPowerUp()
+    IEnumerator RunPowerUp()
     {
-        if(!isActive) return;
-
-        //When time has elapsed
-        if(timeElapsed > time)
+        while(timeElapsed < time)
         {
-            StopTimedPowerUp();
-        }
+            timeElapsed += Time.deltaTime;
+            progressBar.fillAmount = 1 - timeElapsed / time;
+            panelTransform.anchoredPosition = new Vector2(panelTransform.anchoredPosition.x, offsetFromBottom + panelTransform.rect.height * index);
+            yield return null;
 
-        timeElapsed += Time.deltaTime;
-        progressBar.fillAmount = 1 - timeElapsed / time;
-        panelTransform.anchoredPosition = new Vector2(panelTransform.anchoredPosition.x, offsetFromBottom + panelTransform.rect.height * index);
+        }
+        //When time has elapsed
+        StopTimedPowerUp();
+
+        
     }
 
     protected virtual void StopTimedPowerUp()
