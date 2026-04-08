@@ -1,10 +1,11 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 public abstract class PowerUp : MonoBehaviour
 {
-    [HideInInspector] int amount;
-    [HideInInspector] readonly List<GameObject> points = new List<GameObject>();
+    int amount;
+    List<GameObject> points = new List<GameObject>();
     int amountOfActivePoints;
 
     public abstract void ApplyPowerUp();
@@ -42,5 +43,10 @@ public abstract class PowerUp : MonoBehaviour
     {
         if(amount < 0 ) return;
         amountOfActivePoints = amount;
+    }
+
+    public void ResetPowerUpsList()
+    {
+        points = new List<GameObject>();
     }
 }

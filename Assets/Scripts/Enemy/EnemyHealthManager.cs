@@ -26,6 +26,8 @@ public class EnemyHealthManager : MonoBehaviour
     [Header("Misc")]
     ParticlePool particlePool;
     ScoreLogic scoreLogic;
+    CameraController cameraController;
+    TimerSystem timerSystem;
 
     const float DELAY_ON_PARTICLE_DESPAWN = 2f;
 
@@ -34,10 +36,12 @@ public class EnemyHealthManager : MonoBehaviour
         health = maxHealth;
     }
 
-    public void Initialize(ParticlePool particlePool, ScoreLogic scoreLogic)
+    public void Initialize(ParticlePool particlePool, ScoreLogic scoreLogic, CameraController cameraController, TimerSystem timerSystem)
     {
         this.particlePool = particlePool;
         this.scoreLogic = scoreLogic;
+        this.cameraController = cameraController;
+        this.timerSystem = timerSystem;
     }
 
     public void TakeDamage(float amount)
@@ -51,7 +55,7 @@ public class EnemyHealthManager : MonoBehaviour
         //If the enemy dies
         if(health > 0) return;
         //Effects & sounds
-        ScriptReferences.instance.cameraController.ShakeCameraEffect(0.25f, 0.25f);
+        cameraController.ShakeCameraEffect(0.25f, 0.25f);
         GameObject particleSys = particlePool.SpawnParticle(dieParticleSystemGO);
         particleSys.transform.position = transform.position;
         AudioManager.instance.PlaySound("enemyDie");
@@ -60,7 +64,7 @@ public class EnemyHealthManager : MonoBehaviour
         StartCoroutine(particlePool.CountdownToDespawnParticle(particleSys, DELAY_ON_PARTICLE_DESPAWN));
 
         scoreLogic.AddScore(currencyForKilling);
-        ScriptReferences.instance.timerSystem.AddTime(timeForKilling, true);
+        timerSystem.AddTime(timeForKilling, true);
     }
 
     IEnumerator UpdateHealthBarSize()

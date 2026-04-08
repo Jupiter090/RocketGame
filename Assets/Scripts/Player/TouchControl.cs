@@ -1,9 +1,9 @@
 using System;
 using UnityEngine;
-using UnityEngine.EventSystems;
 
 public class TouchControl : MonoBehaviour
 {
+    [Header("UI")]
     [SerializeField] GameObject centre;
     [SerializeField] GameObject touchDot;
     [SerializeField] GameObject joyStick;
@@ -14,13 +14,17 @@ public class TouchControl : MonoBehaviour
 
     [SerializeField] Renderer backgroudRenderer;
 
+    [Space] [Header("Movement")]
     [Range(1f, 100f)] [SerializeField] private float speed = 1f;
-    public float speedMultiplier;
+    float speedMultiplier;
     public static ParticleSystem wooshParticles;
 
-    private bool isFirstTouch = true;
-    private bool playedSound = false;
-    public static bool hasEnded = false;
+    bool isFirstTouch = true;
+    bool playedSound = false;
+    bool hasEnded = false;
+
+    [Space] [Header("Misc")]
+    [SerializeField] TimerSystem timerSystem;
 
     void Start()
     {
@@ -89,7 +93,7 @@ public class TouchControl : MonoBehaviour
         }
         if (isFirstTouch)
         {
-            ScriptReferences.instance.timerSystem.StartTimer();
+            timerSystem.StartTimer();
             isFirstTouch = false;
         }
 
@@ -122,5 +126,22 @@ public class TouchControl : MonoBehaviour
             AudioManager.instance.PlaySound("rocketExhaust");
             playedSound = true;
         }
+    }
+
+    public void SetSpeedMultiplier(float amount)
+    {
+        speedMultiplier = amount;
+    }
+    public float GetSpeedMultiplier()
+    {
+        return speedMultiplier;
+    }
+    public bool HasEnded()
+    {
+        return hasEnded;
+    }
+    public void SetHasEnded(bool hasEnded)
+    {
+        this.hasEnded = hasEnded;
     }
 }

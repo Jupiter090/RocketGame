@@ -12,9 +12,10 @@ public class ShopSystem : MonoBehaviour
 
     public GameObject shopItemParent;
 
+    [SerializeField] UpgradeApplier upgradeApplier;
+
     public void Start()
     {
-        if(SceneManager.GetActiveScene().buildIndex != 0) return;
         LoadArrays();
     }
 
@@ -36,6 +37,9 @@ public class ShopSystem : MonoBehaviour
             return;
         }
         LoadItems(itemsLevels);
+
+        if(SceneManager.GetActiveScene().buildIndex == 0) return;
+        upgradeApplier.ApplyUpgrades();
     }
 
     public void BuyItem(string itemName)

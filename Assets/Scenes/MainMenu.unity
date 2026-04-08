@@ -1535,14 +1535,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ea6563d78b43ff468042d24b4811941, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  touchControl: {fileID: 0}
-  cameraController: {fileID: 0}
-  uiManager: {fileID: 0}
-  pointSpawner: {fileID: 0}
-  timerSystem: {fileID: 0}
-  upgradeApplier: {fileID: 0}
-  shopSystem: {fileID: 0}
-  healthManager: {fileID: 0}
   equippedSkin:
     skinName: 
     skinObject: {fileID: 0}
@@ -21805,6 +21797,50 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1825013651}
   m_CullTransparentMesh: 1
+--- !u!1 &1834337299
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1834337301}
+  - component: {fileID: 1834337300}
+  m_Layer: 0
+  m_Name: EquippedSkinInfo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1834337300
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1834337299}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c93513b4dcfd0bb49873a17b373759c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EquippedSkinInfo
+--- !u!4 &1834337301
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1834337299}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 14.97244, y: 44.24371, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1835392686
 GameObject:
   m_ObjectHideFlags: 0
@@ -25781,3 +25817,4 @@ SceneRoots:
   - {fileID: 1245019004}
   - {fileID: 121888365}
   - {fileID: 1124595654}
+  - {fileID: 1834337301}

@@ -11,20 +11,23 @@ public class PointsSpawner : MonoBehaviour
     [SerializeField] GameObject point;
     [SerializeField] GameObject player;
     
-    //Just for organisation in unity hierarchy
+    //Just for organization in unity hierarchy
     [SerializeField] GameObject pointsEmpty;
 
     //List of every point
-    List<GameObject> points = new();
+    readonly List<GameObject> points = new();
     int amountOfActivePoints;
 
-    public int pointsAmount;
+    int pointsAmount;
+    float addedTime = 0f;
 
+    //Dependencies
     [SerializeField] EnemySpawner enemySpawner;
     [SerializeField] ParticlePool particlePool;
     [SerializeField] ScoreLogic scoreLogic;
     [SerializeField] ClosestPointLogic closestPointLogic;
     [SerializeField] PowerUpsSpawner powerUpsSpawner;
+    [SerializeField] TimerSystem timerSystem;
 
     const int RADIUS_FOR_ENEMY_SPAWNING = 10;
 
@@ -37,16 +40,16 @@ public class PointsSpawner : MonoBehaviour
             float yPos = Random.Range(player.transform.position.y - rangeY, player.transform.position.y + rangeY);
 
             //Spawns new points if the list was empty, or if the amount to spawn is more than the previous one
-            if(points == new List<GameObject>() || i > points.Count - 1)
+            if(points.Count == 0 || i > points.Count - 1)
             {
-                GameObject pointGO = Instantiate(point);
-                pointGO.transform.position = new Vector3(xPos, yPos);
-                pointGO.transform.SetParent(pointsEmpty.transform);
+                GameObject pointGo = Instantiate(point);
+                pointGo.transform.position = new Vector3(xPos, yPos);
+                pointGo.transform.SetParent(pointsEmpty.transform);
 
-                PointsCollision collision = pointGO.GetComponent<PointsCollision>();
-                collision.Initialize(particlePool, scoreLogic);
+                PointsCollision collision = pointGo.GetComponent<PointsCollision>();
+                collision.Initialize(particlePool, scoreLogic, this, timerSystem, addedTime);
 
-                points.Add(pointGO);
+                points.Add(pointGo);
             }
             //Reactivates already spawned points
             else
@@ -93,13 +96,12 @@ public class PointsSpawner : MonoBehaviour
         return points;
     }
 
-    public void FindAllPoints()
+    public void SetAddedTime(float amount)
     {
-        points = new List<GameObject>();
-        GameObject[] p = GameObject.FindGameObjectsWithTag("Point");
-        for (int i = 0; i < p.Length; i++)
-        {
-            points.Add(p[i]);
-        }
+        addedTime = amount;
+    }
+    public void SetPointsAmount(int amount)
+    {
+        pointsAmount = amount;
     }
 }

@@ -6,7 +6,7 @@ using UnityEngine.UI;
 public abstract class TimedPowerUp : MonoBehaviour
 {
     [HideInInspector] public int index = 0;
-    bool isActive = false;
+    protected bool isActive = false;
     public static int amountOfPowerUpsActive = 0;
     public static List<TimedPowerUp> timedPowerUps = new();
 

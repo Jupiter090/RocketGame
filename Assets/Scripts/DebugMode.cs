@@ -28,10 +28,5 @@ public class DebugMode : MonoBehaviour
             CurrencyManager.instance.AddMoney(100);
             FindFirstObjectByType<MainMenuUI>().RefreshMoneyIndicators();
         }
-        if (Input.GetKeyDown(KeyCode.G))
-        {
-            Debug.Log("1");
-            ScriptReferences.instance.cameraController.ShakeCameraEffect(0.25f, 0.5f);
-        }
     }
 }

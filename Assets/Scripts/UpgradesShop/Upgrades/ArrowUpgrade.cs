@@ -5,8 +5,9 @@ public class ArrowUpgrade : Upgrade
     PointingArrowUI pointingArrowUI;
     PowerUpsSpawner spawner;
 
-    void Awake()
+    protected override void SetVariables()
     {
+        if (isMainMenu) return;
         pointingArrowUI = FindAnyObjectByType<PointingArrowUI>();
 
         if(pointingArrowUI == null)

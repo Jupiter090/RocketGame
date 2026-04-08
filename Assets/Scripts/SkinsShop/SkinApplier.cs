@@ -12,13 +12,15 @@ public class SkinApplier : MonoBehaviour
         Transform player = playerSkin.transform.parent;
         skins = FindFirstObjectByType<SkinShop>().skins;
 
-        if(ScriptReferences.instance.equippedSkin.skinObject == null)
+        SkinItem equippedSkin = EquippedSkinInfo.instance.GetEquippedSkin();
+
+        if(equippedSkin == null)
         {
             Debug.LogError("The equipped skin variable wasn't assigned!");
             Application.Quit();
             return;
         }
-        GameObject p = Instantiate(ScriptReferences.instance.equippedSkin.skinObject);
+        GameObject p = Instantiate(equippedSkin.skinObject);
         p.transform.SetPositionAndRotation(playerSkin.transform.position, playerSkin.transform.rotation);
         p.transform.SetParent(player);
 

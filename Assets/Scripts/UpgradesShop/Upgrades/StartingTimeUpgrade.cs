@@ -1,8 +1,24 @@
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
 public class StartingTimeUpgrade : Upgrade
 {
+    TimerSystem timerSystem;
+
+    protected override void SetVariables()
+    {
+        if (isMainMenu) return;
+        timerSystem = FindAnyObjectByType<TimerSystem>();
+        Debug.Log(timerSystem);
+        if(timerSystem == null)
+        {
+            Debug.LogAssertion("There wasn't any TimerSystem found!");
+        }       
+    }
     public override void ApplyUpgrade()
     {
         base.ApplyUpgrade();
-        ScriptReferences.instance.timerSystem.AddTime(item.itemBlueprint.levelAffection[item.upgradeLevel]);
+
+        timerSystem.AddTime(item.itemBlueprint.levelAffection[item.upgradeLevel]);
     }
 }

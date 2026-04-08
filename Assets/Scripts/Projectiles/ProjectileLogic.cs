@@ -15,6 +15,8 @@ public class ProjectileLogic : MonoBehaviour
     [SerializeField] [Range(1f, 20f)] int projectileDamage = 1;
     [SerializeField] ProjectilePool.Sender sender;
 
+    [SerializeField] HealthManager healthManager;
+
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player");
@@ -68,7 +70,7 @@ public class ProjectileLogic : MonoBehaviour
         if(isPlayer)
         {
             ps.transform.LookAt(player.transform.position);
-            ScriptReferences.instance.healthManager.TakeDamage(projectileDamage);
+            healthManager.TakeDamage(projectileDamage);
         }
         else if (isEnemy)
         {

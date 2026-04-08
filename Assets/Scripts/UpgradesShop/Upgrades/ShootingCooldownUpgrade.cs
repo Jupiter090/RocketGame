@@ -1,12 +1,12 @@
-
 using UnityEngine;
 
 public class ShootingCooldownUpgrade : Upgrade
 {
     ShootingUI shootingUI;
 
-    void Awake()
+    protected override void SetVariables()
     {
+        if (isMainMenu) return;
         shootingUI = FindAnyObjectByType<ShootingUI>();
         if(shootingUI == null)
         {

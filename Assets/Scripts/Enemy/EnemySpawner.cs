@@ -20,6 +20,8 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] ProjectilePool projectilePool;
     [SerializeField] ParticlePool particlePool;
     [SerializeField] ScoreLogic scoreLogic;
+    [SerializeField] CameraController cameraController;
+    [SerializeField] TimerSystem timerSystem;
 
     void Awake()
     {
@@ -48,7 +50,7 @@ public class EnemySpawner : MonoBehaviour
 
         EnemyHealthManager enemyHealth = enemy.GetComponent<EnemyHealthManager>();
         EnemyHandLogic handLogic = enemy.GetComponentInChildren<EnemyHandLogic>();
-        enemyHealth.Initialize(particlePool, scoreLogic);
+        enemyHealth.Initialize(particlePool, scoreLogic, cameraController, timerSystem);
         handLogic.Initialize(projectilePool, particlePool);
     }
     public void TryToSpawnEnemy(EnemyTiers tier, Vector2 pos)

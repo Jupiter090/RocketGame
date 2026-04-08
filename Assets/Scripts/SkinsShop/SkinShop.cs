@@ -34,7 +34,7 @@ public class SkinShop : MonoBehaviour
         //Technical part
         item.isBought = true;
 
-        SaveSkins.SaveSkinsToJson(skins, ScriptReferences.instance.equippedSkin);
+        SaveSkins.SaveSkinsToJson(skins, EquippedSkinInfo.instance.GetEquippedSkin());
         AudioManager.instance.PlaySound("click");
     }
 
@@ -52,7 +52,7 @@ public class SkinShop : MonoBehaviour
                 if(item.equipButton != null) item.equipButton.interactable = !item.isEquiped;
                 equippedSkin = item.isEquiped ? item : equippedSkin;
             }
-            ScriptReferences.instance.equippedSkin = equippedSkin;
+            EquippedSkinInfo.instance.SetEquippedSkin(equippedSkin);
             return;
         }
 
@@ -67,12 +67,12 @@ public class SkinShop : MonoBehaviour
             skins[i].isEquiped = loadedSkins[i].isEquiped;
             if(skins[i].isEquiped) equippedSkin = skins[i];
         }
-        ScriptReferences.instance.equippedSkin = equippedSkin;
+        EquippedSkinInfo.instance.SetEquippedSkin(equippedSkin);
     }
 
     public void EquipSkin(string skinName)
     {
-        SkinItem oldSkin = ScriptReferences.instance.equippedSkin;
+        SkinItem oldSkin = EquippedSkinInfo.instance.GetEquippedSkin();
         SkinItem newSkin = skins.Find(skin => skin.skinName == skinName);
         if(newSkin == null)
         {
@@ -80,7 +80,7 @@ public class SkinShop : MonoBehaviour
             return;
         }
 
-        ScriptReferences.instance.equippedSkin = newSkin;
+        EquippedSkinInfo.instance.SetEquippedSkin(newSkin);
         oldSkin.isEquiped = false;
         oldSkin.equipButton.interactable = true;
         newSkin.isEquiped = true;

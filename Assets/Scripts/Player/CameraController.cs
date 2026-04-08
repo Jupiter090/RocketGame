@@ -8,6 +8,8 @@ public class CameraController : MonoBehaviour
 
     public bool isCentered = true;
 
+    [SerializeField] TouchControl touchControl;
+
     public void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player");
@@ -16,7 +18,7 @@ public class CameraController : MonoBehaviour
     void Update()
     {
         //Stops moving camera once the game has ended
-        if(TouchControl.hasEnded) return;
+        if(touchControl.HasEnded()) return;
 
         Vector2 direction = player.transform.position - transform.position;
         float distance = direction.magnitude;

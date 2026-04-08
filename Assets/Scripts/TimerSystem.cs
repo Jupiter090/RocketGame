@@ -10,6 +10,7 @@ public class TimerSystem : MonoBehaviour
 
     [SerializeField] GameOverUI gameOverUI;
     [SerializeField] AddedTimeUI addedTimeUI;
+    [SerializeField] TouchControl touchControl;
 
     public void StartTimer()
     {
@@ -32,7 +33,7 @@ public class TimerSystem : MonoBehaviour
 
     void Update()
     {   //Ends game once time has ran out
-        if(timeLeft <= 0 && !TouchControl.hasEnded)
+        if(timeLeft <= 0 && !touchControl.HasEnded())
         {
             gameOverUI.GameOver();   
             return;

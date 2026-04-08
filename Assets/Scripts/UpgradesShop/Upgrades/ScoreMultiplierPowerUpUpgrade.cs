@@ -4,8 +4,9 @@ public class ScoreMultiplierPowerUpUpgrade : Upgrade
 {
     PowerUpsSpawner spawner;
 
-    void Awake()
+    protected override void SetVariables()
     {
+        if (isMainMenu) return;
         spawner = FindAnyObjectByType<PowerUpsSpawner>();
 
         if(spawner == null)

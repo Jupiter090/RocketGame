@@ -2378,7 +2378,7 @@ MonoBehaviour:
   index: 0
   panel: {fileID: 968895891}
   progressBar: {fileID: 1222081499}
-  pointingArrowUI: {fileID: 0}
+  pointingArrowUI: {fileID: 1690051590}
 --- !u!1 &971589270
 GameObject:
   m_ObjectHideFlags: 0
@@ -3515,7 +3515,7 @@ MonoBehaviour:
   index: 0
   panel: {fileID: 1386934659}
   progressBar: {fileID: 1373406302}
-  scoreLogic: {fileID: 0}
+  scoreLogic: {fileID: 1431851124}
 --- !u!1 &1416750689
 GameObject:
   m_ObjectHideFlags: 0

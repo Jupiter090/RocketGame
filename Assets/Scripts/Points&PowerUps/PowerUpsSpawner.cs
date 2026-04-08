@@ -16,7 +16,7 @@ public class PowerUpsSpawner : MonoBehaviour
 
     public void SpawnPowerUp(GameObject powerUp, int amount, float rangeX, float rangeY)
     {
-        //Adds the power up to it's coresponding list
+        //Adds the power up to it's corresponding list
         PowerUp pu = powerUp.GetComponent<PowerUp>();
         List<GameObject> powerUps = pu.GetPowerUps();
         pu.SetAmountOfActivePowerUps(amount);
@@ -27,16 +27,16 @@ public class PowerUpsSpawner : MonoBehaviour
             float yPos = Random.Range(player.transform.position.y - rangeY, player.transform.position.y + rangeY);
 
             //Spawns new power ups if the list is empty, or if the amount is more than the previous amount
-            if(powerUps == new List<GameObject>() || i > powerUps.Count - 1)
+            if(powerUps.Count == 0 || i > powerUps.Count - 1)
             {
-                GameObject powerUpGO = Instantiate(powerUp);
-                powerUpGO.transform.position = new Vector3(xPos, yPos);
-                powerUpGO.transform.SetParent(powerUpsEmpty.transform);
+                GameObject powerUpGo = Instantiate(powerUp);
+                powerUpGo.transform.position = new Vector3(xPos, yPos);
+                powerUpGo.transform.SetParent(powerUpsEmpty.transform);
 
-                EffectCollision collision = powerUpGO.GetComponent<EffectCollision>();
+                EffectCollision collision = powerUpGo.GetComponent<EffectCollision>();
                 collision.Initialize(particlePool, this);
-                //Adds the power up to it's coresponding list
-                pu.AddPowerUp(powerUpGO);
+                //Adds the power up to it's corresponding list
+                pu.AddPowerUp(powerUpGo);
             }
             //Reactivates the power ups
             else
@@ -60,6 +60,10 @@ public class PowerUpsSpawner : MonoBehaviour
 
     public void SpawnAllPowerUps()
     {
-        powerUps.ForEach(pu => SpawnPowerUp(pu.gameObject, pu.GetAmountToSpawn(), RADIUS_FOR_POWER_UPS_SPAWNING, RADIUS_FOR_POWER_UPS_SPAWNING));
+        foreach (PowerUp pu in powerUps)
+        {
+            pu.ResetPowerUpsList();
+            SpawnPowerUp(pu.gameObject, pu.GetAmountToSpawn(), RADIUS_FOR_POWER_UPS_SPAWNING, RADIUS_FOR_POWER_UPS_SPAWNING);   
+        }
     }
 }

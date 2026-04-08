@@ -19,7 +19,7 @@ public class AnimationManager : MonoBehaviour
     {
         AnimationBase animation = null;;
         //Finds the animation in the array
-        foreach(AnimationBase ani in animations)
+        foreach(var ani in animations)
         {
             if(ani.animationName != name) continue;
             animation = ani;

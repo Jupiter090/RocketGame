@@ -1,18 +1,24 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class PointsCollision : MonoBehaviour
 {
-    [SerializeField] GameObject pointPoofGO;
+    [FormerlySerializedAs("pointPoofGO")] [SerializeField] GameObject pointPoofGo;
     ParticlePool pool;
     ScoreLogic scoreLogic;
+    PointsSpawner pointsSpawner;
+    TimerSystem timerSystem;
 
-    public static float plusTime = 5f;
+    float addedTime = 5f;
     const float DELAY_FOR_PARTICLES_DESPAWN = 2f;
 
-    public void Initialize(ParticlePool particlePool, ScoreLogic scoreLogic)
+    public void Initialize(ParticlePool particlePool, ScoreLogic scoreLogic, PointsSpawner pointsSpawner, TimerSystem timerSystem, float addedTime)
     {
         pool = particlePool;
         this.scoreLogic = scoreLogic;
+        this.pointsSpawner = pointsSpawner;
+        this.timerSystem = timerSystem;
+        this.addedTime = addedTime;
     }
 
     void Start()
@@ -32,14 +38,14 @@ public class PointsCollision : MonoBehaviour
         scoreLogic.AddScore(1);
 
         //Plays 'poof' particles
-        GameObject GO = pool.SpawnParticle(pointPoofGO);
+        GameObject GO = pool.SpawnParticle(pointPoofGo);
         GO.transform.position = new Vector3(transform.position.x, transform.position.y, -10);
         pool.DespawnParticle(GO, DELAY_FOR_PARTICLES_DESPAWN);
 
-        ScriptReferences.instance.pointSpawner.RemovePoint(gameObject);
+       pointsSpawner.RemovePoint(gameObject);
 
         //Adds time to player
-        ScriptReferences.instance.timerSystem.AddTime(plusTime, true);
+        timerSystem.AddTime(addedTime, true);
 
         //Plays sound
         AudioManager.instance.PlaySound("positive1");   

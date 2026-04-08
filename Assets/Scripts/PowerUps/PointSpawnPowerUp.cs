@@ -5,6 +5,7 @@ public class PointSpawnPowerUp : PowerUp
     MessageUI messageUI;
     const float SHOW_MESSAGE_FOR = 2f;
     ClosestPointLogic closestPointLogic;
+    PointsSpawner pointsSpawner;
 
     void Awake()
     {
@@ -18,12 +19,17 @@ public class PointSpawnPowerUp : PowerUp
         {
             Debug.LogAssertion("Couldn't find any ClosestPointLogic!");
         }
+        pointsSpawner = FindAnyObjectByType<PointsSpawner>();
+        if(pointsSpawner == null)
+        {
+            Debug.LogAssertion("Couldn't find any PointsSpawner!");
+        }
     }
 
     public override void ApplyPowerUp()
     {
-        ScriptReferences.instance.pointSpawner.SpawnPoints(5);
+        pointsSpawner.SpawnPoints(5);
         messageUI.ShowMessage("Spawned 5 points", SHOW_MESSAGE_FOR);
-        closestPointLogic.FindClosestPoint(ScriptReferences.instance.pointSpawner.GetPoints());
+        closestPointLogic.FindClosestPoint(pointsSpawner.GetPoints());
     }
 }

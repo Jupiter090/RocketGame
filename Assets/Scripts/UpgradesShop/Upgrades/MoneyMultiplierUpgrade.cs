@@ -4,8 +4,9 @@ public class MoneyMultiplierUpgrade : Upgrade
 {
     GameOverUI gameOverUI;
 
-    void Awake()
+    protected override void SetVariables()
     {
+        if (isMainMenu) return;
         gameOverUI = FindAnyObjectByType<GameOverUI>();
         if(gameOverUI == null)
         {
@@ -17,6 +18,6 @@ public class MoneyMultiplierUpgrade : Upgrade
     public override void ApplyUpgrade()
     {
         base.ApplyUpgrade();
-        gameOverUI.moneyMultiplier = item.itemBlueprint.levelAffection[item.upgradeLevel];
+        gameOverUI.SetMoneyMultiplier((int)item.itemBlueprint.levelAffection[item.upgradeLevel]);
     }
 }

@@ -4,8 +4,9 @@ public class MaxHealthUpgrade : Upgrade
 {
     HealthManager healthManager;
 
-    void Awake()
+    protected override void SetVariables()
     {
+        if (isMainMenu) return;
         healthManager = FindAnyObjectByType<HealthManager>();
         if(healthManager == null)
         {
