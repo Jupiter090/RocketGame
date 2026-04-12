@@ -8,31 +8,33 @@ public class ProjectileLogic : MonoBehaviour
     [SerializeField] GameObject projectileHitParticle;
     ProjectilePool projectilePool;
     ParticlePool particlePool;
+    HealthManager healthManager;
 
     [HideInInspector] public Vector2 direction;
-    private GameObject player;
+    GameObject player;
 
     [SerializeField] [Range(1f, 20f)] int projectileDamage = 1;
     [SerializeField] ProjectilePool.Sender sender;
 
-    [SerializeField] HealthManager healthManager;
-
+    const float TIME_PROJECTILE_EXISTS_FOR = 5f;
+    
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player");
         direction = player.transform.position - transform.position;
 
-        if(projectilePool == null || particlePool == null)
+        if(projectilePool == null || particlePool == null || (healthManager == null && sender == ProjectilePool.Sender.Enemy))
         {
             Debug.LogWarning("The pool variables weren't set, deleting this projectile!");
             Destroy(gameObject);
         }
     }
 
-    public void Initialize(ProjectilePool projectilePool, ParticlePool particlePool)
+    public void Initialize(ProjectilePool projectilePool, ParticlePool particlePool, HealthManager healthManager = null)
     {
         this.projectilePool = projectilePool;
         this.particlePool = particlePool;
+        this.healthManager = healthManager;
         time = 0f;
     }
 
@@ -43,8 +45,8 @@ public class ProjectileLogic : MonoBehaviour
 
     public void CountdownToDeletion()
     {
-        //Let's the projectile exist only for 5 seconds
-        if(time < 5f)
+        //Lets the projectile exist only for 5 seconds
+        if(time < TIME_PROJECTILE_EXISTS_FOR)
         {
            time += Time.deltaTime;
            return;
@@ -72,7 +74,7 @@ public class ProjectileLogic : MonoBehaviour
             ps.transform.LookAt(player.transform.position);
             healthManager.TakeDamage(projectileDamage);
         }
-        else if (isEnemy)
+        else
         {
             ps.transform.LookAt(collision.transform.position);
             collision.gameObject.GetComponent<EnemyHealthManager>().TakeDamage(projectileDamage);

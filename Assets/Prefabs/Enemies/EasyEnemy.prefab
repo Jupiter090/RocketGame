@@ -189,12 +189,12 @@ GameObject:
   - component: {fileID: 1695856209264619181}
   - component: {fileID: 4262549985341715113}
   - component: {fileID: 7050958770936409589}
+  - component: {fileID: 5739434719479693310}
   - component: {fileID: 1837414759770775906}
-  - component: {fileID: 343295813228264818}
   - component: {fileID: -1493214908116911488}
   - component: {fileID: -8435865853094343542}
   m_Layer: 0
-  m_Name: Enemy1
+  m_Name: EasyEnemy
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -303,6 +303,26 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!114 &5739434719479693310
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2937921152906982872}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5cf002b97384683a16c9c59dc37d49a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EasyEnemy
+  movementSpeed: 5
+  decelerationSpeed: 3
+  distanceToShootFrom: 5
+  viewDistance: 8
+  hand: {fileID: 3484570303229386786}
+  tier: 0
+  cooldownOnShooting: 2
+  amountOfIdleAnimations: 2
 --- !u!61 &1837414759770775906
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -349,25 +369,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &343295813228264818
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2937921152906982872}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4bd31739021def642afd8fb57fb8ef48, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyLogic
-  movementSpeed: 5
-  deacelarationSpeed: 3
-  distanceToShootFrom: 5
-  viewDistance: 8
-  hand: {fileID: 3484570303229386786}
-  tier: 0
-  cooldownOnShooting: 2
 --- !u!114 &-1493214908116911488
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -554,6 +555,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHandLogic
   projectile: {fileID: 7441582890950174459, guid: cbf883e3b3417684ebffe4e8ab07a532, type: 3}
   projectileSpeed: 5
+  projectileSpeedAtSpecialAttacks: 0
   projectileSpawnPoint: {fileID: 9153242264233589482}
 --- !u!1 &5721024706264312068
 GameObject:

@@ -23,11 +23,10 @@ public class ShootingLogic : MonoBehaviour
     public void Shoot()
     {
         //Create a projectile in the game world
-        GameObject proj = projectilePool.SpawnProjectile(ProjectilePool.Sender.Player);
+        GameObject proj = projectilePool.SpawnProjectile(ProjectilePool.Sender.Player, projectileDamage);
         //Initialises the object
         ProjectileLogic logic = proj.GetComponent<ProjectileLogic>();
         logic.Initialize(projectilePool, particlePool);
-        logic.SetProjectileDamage(projectileDamage);
         proj.transform.SetPositionAndRotation(projectileSpawnPoint.transform.position, Quaternion.Euler(0f, 0f, transform.eulerAngles.z - 90f));
 
         //Applies velocity to it based on where the player is looking

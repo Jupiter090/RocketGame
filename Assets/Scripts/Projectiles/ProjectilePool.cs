@@ -13,10 +13,12 @@ public class ProjectilePool : MonoBehaviour
 
     Queue<GameObject> enemyProjectilesQueue = new();
     Queue<GameObject> playerProjectilesQueue = new();
+    Queue<GameObject> enemySpecialAttackProjectilesQueue = new();
 
     public enum Sender
     {
         Enemy,
+        EnemySpecialAttack,
         Player
     }
     Dictionary<Sender, Queue<GameObject>> SenderToQueue = new();
@@ -48,7 +50,7 @@ public class ProjectilePool : MonoBehaviour
         }
     }
 
-    public GameObject SpawnProjectile(Sender sender)
+    public GameObject SpawnProjectile(Sender sender, int projectileDamage)
     {
         if(SenderToQueue[sender].Count == 0)
         {
@@ -58,6 +60,7 @@ public class ProjectilePool : MonoBehaviour
 
         GameObject proj = SenderToQueue[sender].Dequeue();
         proj.SetActive(true);
+        proj.GetComponent<ProjectileLogic>().SetProjectileDamage(projectileDamage);
         return proj;
     }
 

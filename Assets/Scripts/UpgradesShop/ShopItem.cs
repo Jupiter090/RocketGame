@@ -40,14 +40,7 @@ public class ShopItem : MonoBehaviour
 
         itemBlueprint.upgradeLvlTxt.text = isMaxLevel ? "Upgrade level: <b>MAX</b>" : $"Upgrade level: {upgradeLevel}";
         itemBlueprint.priceTxt.text = isMaxLevel ? string.Empty : $"<color=white>Price:</color> {itemBlueprint.price[upgradeLevel]}<sprite=0>";
-        itemBlueprint.levelAffectionTxt.text = itemBlueprint.upgradeDescriptionTxt.Replace("[LEVEL]", $"{itemBlueprint.levelAffection[upgradeLevel]}");
-
-        //!!!!!
-        //SPECIAL CASE ONLY FOR ARROW UPGRADE WHEN IT'S UPGRADED ALL THE WAY, THE LEVEL AFFECTION TEXT DOESN'T WORK WITH ANY NUMBERS IN THIS CASE
-        //!!!!!
-        if(itemBlueprint.upgradeName == "arrowUpgrade" && isMaxLevel)
-        {
-            itemBlueprint.levelAffectionTxt.text = itemBlueprint.upgradeDescriptionTxt.Replace("[LEVEL]", "Infinite");
-        }
+        string txt = itemBlueprint.useSpecialText ? itemBlueprint.levelText[upgradeLevel] : itemBlueprint.levelAffection[upgradeLevel].ToString();
+        itemBlueprint.levelAffectionTxt.text = itemBlueprint.upgradeDescriptionTxt.Replace("[LEVEL]", txt);
     }
 }

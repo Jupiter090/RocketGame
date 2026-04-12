@@ -9,7 +9,6 @@ public class StartingTimeUpgrade : Upgrade
     {
         if (isMainMenu) return;
         timerSystem = FindAnyObjectByType<TimerSystem>();
-        Debug.Log(timerSystem);
         if(timerSystem == null)
         {
             Debug.LogAssertion("There wasn't any TimerSystem found!");

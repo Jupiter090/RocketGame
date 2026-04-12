@@ -17,19 +17,20 @@ public class AnimationManager : MonoBehaviour
 
     public void PlayAnimation(string name)
     {
-        AnimationBase animation = null;;
+        AnimationBase animation = null;
+        ;
         //Finds the animation in the array
         foreach(var ani in animations)
         {
-            if(ani.animationName != name) continue;
+            if (ani.animationName != name) continue;
             animation = ani;
         }
 
         //If the animation wasn't found in the list of animations for this object
-        if(animation == null)
+        if (animation == null)
         {
             Debug.LogWarning($"Animation with name {name} wasn't found, \n" +
-            "not going playing any animation!");
+                             "not going playing any animation!");
             return;
         }
 
@@ -46,5 +47,27 @@ public class AnimationManager : MonoBehaviour
 
         //Returns to default state
         spriteRenderer.sprite = defaultState;
+    }
+
+    public float GetTimeOfAnimation(string name)
+    {
+        AnimationBase animation = null;
+        ;
+        //Finds the animation in the array
+        foreach(var ani in animations)
+        {
+            if (ani.animationName != name) continue;
+            animation = ani;
+        }
+
+        //If the animation wasn't found in the list of animations for this object
+        if (animation == null)
+        {
+            Debug.LogWarning($"Animation with name {name} wasn't found, \n" +
+                             "not going playing any animation!");
+            return 0;
+        }
+        
+        return animation.frameDelay * animation.frames.Length;
     }
 }

@@ -180,6 +180,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileLogic
   projectileHitParticle: {fileID: 2681091369254169026, guid: 813e256eded05cb42b1e3d02033036ce, type: 3}
-  projectilePool: {fileID: 0}
   direction: {x: 0, y: 0}
   projectileDamage: 1
+  sender: 0

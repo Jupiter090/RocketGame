@@ -3,44 +3,57 @@ using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))] [RequireComponent(typeof(AnimationManager))]
-public class EnemyLogic : MonoBehaviour
+public abstract class EnemyLogic : MonoBehaviour
 {
     Rigidbody2D rb;
     GameObject player;
-    AnimationManager animationManager;
-    EnemyHandLogic handLogic;
+    protected AnimationManager animationManager;
     Vector2 direction;
 
     [Header("Movement")]
-    [Range(1f,10f)] [SerializeField] [Tooltip("Speed which the enemy is moving towards the player")]
-    private float movementSpeed = 1f;
-    [Range(1f, 10f)] [SerializeField] [Tooltip("Speed which the enemy decacelarates after the player is too close")]
-    private float decelerationSpeed = 3f;
+    [Range(1f, 10f)] [SerializeField] [Tooltip("Speed which the enemy is moving towards the player")]
+    float movementSpeed = 1f;
+    [Range(1f, 10f)] [SerializeField] [Tooltip("Speed which the enemy decelerates after the player is too close")]
+    float decelerationSpeed = 3f;
 
     [Range(1f, 10f)] [SerializeField]
-    private float distanceToShootFrom = 1f;
+    float distanceToShootFrom = 1f;
     [Range(1f, 20f)] [SerializeField]
     public float viewDistance = 1f;
 
     [Header("Enemy's hand")]
     [SerializeField]
-    private GameObject hand;
-    
+    GameObject hand;
+    protected EnemyHandLogic handLogic;
+
 
     [Space]
-    [Header("Misc")]
-    public EnemySpawner.EnemyTiers tier;
-    [SerializeField] [Range(0.5f, 10f)] float  cooldownOnShooting = 2f;
+    [Header("Enemy behavior")]
+    [SerializeField] [Range(0.1f, 5f)] protected float cooldownOnShooting = 2f;
+    [SerializeField] protected int amountOfIdleAnimations = 0;
+    
+    protected bool isShootStateOnCooldown = false;
+    
+    const int COOLDOWN_BETWEEN_IDLE_ANIMATIONS = 10;
+
+    protected ParticlePool particlePool;
+    protected CameraController cameraController;
 
 
-    public enum State{Idle, Chase, Shoot}
-    State currentState;
+    public enum State{Idle, Chase,Shoot, SpecialAttack}
+    protected State currentState;
+
+    Vector2 velocity = Vector2.zero;
 
     void Start()
     {
-        //Just for error prevention
-        if (hand == null) Destroy(gameObject);
+        if (hand == null || particlePool == null || player == null || cameraController == null)
+        {
+            Destroy(gameObject);
+            Debug.LogAssertion("The dependencies for enemy weren't assigned!");
+        }
 
+        //Gets needed variables attached to this object
         rb = GetComponent<Rigidbody2D>();
         animationManager = GetComponent<AnimationManager>();
         handLogic = GetComponentInChildren<EnemyHandLogic>();
@@ -51,7 +64,6 @@ public class EnemyLogic : MonoBehaviour
 
     void Update()
     {
-
         switch (currentState)
         {
             case State.Idle: UpdateIdleState(); break;
@@ -64,7 +76,21 @@ public class EnemyLogic : MonoBehaviour
         {
             case State.Chase: FixedUpdateChaseState(); break;
             case State.Shoot: FixedUpdateShootState(); break;
+            case State.SpecialAttack: FixedUpdateSpecialAttackState(); break;
         }
+    }
+
+    public void Initialize(ParticlePool particlePool, GameObject player, CameraController cameraController)
+    {
+        this.particlePool = particlePool;
+        if(player.CompareTag("Player"))this.player = player;
+        this.cameraController = cameraController;
+    }
+
+    void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.cadetBlue;
+        Gizmos.DrawWireSphere(transform.position, viewDistance);
     }
 
     public State GetState()
@@ -74,15 +100,15 @@ public class EnemyLogic : MonoBehaviour
 
     #region Idle state
 
-    void OnIdleState()
+    protected virtual void OnIdleState()
     {
-        StartCoroutine(PlayIdleAnim());
         currentState = State.Idle;
+        StartCoroutine(PlayIdleAnim());
     }
     void UpdateIdleState()
     {
         direction = player.transform.position - transform.position;
-
+        
         //When the player is in sight
         if(direction.sqrMagnitude < (viewDistance*viewDistance))
         {
@@ -90,39 +116,42 @@ public class EnemyLogic : MonoBehaviour
         }
     }
 
-    IEnumerator PlayIdleAnim()
-    {
-        while (currentState == State.Idle)
-        {
-            int delay = UnityEngine.Random.Range(1, 11);
-            yield return new WaitForSeconds(delay);
-
-            int version = UnityEngine.Random.Range(1, 3);
-            animationManager.PlayAnimation("idleAnimation" + version);
-        }
-    }
-
     #endregion
 
     #region  Chase state
 
-    void OnChaseState()
+    protected virtual void OnChaseState()
     {
         currentState = State.Chase;
-        animationManager.PlayAnimation("chaseAnimation");
-        CancelInvoke(nameof(Shoot));
     }
 
     void FixedUpdateChaseState()
     {
         direction = player.transform.position - transform.position;
-
-        rb.linearVelocity = direction.normalized * movementSpeed;
-
+        
         //If the player is in shooting distance to the enemy
-        if(direction.sqrMagnitude < (distanceToShootFrom * distanceToShootFrom))
+        if (direction.sqrMagnitude > distanceToShootFrom * distanceToShootFrom)
+        {
+            rb.linearVelocity = direction.normalized * movementSpeed;
+            return;
+        }
+        if (!isShootStateOnCooldown)
         {
             OnShootState();
+            return;
+        }
+        rb.linearVelocity = Vector2.Lerp(rb.linearVelocity, Vector2.zero,Time.fixedDeltaTime * decelerationSpeed);
+    }
+    
+    IEnumerator PlayIdleAnim()
+    {
+        while (currentState == State.Idle)
+        {
+            int delay = UnityEngine.Random.Range(1, COOLDOWN_BETWEEN_IDLE_ANIMATIONS + 1);
+            yield return new WaitForSeconds(delay);
+
+            int version = UnityEngine.Random.Range(1, amountOfIdleAnimations + 1);
+            animationManager.PlayAnimation("idleAnimation" + version);
         }
     }
 
@@ -130,31 +159,57 @@ public class EnemyLogic : MonoBehaviour
 
     #region  Shoot state
 
-    void OnShootState()
+    protected virtual void OnShootState()
     {
         currentState = State.Shoot;
-        InvokeRepeating(nameof(Shoot), 0, cooldownOnShooting);
     }
 
-    void FixedUpdateShootState()
+    protected virtual void FixedUpdateShootState()
     {
         direction = player.transform.position - transform.position;
 
         //Smooth slowing down of the enemy when it's near player
-        rb.linearVelocity = Vector2.Lerp(rb.linearVelocity, Vector2.zero, Time.fixedDeltaTime * decelerationSpeed);
+        rb.linearVelocity = Vector2.Lerp(rb.linearVelocity, Vector2.zero,Time.fixedDeltaTime * decelerationSpeed);
 
-        if(direction.sqrMagnitude > (distanceToShootFrom * distanceToShootFrom))
-        {
-            OnChaseState();
-        }
+        //When the player is too far away
+        if (direction.sqrMagnitude < (distanceToShootFrom * distanceToShootFrom)) return;
+        OnShootStateExit();
+        OnChaseState();
     }
 
-    void Shoot()
+    void OnShootStateExit()
+    {
+        isShootStateOnCooldown = true;
+        StartCoroutine(CountdownShootStateCooldown());
+    }
+
+    IEnumerator CountdownShootStateCooldown()
+    {
+        yield return new WaitForSeconds(cooldownOnShooting);
+        isShootStateOnCooldown = false;
+    }
+    
+    protected void Shoot()
     {
         handLogic.SpawnProjectile();
         AudioManager.instance.PlaySound("shoot");
     }
 
+    #endregion
+    
+    #region  Special attack
+
+    protected virtual void OnSpecialAttack()
+    {
+        currentState = State.SpecialAttack;
+    }
+    
+    protected virtual void FixedUpdateSpecialAttackState()
+    {
+
+        //Smooth slowing down of the enemy when it's near player
+        rb.linearVelocity = Vector2.zero;
+    }
     #endregion
 
 

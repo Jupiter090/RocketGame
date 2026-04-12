@@ -563,67 +563,6 @@ RectTransform:
   m_AnchoredPosition: {x: 200, y: -100}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 1}
---- !u!1 &213252239
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 213252241}
-  - component: {fileID: 213252240}
-  m_Layer: 0
-  m_Name: ScriptReferences
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &213252240
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 213252239}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8ea6563d78b43ff468042d24b4811941, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  touchControl: {fileID: 0}
-  cameraController: {fileID: 0}
-  uiManager: {fileID: 0}
-  pointSpawner: {fileID: 0}
-  timerSystem: {fileID: 0}
-  upgradeApplier: {fileID: 0}
-  shopSystem: {fileID: 0}
-  healthManager: {fileID: 0}
-  equippedSkin:
-    skinName: 
-    skinObject: {fileID: 0}
-    skinPrice: 0
-    isBought: 0
-    isEquiped: 0
-    buyButton: {fileID: 0}
-    equipButton: {fileID: 0}
-    priceTxt: {fileID: 0}
---- !u!4 &213252241
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 213252239}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 21.626295, y: 81.591125, z: 2.009673}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &259782101
 GameObject:
   m_ObjectHideFlags: 0
@@ -746,7 +685,7 @@ MonoBehaviour:
   failScreenOverlay: {fileID: 997531901}
   scoreLogic: {fileID: 1431851124}
   overlaySystem: {fileID: 1471581932}
-  moneyMultiplier: 1
+  touchControl: {fileID: 1912490614}
 --- !u!1 &295811364
 GameObject:
   m_ObjectHideFlags: 0
@@ -795,6 +734,7 @@ MonoBehaviour:
   timerTxt: {fileID: 1919928155}
   gameOverUI: {fileID: 287725849}
   addedTimeUI: {fileID: 2047170195}
+  touchControl: {fileID: 1912490614}
 --- !u!1 &311522317
 GameObject:
   m_ObjectHideFlags: 0
@@ -991,51 +931,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!1 &394704682
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 394704684}
-  - component: {fileID: 394704683}
-  m_Layer: 0
-  m_Name: UIManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &394704683
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 394704682}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ec9cb1d39d6e7cb4190cb8f888762730, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UIManager
-  overlayPanels: []
---- !u!4 &394704684
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 394704682}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -9.28747, y: -3.83196, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &511370548
 GameObject:
   m_ObjectHideFlags: 0
@@ -1222,6 +1117,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   localPoint: {fileID: 779673893}
   isCentered: 1
+  touchControl: {fileID: 1912490614}
 --- !u!1 &568643835
 GameObject:
   m_ObjectHideFlags: 0
@@ -2148,6 +2044,7 @@ MonoBehaviour:
   scoreLogic: {fileID: 1431851124}
   closestPointLogic: {fileID: 311522319}
   powerUpsSpawner: {fileID: 353438222}
+  timerSystem: {fileID: 295811366}
 --- !u!1 &948639497
 GameObject:
   m_ObjectHideFlags: 0
@@ -2378,7 +2275,7 @@ MonoBehaviour:
   index: 0
   panel: {fileID: 968895891}
   progressBar: {fileID: 1222081499}
-  pointingArrowUI: {fileID: 1690051590}
+  pointingArrowUI: {fileID: 0}
 --- !u!1 &971589270
 GameObject:
   m_ObjectHideFlags: 0
@@ -3515,7 +3412,7 @@ MonoBehaviour:
   index: 0
   panel: {fileID: 1386934659}
   progressBar: {fileID: 1373406302}
-  scoreLogic: {fileID: 1431851124}
+  scoreLogic: {fileID: 0}
 --- !u!1 &1416750689
 GameObject:
   m_ObjectHideFlags: 0
@@ -3568,6 +3465,8 @@ MonoBehaviour:
   projectilePool: {fileID: 1376831046}
   particlePool: {fileID: 1155725826}
   scoreLogic: {fileID: 1431851124}
+  cameraController: {fileID: 519420033}
+  timerSystem: {fileID: 295811366}
 --- !u!1 &1431851122
 GameObject:
   m_ObjectHideFlags: 0
@@ -4471,6 +4370,10 @@ PrefabInstance:
       propertyPath: shopItemParent
       value: 
       objectReference: {fileID: 1753347705}
+    - target: {fileID: 7464359311346910042, guid: f98a71b74efe43248b91ad896746d006, type: 3}
+      propertyPath: upgradeApplier
+      value: 
+      objectReference: {fileID: 1787147130}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4987,7 +4890,7 @@ MonoBehaviour:
   shootBtn: {fileID: 1295895411}
   backgroudRenderer: {fileID: 132238954}
   speed: 3
-  speedMultiplier: 0
+  timerSystem: {fileID: 295811366}
 --- !u!1 &1919928153
 GameObject:
   m_ObjectHideFlags: 0
@@ -10819,7 +10722,6 @@ SceneRoots:
   - {fileID: 1903357563}
   - {fileID: 619394802}
   - {fileID: 59973911}
-  - {fileID: 213252241}
   - {fileID: 573706053}
   - {fileID: 1285466714}
   - {fileID: 1184215133}
@@ -10829,4 +10731,3 @@ SceneRoots:
   - {fileID: 1491442878}
   - {fileID: 79203868}
   - {fileID: 2017823284}
-  - {fileID: 394704684}

@@ -1,45 +1,36 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
+using UnityEngine.Serialization;
+using Random = UnityEngine.Random;
 
 public class EnemySpawner : MonoBehaviour
-{   
-    //Tiers of enemy
-    public enum EnemyTiers
-    {
-        Tier1,
-        Tier2,
-        Tier3
-    }
-    [SerializeField] [Range(0f, 1f)] float chanceOfT1EnemySpawning = 0.1f;
-    [SerializeField] [Range(0f, 1f)] float chanceOfT2EnemySpawning = 0.0f;
-    [SerializeField] [Range(0f, 1f)] float chanceOfT3EnemySpawning = 0.0f;
-    public List<EnemyLogic> enemyPrefabs;
-    Dictionary<EnemyTiers, float> tierToChance;
+{
+    [FormerlySerializedAs("chanceOfT1EnemySpawning")]
+    [SerializeField] [Range(0f, 1f)] float chanceOfEnemySpawning = 0.1f;
+    List<EnemyLogic> enemyPrefabs = new List<EnemyLogic>();
 
-    GameObject player;
+    [Header("Enemy prefabs")]
+    [SerializeField] EnemyLogic easyEnemy;
+    public EnemyLogic hardEnemy;
+    
+    [Space]
+
+    [SerializeField] GameObject player;
     [SerializeField] ProjectilePool projectilePool;
     [SerializeField] ParticlePool particlePool;
     [SerializeField] ScoreLogic scoreLogic;
     [SerializeField] CameraController cameraController;
     [SerializeField] TimerSystem timerSystem;
+    [SerializeField] HealthManager healthManager;
+    
 
-    void Awake()
+    private void SpawnEnemy(Vector2 pos)
     {
-        tierToChance = new Dictionary<EnemyTiers, float>
-        {
-            {EnemyTiers.Tier1, chanceOfT1EnemySpawning},
-            {EnemyTiers.Tier2, chanceOfT2EnemySpawning},
-            {EnemyTiers.Tier3, chanceOfT3EnemySpawning}
-        };
-        player = GameObject.FindGameObjectWithTag("Player");
-    }
-
-    private void SpawnEnemy(EnemyTiers tier, Vector2 pos)
-    {
-        //Chooses all of the enemies which have the desired tier and stores them in a list
-        List<EnemyLogic> tierEnemies = enemyPrefabs.FindAll(enemy => enemy.tier == tier);
+        //Chooses all the enemies which have the desired tier and stores them in a list
         //Chooses on of the enemies which have the desired tier
-        EnemyLogic logic = tierEnemies[Random.Range(0, tierEnemies.Count)];
+        EnemyLogic logic = enemyPrefabs[Random.Range(0, enemyPrefabs.Count)];
 
         //If the enemy tries to spawn so the player is already in it's viewing distance it will not spawn
         if(Vector2.Distance(player.transform.position, pos) <= logic.viewDistance) return;
@@ -50,12 +41,24 @@ public class EnemySpawner : MonoBehaviour
 
         EnemyHealthManager enemyHealth = enemy.GetComponent<EnemyHealthManager>();
         EnemyHandLogic handLogic = enemy.GetComponentInChildren<EnemyHandLogic>();
+        EnemyLogic enemyLogic = enemy.GetComponent<EnemyLogic>();
+        enemyLogic.Initialize(particlePool, player, cameraController);
         enemyHealth.Initialize(particlePool, scoreLogic, cameraController, timerSystem);
-        handLogic.Initialize(projectilePool, particlePool);
+        handLogic.Initialize(projectilePool, particlePool, healthManager);
     }
-    public void TryToSpawnEnemy(EnemyTiers tier, Vector2 pos)
+    public void TryToSpawnEnemy(Vector2 pos)
     {
-        if(Random.value > tierToChance[tier]) return;
-        SpawnEnemy(tier, pos);
+        if(Random.value > chanceOfEnemySpawning) return;
+        SpawnEnemy(pos);
+    }
+
+    public void AddEnemyToSpawnList(EnemyLogic enemy)
+    {
+        enemyPrefabs.Add(enemy);
+    }
+
+    void Awake()
+    {
+        enemyPrefabs.Add(easyEnemy);
     }
 }

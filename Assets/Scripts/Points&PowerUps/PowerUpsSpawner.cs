@@ -47,7 +47,7 @@ public class PowerUpsSpawner : MonoBehaviour
 
             //Spawning of enemies in radius of 10 around the point, the chances of the enemy spawning are in the enemySpawner class
             Vector2 enemyPos = new (Random.Range(xPos + RADIUS_FOR_ENEMY_SPAWNING, xPos + RADIUS_FOR_ENEMY_SPAWNING), Random.Range(yPos + RADIUS_FOR_ENEMY_SPAWNING, yPos + RADIUS_FOR_ENEMY_SPAWNING));
-            enemySpawner.TryToSpawnEnemy(EnemySpawner.EnemyTiers.Tier1, enemyPos);
+            enemySpawner.TryToSpawnEnemy(enemyPos);
         }
     }
 

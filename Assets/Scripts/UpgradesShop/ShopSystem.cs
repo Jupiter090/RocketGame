@@ -58,7 +58,7 @@ public class ShopSystem : MonoBehaviour
         
     }
 
-    public void LoadItems(int[] itemLevels)
+    void LoadItems(int[] itemLevels)
     {
         for (int i = 0; i < itemLevels.Length; i++)
         {

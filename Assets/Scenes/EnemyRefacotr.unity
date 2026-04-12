@@ -93,7 +93,7 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 112000000, guid: 1818b15ea189e454a80b9c26ed67a4f9, type: 2}
+  m_LightingDataAsset: {fileID: 112000000, guid: 24660b2079bdf3a45b34f50ca4a8d30c, type: 2}
   m_LightingSettings: {fileID: 0}
 --- !u!196 &4
 NavMeshSettings:
@@ -2038,7 +2038,6 @@ MonoBehaviour:
   point: {fileID: 8763281981046679100, guid: 88fd3f7c5251fa84395f358c3e30b89a, type: 3}
   player: {fileID: 8906060908060823372}
   pointsEmpty: {fileID: 1285466713}
-  pointsAmount: 0
   enemySpawner: {fileID: 1416750691}
   particlePool: {fileID: 1155725826}
   scoreLogic: {fileID: 1431851124}
@@ -2613,6 +2612,7 @@ MonoBehaviour:
   - {fileID: 6310917558023367070, guid: 55b58b28da7374743a7d5a77654e5dca, type: 3}
   - {fileID: 1705060185788475781, guid: dc3a0c84067623f418d81cc1f2bdf833, type: 3}
   - {fileID: 2681091369254169026, guid: 813e256eded05cb42b1e3d02033036ce, type: 3}
+  - {fileID: 9016828187009655355, guid: e9befc4072c708b48852cdca9a562c35, type: 3}
   poolSize: 15
   emptyGO: {fileID: 2017823283}
 --- !u!4 &1155725827
@@ -3412,7 +3412,7 @@ MonoBehaviour:
   index: 0
   panel: {fileID: 1386934659}
   progressBar: {fileID: 1373406302}
-  scoreLogic: {fileID: 0}
+  scoreLogic: {fileID: 1431851124}
 --- !u!1 &1416750689
 GameObject:
   m_ObjectHideFlags: 0
@@ -3457,16 +3457,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8db00479e74d68848b796fb8524b5428, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
-  chanceOfT1EnemySpawning: 0.1
-  chanceOfT2EnemySpawning: 0
-  chanceOfT3EnemySpawning: 0
-  enemyPrefabs:
-  - {fileID: 343295813228264818, guid: 7ab719ffe25fe0a4c929606eafb5a444, type: 3}
+  chanceOfEnemySpawning: 0.1
+  easyEnemy: {fileID: 5739434719479693310, guid: 7ab719ffe25fe0a4c929606eafb5a444, type: 3}
+  hardEnemy: {fileID: 4555178426449758672, guid: be527ce34f726b74a8a4b624d000773b, type: 3}
+  player: {fileID: 8906060908060823372}
   projectilePool: {fileID: 1376831046}
   particlePool: {fileID: 1155725826}
   scoreLogic: {fileID: 1431851124}
   cameraController: {fileID: 519420033}
   timerSystem: {fileID: 295811366}
+  healthManager: {fileID: 8041781875046702908}
 --- !u!1 &1431851122
 GameObject:
   m_ObjectHideFlags: 0

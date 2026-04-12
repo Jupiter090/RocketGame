@@ -32,7 +32,6 @@ public class CameraController : MonoBehaviour
 
     IEnumerator ShakeCamera(float time, float intensity)
     {
-        Debug.Log("Shake");
         Vector3 originalPos = transform.position;
         float timeElapsed = 0f;
         while (timeElapsed < time)

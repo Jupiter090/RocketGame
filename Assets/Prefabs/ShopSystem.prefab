@@ -69,6 +69,9 @@ MonoBehaviour:
     - 20
     - 25
     - 30
+    useSpecialText: 1
+    levelText:
+    - 
     maxUpgradeLevel: 10
     upgradeDescriptionTxt: 'Added time: +[LEVEL]s '
     priceTxt: {fileID: 0}
@@ -94,6 +97,8 @@ MonoBehaviour:
     - 1.66
     - 1.75
     - 2
+    useSpecialText: 0
+    levelText: []
     maxUpgradeLevel: 7
     upgradeDescriptionTxt: 'Current mutliplier: [LEVEL]x'
     priceTxt: {fileID: 0}
@@ -133,6 +138,8 @@ MonoBehaviour:
     - 2.5
     - 2.75
     - 3
+    useSpecialText: 0
+    levelText: []
     maxUpgradeLevel: 14
     upgradeDescriptionTxt: 'Current multilplier: [LEVEL]x'
     priceTxt: {fileID: 0}
@@ -156,6 +163,8 @@ MonoBehaviour:
     - 8
     - 9
     - 10
+    useSpecialText: 0
+    levelText: []
     maxUpgradeLevel: 6
     upgradeDescriptionTxt: 'Spawn rate: [LEVEL]'
     priceTxt: {fileID: 0}
@@ -187,6 +196,8 @@ MonoBehaviour:
     - 18
     - 19
     - 20
+    useSpecialText: 0
+    levelText: []
     maxUpgradeLevel: 10
     upgradeDescriptionTxt: 'Spawn rate: [LEVEL]'
     priceTxt: {fileID: 0}
@@ -218,6 +229,8 @@ MonoBehaviour:
     - 7.5
     - 8
     - 10
+    useSpecialText: 0
+    levelText: []
     maxUpgradeLevel: 10
     upgradeDescriptionTxt: 'When point is piced up: +[LEVEL]s'
     priceTxt: {fileID: 0}
@@ -239,8 +252,16 @@ MonoBehaviour:
     - 15
     - 30
     - 0
+    useSpecialText: 1
+    levelText:
+    - 0s
+    - 5s
+    - 10s
+    - 15s
+    - 30s
+    - Infinite
     maxUpgradeLevel: 5
-    upgradeDescriptionTxt: 'Arrow shown for: [LEVEL]s'
+    upgradeDescriptionTxt: 'Arrow shown for: [LEVEL]'
     priceTxt: {fileID: 0}
     levelAffectionTxt: {fileID: 0}
     upgradeLvlTxt: {fileID: 0}
@@ -262,6 +283,8 @@ MonoBehaviour:
     - 8
     - 9
     - 10
+    useSpecialText: 0
+    levelText: []
     maxUpgradeLevel: 6
     upgradeDescriptionTxt: 'Spawn rate: [LEVEL]'
     priceTxt: {fileID: 0}
@@ -285,6 +308,8 @@ MonoBehaviour:
     - 8
     - 9
     - 10
+    useSpecialText: 0
+    levelText: []
     maxUpgradeLevel: 6
     upgradeDescriptionTxt: 'Spawn rate: [LEVEL]'
     priceTxt: {fileID: 0}
@@ -308,6 +333,8 @@ MonoBehaviour:
     - 8
     - 9
     - 10
+    useSpecialText: 0
+    levelText: []
     maxUpgradeLevel: 6
     upgradeDescriptionTxt: 'Spawn rate: [LEVEL]'
     priceTxt: {fileID: 0}
@@ -331,6 +358,8 @@ MonoBehaviour:
     - 8
     - 9
     - 10
+    useSpecialText: 0
+    levelText: []
     maxUpgradeLevel: 6
     upgradeDescriptionTxt: 'Spawn rate: [LEVEL]'
     priceTxt: {fileID: 0}
@@ -354,6 +383,8 @@ MonoBehaviour:
     - 10
     - 12
     - 15
+    useSpecialText: 0
+    levelText: []
     maxUpgradeLevel: 6
     upgradeDescriptionTxt: 'Spawn rate: [LEVEL]'
     priceTxt: {fileID: 0}
@@ -381,6 +412,8 @@ MonoBehaviour:
     - 8
     - 9
     - 10
+    useSpecialText: 0
+    levelText: []
     maxUpgradeLevel: 8
     upgradeDescriptionTxt: 'HP regenerated: [LEVEL]'
     priceTxt: {fileID: 0}
@@ -414,6 +447,8 @@ MonoBehaviour:
     - 180
     - 190
     - 200
+    useSpecialText: 0
+    levelText: []
     maxUpgradeLevel: 11
     upgradeDescriptionTxt: 'Maximum health: [LEVEL] HP'
     priceTxt: {fileID: 0}
@@ -441,6 +476,8 @@ MonoBehaviour:
     - 8
     - 9
     - 10
+    useSpecialText: 0
+    levelText: []
     maxUpgradeLevel: 8
     upgradeDescriptionTxt: 'Damage dealt: [LEVEL] HP'
     priceTxt: {fileID: 0}
@@ -448,7 +485,7 @@ MonoBehaviour:
     upgradeLvlTxt: {fileID: 0}
     buyButton: {fileID: 0}
     upgrade: {fileID: 9218871451127270886, guid: 85a41d6951719f34892b758855734987, type: 3}
-  - upgradeName: shootingTimeoutUpgrade
+  - upgradeName: shootingCooldownUpgrade
     price:
     - 50
     - 150
@@ -468,12 +505,32 @@ MonoBehaviour:
     - 0.4
     - 0.3
     - 0.2
+    useSpecialText: 0
+    levelText: []
     maxUpgradeLevel: 8
-    upgradeDescriptionTxt: 'Timeout: [LEVEL]s'
+    upgradeDescriptionTxt: 'Cooldown: [LEVEL]s'
     priceTxt: {fileID: 0}
     levelAffectionTxt: {fileID: 0}
     upgradeLvlTxt: {fileID: 0}
     buyButton: {fileID: 0}
     upgrade: {fileID: 1627505281962863434, guid: 89c343a65b56a214b9e0b2acfbd36617, type: 3}
+  - upgradeName: unlockHardEnemyUpgrade
+    price:
+    - 300
+    levelAffection:
+    - 0
+    - 1
+    useSpecialText: 1
+    levelText:
+    - <sprite=0>
+    - <sprite=1>
+    maxUpgradeLevel: 1
+    upgradeDescriptionTxt: 'Unlocked: [LEVEL]'
+    priceTxt: {fileID: 0}
+    levelAffectionTxt: {fileID: 0}
+    upgradeLvlTxt: {fileID: 0}
+    buyButton: {fileID: 0}
+    upgrade: {fileID: 3605204607462553551, guid: 3bf9e9f5ce2c88748927df748f0824b8, type: 3}
   shopItems: []
   shopItemParent: {fileID: 0}
+  upgradeApplier: {fileID: 0}

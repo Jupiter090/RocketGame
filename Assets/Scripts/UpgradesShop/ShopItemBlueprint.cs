@@ -12,6 +12,8 @@ public class ShopItemBlueprint
     [Tooltip("The amount of items in these list sets the amount of upgrades this item has")]
     public float[] price;
     public float[] levelAffection;
+    public bool useSpecialText;
+    public string[] levelText;
     public int maxUpgradeLevel;
 
     [Space]
