@@ -29,7 +29,7 @@ public class HealthManager : MonoBehaviour
         gameObject.transform.GetChild(0).gameObject.SetActive(false);
         GameObject dieEffect = pool.SpawnParticle(metalDieEffect);
         dieEffect.transform.position = transform.position;
-        StartCoroutine(pool.CountdownToDespawnParticle(dieEffect, 2f));
+        pool.DespawnParticle(dieEffect, 2f);
 
         gameOverUI.GameOver();
     }

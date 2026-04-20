@@ -20,6 +20,6 @@ public class UnlockHardEnemyUpgrade : Upgrade
         base.ApplyUpgrade();
         //Upgrade only has 2 levels, 0 = not bought, 1 = bought
         if (item.upgradeLevel == 0) return;
-        enemySpawner.AddEnemyToSpawnList(enemySpawner.hardEnemy);
+        enemySpawner.AddEnemyToSpawnList(enemySpawner.GetEnemyObjectsList()[1]);
     }
 }

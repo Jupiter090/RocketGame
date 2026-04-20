@@ -1046,7 +1046,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
-  m_BackGroundColor: {r: 0.0047169924, g: 0.60159576, b: 1, a: 0}
+  m_BackGroundColor: {r: 0.07058824, g: 0.07058824, b: 0.06666667, a: 1}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -2609,11 +2609,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ParticlePool
   particlePrefabs:
-  - {fileID: 6310917558023367070, guid: 55b58b28da7374743a7d5a77654e5dca, type: 3}
-  - {fileID: 1705060185788475781, guid: dc3a0c84067623f418d81cc1f2bdf833, type: 3}
-  - {fileID: 2681091369254169026, guid: 813e256eded05cb42b1e3d02033036ce, type: 3}
-  - {fileID: 9016828187009655355, guid: e9befc4072c708b48852cdca9a562c35, type: 3}
-  poolSize: 15
+  - prefab: {fileID: 6310917558023367070, guid: 55b58b28da7374743a7d5a77654e5dca, type: 3}
+    amountToSpawn: 5
+  - prefab: {fileID: 2951774173837721650, guid: e5db24852f5e9ca4d9e85ada0693f476, type: 3}
+    amountToSpawn: 5
+  - prefab: {fileID: 1705060185788475781, guid: dc3a0c84067623f418d81cc1f2bdf833, type: 3}
+    amountToSpawn: 10
+  - prefab: {fileID: 9016828187009655355, guid: e9befc4072c708b48852cdca9a562c35, type: 3}
+    amountToSpawn: 10
+  - prefab: {fileID: 2681091369254169026, guid: 813e256eded05cb42b1e3d02033036ce, type: 3}
+    amountToSpawn: 15
+  - prefab: {fileID: 29102493163615867, guid: d9a58d802105eb24a9b12dca45793e13, type: 3}
+    amountToSpawn: 5
+  - prefab: {fileID: 266996547564031027, guid: 5d17e22c9fba5a045aa4a07be5228b68, type: 3}
+    amountToSpawn: 5
   emptyGO: {fileID: 2017823283}
 --- !u!4 &1155725827
 Transform:
@@ -3457,9 +3466,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8db00479e74d68848b796fb8524b5428, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
-  chanceOfEnemySpawning: 0.1
-  easyEnemy: {fileID: 5739434719479693310, guid: 7ab719ffe25fe0a4c929606eafb5a444, type: 3}
-  hardEnemy: {fileID: 4555178426449758672, guid: be527ce34f726b74a8a4b624d000773b, type: 3}
+  chanceOfEnemySpawning: 0.5
+  enemyObjects:
+  - {fileID: 5739434719479693310, guid: 7ab719ffe25fe0a4c929606eafb5a444, type: 3}
+  - {fileID: 4555178426449758672, guid: be527ce34f726b74a8a4b624d000773b, type: 3}
+  - {fileID: 1311637403500921730, guid: 2ed384c956f4b8e4f892f05a4c31e563, type: 3}
   player: {fileID: 8906060908060823372}
   projectilePool: {fileID: 1376831046}
   particlePool: {fileID: 1155725826}
@@ -4508,9 +4519,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 50, y: 50}
+  m_AnchoredPosition: {x: 200, y: 200}
   m_SizeDelta: {x: 300, y: 300}
-  m_Pivot: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1725580564
 MonoBehaviour:
   m_ObjectHideFlags: 0

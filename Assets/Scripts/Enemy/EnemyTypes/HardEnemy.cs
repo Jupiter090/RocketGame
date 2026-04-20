@@ -4,13 +4,15 @@ using UnityEngine;
 
 public class HardEnemy : EnemyLogic
 {
-    [SerializeField] [Range(1, 100)] float chanceOfSpecialAttack = 10;
+    [SerializeField] [Range(1, 100)] int chanceOfSpecialAttack = 10;
     [SerializeField] GameObject specialAttackParticles;
     
     const float DISTANCE_TO_SPAWN_PROJECTILE_FROM_ENEMY = 1.5f;
     const int AMOUNT_OF_PROJECTILES_TO_SPAWN = 4;
     const int COOLDOWN_AFTER_SPECIAL_ATTACK = 10;
     const int PROJECTILE_DAMAGE_ON_SPECIAL_ATTACK = 3;
+
+    Coroutine chargeSpecialAttack;
 
     bool isSpecialAttackOnCooldown = false;
 
@@ -35,8 +37,10 @@ public class HardEnemy : EnemyLogic
     {
         base.OnShootState();
         if (isShootStateOnCooldown) return;
+        CancelInvoke(nameof(Shoot));
         InvokeRepeating(nameof(Shoot), 0, cooldownOnShooting);
         
+        CancelInvoke(nameof(TryForSpecialAttack));
         InvokeRepeating(nameof(TryForSpecialAttack), 0, COOLDOWN_AFTER_SPECIAL_ATTACK);
     }
 
@@ -66,7 +70,8 @@ public class HardEnemy : EnemyLogic
         base.OnSpecialAttack();
         CancelInvoke(nameof(Shoot));
         CancelInvoke(nameof(TryForSpecialAttack));
-        StartCoroutine(ChargeSpecialAttack());
+        if(chargeSpecialAttack != null) StopCoroutine(chargeSpecialAttack);
+        chargeSpecialAttack = StartCoroutine(ChargeSpecialAttack());
     }
 
     IEnumerator ChargeSpecialAttack()

@@ -12,8 +12,7 @@ public class EnemySpawner : MonoBehaviour
     List<EnemyLogic> enemyPrefabs = new List<EnemyLogic>();
 
     [Header("Enemy prefabs")]
-    [SerializeField] EnemyLogic easyEnemy;
-    public EnemyLogic hardEnemy;
+    [SerializeField] List<EnemyLogic> enemyObjects;
     
     [Space]
 
@@ -28,7 +27,6 @@ public class EnemySpawner : MonoBehaviour
 
     private void SpawnEnemy(Vector2 pos)
     {
-        //Chooses all the enemies which have the desired tier and stores them in a list
         //Chooses on of the enemies which have the desired tier
         EnemyLogic logic = enemyPrefabs[Random.Range(0, enemyPrefabs.Count)];
 
@@ -43,6 +41,12 @@ public class EnemySpawner : MonoBehaviour
         EnemyHandLogic handLogic = enemy.GetComponentInChildren<EnemyHandLogic>();
         EnemyLogic enemyLogic = enemy.GetComponent<EnemyLogic>();
         enemyLogic.Initialize(particlePool, player, cameraController);
+        //Special case for boss enemy which has more dependencies
+        if (enemyLogic is BossEnemy bossEnemy)
+        {
+            bossEnemy.SetDependencies(timerSystem, scoreLogic);
+        }
+        
         enemyHealth.Initialize(particlePool, scoreLogic, cameraController, timerSystem);
         handLogic.Initialize(projectilePool, particlePool, healthManager);
     }
@@ -59,6 +63,11 @@ public class EnemySpawner : MonoBehaviour
 
     void Awake()
     {
-        enemyPrefabs.Add(easyEnemy);
+        enemyPrefabs.Add(enemyObjects[0]);
+    }
+
+    public List<EnemyLogic> GetEnemyObjectsList()
+    {
+        return enemyObjects;
     }
 }

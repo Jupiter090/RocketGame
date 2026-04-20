@@ -6,7 +6,7 @@ using UnityEngine;
 public abstract class EnemyLogic : MonoBehaviour
 {
     Rigidbody2D rb;
-    GameObject player;
+    protected GameObject player;
     protected AnimationManager animationManager;
     Vector2 direction;
 
@@ -42,9 +42,7 @@ public abstract class EnemyLogic : MonoBehaviour
 
     public enum State{Idle, Chase,Shoot, SpecialAttack}
     protected State currentState;
-
-    Vector2 velocity = Vector2.zero;
-
+    
     void Start()
     {
         if (hand == null || particlePool == null || player == null || cameraController == null)
@@ -70,7 +68,7 @@ public abstract class EnemyLogic : MonoBehaviour
         }
 
     }
-    void FixedUpdate()
+    protected void FixedUpdate()
     {
         switch (currentState)
         {
@@ -115,6 +113,20 @@ public abstract class EnemyLogic : MonoBehaviour
             OnChaseState();
         }
     }
+    
+    IEnumerator PlayIdleAnim()
+    {
+        if (amountOfIdleAnimations == 0) yield break;
+        
+        while (currentState == State.Idle)
+        {
+            int delay = UnityEngine.Random.Range(1, COOLDOWN_BETWEEN_IDLE_ANIMATIONS + 1);
+            yield return new WaitForSeconds(delay);
+
+            int version = UnityEngine.Random.Range(1, amountOfIdleAnimations + 1);
+            animationManager.PlayAnimation("idleAnimation" + version);
+        }
+    }
 
     #endregion
 
@@ -141,18 +153,6 @@ public abstract class EnemyLogic : MonoBehaviour
             return;
         }
         rb.linearVelocity = Vector2.Lerp(rb.linearVelocity, Vector2.zero,Time.fixedDeltaTime * decelerationSpeed);
-    }
-    
-    IEnumerator PlayIdleAnim()
-    {
-        while (currentState == State.Idle)
-        {
-            int delay = UnityEngine.Random.Range(1, COOLDOWN_BETWEEN_IDLE_ANIMATIONS + 1);
-            yield return new WaitForSeconds(delay);
-
-            int version = UnityEngine.Random.Range(1, amountOfIdleAnimations + 1);
-            animationManager.PlayAnimation("idleAnimation" + version);
-        }
     }
 
     #endregion
@@ -192,7 +192,6 @@ public abstract class EnemyLogic : MonoBehaviour
     protected void Shoot()
     {
         handLogic.SpawnProjectile();
-        AudioManager.instance.PlaySound("shoot");
     }
 
     #endregion

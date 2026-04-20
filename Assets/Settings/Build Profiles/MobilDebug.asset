@@ -325,7 +325,7 @@ MonoBehaviour:
     - line: '|   - m_BuildTarget: '
     - line: '|     m_Icons:'
     - line: '|     - serializedVersion: 2'
-    - line: '|       m_Icon: {fileID: 2800000, guid: e141bc5a1334fc544af2c7f717a955ec,
+    - line: '|       m_Icon: {fileID: 2800000, guid: cc9aa521f53aaee4fa2d5e576b24b8a8,
         type: 3}'
     - line: '|       m_Width: 128'
     - line: '|       m_Height: 128'
@@ -334,9 +334,9 @@ MonoBehaviour:
     - line: '|   - m_BuildTarget: Android'
     - line: '|     m_Icons:'
     - line: '|     - m_Textures:'
-    - line: '|       - {fileID: 2800000, guid: f07f999fa3f93a24d8eff0ae7f0b1a41,
+    - line: '|       - {fileID: 2800000, guid: 1b9c5dfa298200a4dbcb048c8ba2935a,
         type: 3}'
-    - line: '|       - {fileID: 2800000, guid: aac75eab343582c4f9d491410ffa55ef,
+    - line: '|       - {fileID: 2800000, guid: 95fecf7273683b5458896a45760b495e,
         type: 3}'
     - line: '|       m_Width: 432'
     - line: '|       m_Height: 432'

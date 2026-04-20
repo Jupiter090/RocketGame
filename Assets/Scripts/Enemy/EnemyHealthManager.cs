@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class EnemyHealthManager : MonoBehaviour
 {
@@ -14,12 +15,11 @@ public class EnemyHealthManager : MonoBehaviour
     RectTransform healthIndicator;
     [SerializeField] [Range(0.1f, 1f)]
     float healthBarDecreasmentSpeed = 0.5f;
-    [SerializeField]
-    GameObject dieParticleSystemGO;
+    [FormerlySerializedAs("dieParticleSystemGO")] [SerializeField] GameObject dieParticleSystemGo;
 
     [Space]
     [Header("Rewards")]
-    [SerializeField] [Range(1, 10)] int currencyForKilling;
+    [SerializeField] [Range(1, 30)] int currencyForKilling;
     [SerializeField] [Range(1, 30)] int timeForKilling;
 
     [Space]
@@ -56,12 +56,12 @@ public class EnemyHealthManager : MonoBehaviour
         if(health > 0) return;
         //Effects & sounds
         cameraController.ShakeCameraEffect(0.25f, 0.25f);
-        GameObject particleSys = particlePool.SpawnParticle(dieParticleSystemGO);
+        GameObject particleSys = particlePool.SpawnParticle(dieParticleSystemGo);
         particleSys.transform.position = transform.position;
         AudioManager.instance.PlaySound("enemyDie");
 
         Destroy(gameObject);
-        StartCoroutine(particlePool.CountdownToDespawnParticle(particleSys, DELAY_ON_PARTICLE_DESPAWN));
+        particlePool.DespawnParticle(particleSys, DELAY_ON_PARTICLE_DESPAWN);
 
         scoreLogic.AddScore(currencyForKilling);
         timerSystem.AddTime(timeForKilling, true);

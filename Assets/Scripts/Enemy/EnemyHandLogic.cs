@@ -31,7 +31,7 @@ public class EnemyHandLogic : MonoBehaviour
 
         if(this.projectilePool == null || this.particlePool == null || this.healthManager == null)
         {
-            Debug.LogWarning("The projectile pool variable wasn't set, deactivating this enemy!");
+            Debug.LogWarning("One of the dependencies wasn't set, deactivating this enemy!");
             gameObject.transform.parent.gameObject.SetActive(false);
         }
     }
@@ -40,13 +40,24 @@ public class EnemyHandLogic : MonoBehaviour
     {
         direction = player.transform.position - transform.position;
         angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg + 180f;
-
-        //Prevents the hand from rotating if the enemy is idling
-        if(logic.GetState() == EnemyLogic.State.Idle) return;
+        
+        //Prevents the hand from rotating if the enemy is idling or in a special attack
+        EnemyLogic.State state = logic.GetState();
+        if(state == EnemyLogic.State.Idle || state == EnemyLogic.State.SpecialAttack) return;
         transform.rotation = Quaternion.Euler(0, 0, angle);
     }
 
-    public void SpawnProjectile(int projectileDamage = 1 ,bool isSpecialAttack = false ,Vector3? position = null, float zRotation = 0)
+    public void SetRotationOfHand(float x, float y, float z)
+    {
+        transform.rotation = Quaternion.Euler(x, y, z);
+    }
+
+    public Vector3 GetProjectileSpawnPointPos()
+    {
+        return projectileSpawnPoint.transform.position;
+    }
+
+    public void SpawnProjectile(int projectileDamage = 1, bool isSpecialAttack = false, Vector3? position = null, float zRotation = 0)
     {
         //Create projectile game object in game and initializes it's dependencies
         ProjectilePool.Sender sender = ProjectilePool.Sender.Enemy;
@@ -55,13 +66,13 @@ public class EnemyHandLogic : MonoBehaviour
         proj.GetComponent<ProjectileLogic>().Initialize(projectilePool, particlePool, healthManager);
         Rigidbody2D projRb = proj.GetComponent<Rigidbody2D>();
         
+        AudioManager.instance.PlaySound("shoot");
+        
         //When the attack is summoned in the shoot phase of enemy
         if (!isSpecialAttack)
         {
-            
             //Initializing the projectile's and hand's position and rotation
-            transform.rotation = Quaternion.Euler(0, 0, angle);
-            proj.transform.SetPositionAndRotation(projectileSpawnPoint.transform.position, Quaternion.Euler(0, 0, angle));
+            proj.transform.SetPositionAndRotation(projectileSpawnPoint.transform.position, transform.rotation);
 
             //Apply velocity in the direction of player
             projRb.linearVelocity = direction * projectileSpeed;
@@ -74,5 +85,10 @@ public class EnemyHandLogic : MonoBehaviour
         }
         proj.transform.SetPositionAndRotation(position.Value, Quaternion.Euler(0, 0, zRotation));
         projRb.linearVelocity = projectileSpeedAtSpecialAttacks * proj.transform.right.normalized;
+    }
+
+    public ProjectilePool GetProjectilePool()
+    {
+        return projectilePool;
     }
 }

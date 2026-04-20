@@ -38,9 +38,9 @@ public class PointsCollision : MonoBehaviour
         scoreLogic.AddScore(1);
 
         //Plays 'poof' particles
-        GameObject GO = pool.SpawnParticle(pointPoofGo);
-        GO.transform.position = new Vector3(transform.position.x, transform.position.y, -10);
-        pool.DespawnParticle(GO, DELAY_FOR_PARTICLES_DESPAWN);
+        GameObject go = pool.SpawnParticle(pointPoofGo);
+        go.transform.position = new Vector3(transform.position.x, transform.position.y, -10);
+        pool.DespawnParticle(go, DELAY_FOR_PARTICLES_DESPAWN);
 
        pointsSpawner.RemovePoint(gameObject);
 

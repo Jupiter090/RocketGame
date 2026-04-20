@@ -20,6 +20,7 @@ public class EasyEnemy : EnemyLogic
     {
         base.OnShootState();
         if(isShootStateOnCooldown) return;
+        CancelInvoke(nameof(Shoot));
         InvokeRepeating(nameof(Shoot), 0, cooldownOnShooting);
     }
     

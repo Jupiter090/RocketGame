@@ -18,7 +18,6 @@ public class ProjectilePool : MonoBehaviour
     public enum Sender
     {
         Enemy,
-        EnemySpecialAttack,
         Player
     }
     Dictionary<Sender, Queue<GameObject>> SenderToQueue = new();

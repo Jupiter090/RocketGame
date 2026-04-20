@@ -5,17 +5,20 @@ public class TouchControl : MonoBehaviour
 {
     [Header("UI")]
     [SerializeField] GameObject centre;
+    RectTransform centreRectTransform;
     [SerializeField] GameObject touchDot;
+    RectTransform touchDotRectTransform;
     [SerializeField] GameObject joyStick;
     [SerializeField] GameObject shootBtn;
 
-    private GameObject player;
-    private Rigidbody2D playerController;
+    GameObject player;
+    Rigidbody2D playerController;
+    Camera mainCamera;
 
     [SerializeField] Renderer backgroudRenderer;
 
     [Space] [Header("Movement")]
-    [Range(1f, 100f)] [SerializeField] private float speed = 1f;
+    [Range(1f, 100f)] [SerializeField] float speed = 1f;
     float speedMultiplier;
     public static ParticleSystem wooshParticles;
 
@@ -30,6 +33,9 @@ public class TouchControl : MonoBehaviour
     {
         player = GameObject.FindGameObjectWithTag("Player");
         playerController = player.GetComponent<Rigidbody2D>();
+        touchDotRectTransform = touchDot.GetComponent<RectTransform>();
+        centreRectTransform = centre.GetComponent<RectTransform>();
+        mainCamera = Camera.main;
     }
 
     void Update()
@@ -42,9 +48,8 @@ public class TouchControl : MonoBehaviour
         {
             joyStick.SetActive(true);
             Vector2 touchPos = Input.GetTouch(0).position;
-            RectTransform joyStickTransfrom = joyStick.GetComponent<RectTransform>();
 
-            joyStick.transform.position = new Vector3(touchPos.x - joyStickTransfrom.rect.width / 2 - 20, touchPos.y - joyStickTransfrom.rect.height / 2 - 20, 1);
+            joyStick.transform.position = new Vector3(touchPos.x, touchPos.y, 1);
         }
         //Hides joystick when player stops touching the screen
         if (Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Ended)
@@ -57,7 +62,7 @@ public class TouchControl : MonoBehaviour
 
     void FixedUpdate()
     {
-        //Calculates x and y distances between touch and centre
+        //Calculates x and y distances between touch and center
         Vector2 move = touchDot.transform.position - centre.transform.position;
         float moveX = move.x;
         float moveY = move.y;
@@ -72,12 +77,12 @@ public class TouchControl : MonoBehaviour
         }
 
         //Scrolls background
-        backgroudRenderer.transform.position = new Vector2(Camera.main.transform.position.x, Camera.main.transform.position.y);
+        backgroudRenderer.transform.position = new Vector2(mainCamera.transform.position.x, mainCamera.transform.position.y);
     }
 
-    private void SetTouchDotPos()
+    void SetTouchDotPos()
     {
-        //Sets touchDot to centre if players isn't touching the screen
+        //Sets touchDot to center if players isn't touching the screen
         if (Input.touchCount == 0)
         {
             touchDot.GetComponent<RectTransform>().anchoredPosition = new Vector3(0f, 0f, 0f);
@@ -98,24 +103,22 @@ public class TouchControl : MonoBehaviour
         }
 
         //If the player press on the shoot button, the game register joystick
-        if(Vector2.Distance(joyStick.transform.position, shootBtn.transform.position) <= 500)
+        if((joyStick.transform.position - shootBtn.transform.position).sqrMagnitude <= 500 * 500)
         {
             joyStick.SetActive(false);
             return;
         }
 
         //Sets the touchDot to touch position
-        touchDot.transform.position = Input.GetTouch(0).position;
-
-        RectTransform touchDotRect = touchDot.GetComponent<RectTransform>();
-
+        touchDotRectTransform.transform.position = new Vector3(Input.GetTouch(0).position.x, Input.GetTouch(0).position.y, 0);
+        
         //Limits touchDot to a radius of 125 from center
         Vector2 direction = touchDot.transform.position - centre.transform.position;
         float distance = direction.magnitude;
         if(distance > 125f)
         {
             direction = direction.normalized * 125;
-            touchDotRect.anchoredPosition = centre.GetComponent<RectTransform>().anchoredPosition + direction;
+            touchDotRectTransform.anchoredPosition = centreRectTransform.anchoredPosition + direction;
         }
 
         //Activates particles behind player, but only if player is touching the screen

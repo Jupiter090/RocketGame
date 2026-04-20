@@ -59,7 +59,7 @@ public class PointsSpawner : MonoBehaviour
             }
 
             //Spawning of enemies in radius of 5 around the point, the chances of the enemy spawning are in the enemySpawner class
-            Vector2 enemyPos = new (Random.Range(xPos + RADIUS_FOR_ENEMY_SPAWNING, xPos - RADIUS_FOR_ENEMY_SPAWNING), Random.Range(yPos + RADIUS_FOR_ENEMY_SPAWNING, yPos - RADIUS_FOR_ENEMY_SPAWNING));
+            Vector2 enemyPos = new Vector2(Random.Range(xPos + RADIUS_FOR_ENEMY_SPAWNING, xPos - RADIUS_FOR_ENEMY_SPAWNING), Random.Range(yPos + RADIUS_FOR_ENEMY_SPAWNING, yPos - RADIUS_FOR_ENEMY_SPAWNING));
             enemySpawner.TryToSpawnEnemy(enemyPos);
         }
 
@@ -67,7 +67,7 @@ public class PointsSpawner : MonoBehaviour
     }
 
     /// <summary>
-    /// Spawns everything neededs for the game to start
+    /// Spawns everything needed for the game to start
     /// </summary>
     public void SpawnAllPointsAndEffects()
     {
@@ -76,7 +76,7 @@ public class PointsSpawner : MonoBehaviour
         powerUpsSpawner.SpawnAllPowerUps();
     }
 
-    //Removes point from list and if all points were used, it spawn new ones
+    //Removes point from list and if all points were used, it spawns new ones
     public void RemovePoint(GameObject point)
     {
         //Deactivates the point
@@ -86,6 +86,7 @@ public class PointsSpawner : MonoBehaviour
         if (amountOfActivePoints == 0)
         {
             SpawnAllPointsAndEffects();
+            return;
         }
 
         closestPointLogic.FindClosestPoint(points);

@@ -20,11 +20,19 @@ public class ClosestPointLogic : MonoBehaviour
 
     public void FindClosestPoint(List<GameObject> points)
     {
-        float smallestDistance = (points[0].transform.position - player.transform.position).sqrMagnitude;
-        GameObject closestPoint = points[0];
+        float smallestDistance = 0;
+        GameObject closestPoint = null;
         foreach (GameObject point in points)
         {
             if(!point.activeInHierarchy) continue;
+
+            if (smallestDistance == 0 && closestPoint == null)
+            {
+                smallestDistance = (point.transform.position - player.transform.position).sqrMagnitude;
+                closestPoint = point;
+                continue;
+            }
+            
             float distance = (point.transform.position - player.transform.position).sqrMagnitude;
             if(distance > smallestDistance) continue;
 

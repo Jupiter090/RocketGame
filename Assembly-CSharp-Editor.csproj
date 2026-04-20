@@ -951,6 +951,9 @@
     <Reference Include="Unity.Timeline">
       <HintPath>C:\Users\matko\Desktop\Moje Veci\Kod\Unity\Rocket Game\Library\ScriptAssemblies\Unity.Timeline.dll</HintPath>
     </Reference>
+    <Reference Include="Unity.MemoryProfiler.Editor">
+      <HintPath>C:\Users\matko\Desktop\Moje Veci\Kod\Unity\Rocket Game\Library\ScriptAssemblies\Unity.MemoryProfiler.Editor.dll</HintPath>
+    </Reference>
     <Reference Include="PPv2URPConverters">
       <HintPath>C:\Users\matko\Desktop\Moje Veci\Kod\Unity\Rocket Game\Library\ScriptAssemblies\PPv2URPConverters.dll</HintPath>
     </Reference>
@@ -959,9 +962,6 @@
     </Reference>
     <Reference Include="Unity.2D.Tooling.Editor">
       <HintPath>C:\Users\matko\Desktop\Moje Veci\Kod\Unity\Rocket Game\Library\ScriptAssemblies\Unity.2D.Tooling.Editor.dll</HintPath>
-    </Reference>
-    <Reference Include="Unity.MemoryProfiler.Editor">
-      <HintPath>C:\Users\matko\Desktop\Moje Veci\Kod\Unity\Rocket Game\Library\ScriptAssemblies\Unity.MemoryProfiler.Editor.dll</HintPath>
     </Reference>
     <Reference Include="Unity.2D.Animation.Runtime">
       <HintPath>C:\Users\matko\Desktop\Moje Veci\Kod\Unity\Rocket Game\Library\ScriptAssemblies\Unity.2D.Animation.Runtime.dll</HintPath>

@@ -66,7 +66,7 @@ public class ProjectileLogic : MonoBehaviour
         ps.transform.SetPositionAndRotation(transform.position, ps.transform.rotation * Quaternion.Euler(0f, 180f, 0f));
 
         AudioManager.instance.PlaySound("hit");
-        StartCoroutine(particlePool.CountdownToDespawnParticle(ps, 2f));
+        particlePool.DespawnParticle(ps, 2f);
         projectilePool.DespawnProjectile(gameObject, sender);
 
         if(isPlayer)

@@ -531,6 +531,23 @@ MonoBehaviour:
     upgradeLvlTxt: {fileID: 0}
     buyButton: {fileID: 0}
     upgrade: {fileID: 3605204607462553551, guid: 3bf9e9f5ce2c88748927df748f0824b8, type: 3}
+  - upgradeName: unlockBossEnemyUpgrade
+    price:
+    - 750
+    levelAffection:
+    - 0
+    - 1
+    useSpecialText: 1
+    levelText:
+    - <sprite=0>
+    - <sprite=1>
+    maxUpgradeLevel: 1
+    upgradeDescriptionTxt: 'Unlocked: [LEVEL]'
+    priceTxt: {fileID: 0}
+    levelAffectionTxt: {fileID: 0}
+    upgradeLvlTxt: {fileID: 0}
+    buyButton: {fileID: 0}
+    upgrade: {fileID: 4849030056612004587, guid: ba5166eedb1eb9b4d89e7a59f6e93762, type: 3}
   shopItems: []
   shopItemParent: {fileID: 0}
   upgradeApplier: {fileID: 0}
