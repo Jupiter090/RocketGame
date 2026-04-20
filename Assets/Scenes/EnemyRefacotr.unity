@@ -3466,7 +3466,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8db00479e74d68848b796fb8524b5428, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
-  chanceOfEnemySpawning: 0.5
+  chanceOfEnemySpawning: 0.1
   enemyObjects:
   - {fileID: 5739434719479693310, guid: 7ab719ffe25fe0a4c929606eafb5a444, type: 3}
   - {fileID: 4555178426449758672, guid: be527ce34f726b74a8a4b624d000773b, type: 3}
