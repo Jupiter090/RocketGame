@@ -2,7 +2,8 @@ using UnityEngine;
 
 public class CurrencyManager : MonoBehaviour
 {
-    private float moneyAmount = 0f;
+    float moneyAmount = 0f;
+    int moneyMultiplier = 1;
 
     public static CurrencyManager instance;
 
@@ -25,7 +26,7 @@ public class CurrencyManager : MonoBehaviour
 
     public void AddMoney(float amount)
     {
-        moneyAmount += amount;
+        moneyAmount += Mathf.Round(amount * moneyMultiplier);
         PlayerPrefs.SetFloat("moneyAmount", moneyAmount);
     }
     public float GetMoneyAmount()
@@ -37,5 +38,15 @@ public class CurrencyManager : MonoBehaviour
     {
         moneyAmount -= amount;
         PlayerPrefs.SetFloat("moneyAmount", moneyAmount);
+    }
+
+    public void SetMoneyMultiplier(int amount)
+    {
+        moneyMultiplier = amount;
+    }
+
+    public float GetAmountOfMoneyGainedInSession(float amount)
+    {
+        return Mathf.Round(amount * moneyMultiplier);
     }
 }

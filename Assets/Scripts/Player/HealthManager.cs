@@ -1,13 +1,14 @@
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class HealthManager : MonoBehaviour
 {
     [SerializeField] float maxHealth = 100f;
-    [HideInInspector] float health = 100f;
+    float health = 100f;
 
-    [SerializeField] GameObject metalDieEffect;
     [SerializeField] ParticlePool pool;
+    [SerializeField] GameObject dieParticles;
     [SerializeField] HitIndicatorUI hitIndicatorUI;
 
     [SerializeField] GameOverUI gameOverUI;
@@ -26,11 +27,6 @@ public class HealthManager : MonoBehaviour
 
         //Game over
         if(health > 0) return;
-        gameObject.transform.GetChild(0).gameObject.SetActive(false);
-        GameObject dieEffect = pool.SpawnParticle(metalDieEffect);
-        dieEffect.transform.position = transform.position;
-        pool.DespawnParticle(dieEffect, 2f);
-
         gameOverUI.GameOver();
     }
 

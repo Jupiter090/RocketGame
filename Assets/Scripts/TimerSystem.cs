@@ -12,6 +12,8 @@ public class TimerSystem : MonoBehaviour
     [SerializeField] AddedTimeUI addedTimeUI;
     [SerializeField] TouchControl touchControl;
 
+    float timeElapsedSinceStart = 0f;
+
     public void StartTimer()
     {
         InvokeRepeating(nameof(RemoveTime), 0.1f, 0.1f);
@@ -22,6 +24,7 @@ public class TimerSystem : MonoBehaviour
         //Removes 0.1 seconds from time
         timeLeft -= 0.1f;
         timeLeft = MathF.Round(timeLeft, 1);
+        timeElapsedSinceStart += 0.1f;
     }
     
     public void AddTime(float amount, bool showAddedTimeText = false)
@@ -31,8 +34,13 @@ public class TimerSystem : MonoBehaviour
         addedTimeUI.SetAddedTimeTextVis(0.5f, amount);
     }
 
+    public float GetTimePlayerSurvivedFor()
+    {
+        return timeElapsedSinceStart;
+    }
+
     void Update()
-    {   //Ends game once time has ran out
+    {   //Ends game once time has run out
         if(timeLeft <= 0 && !touchControl.HasEnded())
         {
             gameOverUI.GameOver();   

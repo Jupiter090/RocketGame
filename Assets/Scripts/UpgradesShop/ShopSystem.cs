@@ -34,6 +34,7 @@ public class ShopSystem : MonoBehaviour
                 itemGO.AddComponent(shopItemsBlueprints[i].upgrade.GetType());
                 shopItems[i].itemBlueprint = shopItemsBlueprints[i];
             }
+            SaveShop.Save(shopItems);
             return;
         }
         LoadItems(itemsLevels);

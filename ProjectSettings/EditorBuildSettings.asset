@@ -9,7 +9,7 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: 9bd582a2531fd894bbe424123ef3dd09
   - enabled: 1
-    path: Assets/Scenes/EnemyRefacotr.unity
+    path: Assets/Scenes/Game.unity
     guid: bd4740393571ea0418f0173925e21974
   - enabled: 1
     path: Assets/Scenes/Game.unity

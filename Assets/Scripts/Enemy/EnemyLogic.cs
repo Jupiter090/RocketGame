@@ -68,7 +68,7 @@ public abstract class EnemyLogic : MonoBehaviour
         }
 
     }
-    protected void FixedUpdate()
+    protected virtual void FixedUpdate()
     {
         switch (currentState)
         {
@@ -89,6 +89,22 @@ public abstract class EnemyLogic : MonoBehaviour
     {
         Gizmos.color = Color.cadetBlue;
         Gizmos.DrawWireSphere(transform.position, viewDistance);
+    }
+
+    void OnEnable()
+    {
+        GameOverUI.OnPlayerDied += OnGameOver;
+    }
+    
+    void OnDisable()
+    {
+        GameOverUI.OnPlayerDied -= OnGameOver;
+    }
+
+    public void OnGameOver()
+    {
+        enabled = false;
+        GetComponentInChildren<EnemyHandLogic>().enabled = false;
     }
 
     public State GetState()

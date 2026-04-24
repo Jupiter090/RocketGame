@@ -27,7 +27,7 @@ public class BossEnemy : EnemyLogic
     const float COOLDOWN_AFTER_SPECIAL_ATTACK = 10f;
     Coroutine chargeSpecialAttack;
 
-    new void FixedUpdate()
+    protected override void FixedUpdate()
     {
         base.FixedUpdate();
         RotateMinions();

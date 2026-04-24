@@ -8,17 +8,21 @@ public class AddedTimeUI : MonoBehaviour
     float timeToShowForAddedTimeTxt = 0.0f;
     float timeAddedTimeTxtShownFor = 0.0f;
 
+    Coroutine currentCoroutine;
+
     public void SetAddedTimeTextVis(float timeToShowFor, float addedTime)
     {
         timeToShowForAddedTimeTxt = timeToShowFor;
         timeAddedTimeTxtShownFor=0;
         addedTimeIndicator.text = $"+ {addedTime}s";
 
-        StartCoroutine(ShowAddedTimeText());
+        if(currentCoroutine != null) StopCoroutine(currentCoroutine);
+        currentCoroutine = StartCoroutine(ShowAddedTimeText());
     }
 
     IEnumerator ShowAddedTimeText()
     {
+        
         while(timeAddedTimeTxtShownFor < timeToShowForAddedTimeTxt)
         {
             float a = Mathf.Lerp(0, 1, timeAddedTimeTxtShownFor/timeToShowForAddedTimeTxt);

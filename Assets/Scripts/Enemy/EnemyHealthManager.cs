@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -30,9 +31,12 @@ public class EnemyHealthManager : MonoBehaviour
     TimerSystem timerSystem;
 
     const float DELAY_ON_PARTICLE_DESPAWN = 2f;
+    
+    public static event Action enemyKilled;
 
     void Start()
     {
+        
         health = maxHealth;
     }
 
@@ -64,6 +68,7 @@ public class EnemyHealthManager : MonoBehaviour
         particlePool.DespawnParticle(particleSys, DELAY_ON_PARTICLE_DESPAWN);
 
         scoreLogic.AddScore(currencyForKilling);
+        enemyKilled.Invoke();
         timerSystem.AddTime(timeForKilling, true);
     }
 

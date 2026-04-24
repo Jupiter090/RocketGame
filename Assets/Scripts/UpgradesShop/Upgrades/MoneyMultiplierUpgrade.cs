@@ -18,6 +18,6 @@ public class MoneyMultiplierUpgrade : Upgrade
     public override void ApplyUpgrade()
     {
         base.ApplyUpgrade();
-        gameOverUI.SetMoneyMultiplier((int)item.itemBlueprint.levelAffection[item.upgradeLevel]);
+        CurrencyManager.instance.SetMoneyMultiplier((int)item.itemBlueprint.levelAffection[item.upgradeLevel]);
     }
 }
