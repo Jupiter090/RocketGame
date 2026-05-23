@@ -8,7 +8,7 @@ public class TimerSystem : MonoBehaviour
     [SerializeField] float timeLeft;
     [SerializeField] TMP_Text timerTxt;
 
-    [SerializeField] GameOverUI gameOverUI;
+    [SerializeField] GameOver gameOver;
     [SerializeField] AddedTimeUI addedTimeUI;
     [SerializeField] TouchControl touchControl;
 
@@ -39,11 +39,26 @@ public class TimerSystem : MonoBehaviour
         return timeElapsedSinceStart;
     }
 
+    public void PauseTimer()
+    {
+        if (timeElapsedSinceStart == 0) return;
+        
+        CancelInvoke(nameof(RemoveTime));
+    }
+    
+    public void UnpauseTimer()
+    {
+        if (timeElapsedSinceStart == 0) return;
+        
+        CancelInvoke(nameof(RemoveTime));
+        InvokeRepeating(nameof(RemoveTime), 0.1f, 0.1f);
+    }
+
     void Update()
     {   //Ends game once time has run out
         if(timeLeft <= 0 && !touchControl.HasEnded())
         {
-            gameOverUI.GameOver();   
+            gameOver.OnGameOver();   
             return;
         }
 

@@ -66,4 +66,22 @@ public class PowerUpsSpawner : MonoBehaviour
             SpawnPowerUp(pu.gameObject, pu.GetAmountToSpawn(), RADIUS_FOR_POWER_UPS_SPAWNING, RADIUS_FOR_POWER_UPS_SPAWNING);   
         }
     }
+
+    public GameObject SpawnPowerUpAtPosition(GameObject powerUp, Vector2 pos)
+    {
+        //Adds the power up to it's corresponding list
+        PowerUp pu = powerUp.GetComponent<PowerUp>();
+        List<GameObject> powerUps = pu.GetPowerUps();
+        pu.SetAmountOfActivePowerUps(2);
+        
+        GameObject powerUpGo = Instantiate(powerUp);
+        powerUpGo.transform.position = pos;
+        powerUpGo.transform.SetParent(powerUpsEmpty.transform);
+
+        EffectCollision collision = powerUpGo.GetComponent<EffectCollision>();
+        collision.Initialize(particlePool, this);
+        //Adds the power up to it's corresponding list
+        pu.AddPowerUp(powerUpGo);
+        return powerUpGo;
+    }
 }

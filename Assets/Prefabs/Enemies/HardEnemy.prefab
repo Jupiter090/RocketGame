@@ -171,7 +171,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 209401a72e18a0844a8ae7d4fa93ce48, type: 2}
+  - {fileID: 2100000, guid: ab559ae5c1fca9943afaf3be3d07da21, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -314,7 +314,7 @@ MonoBehaviour:
   healthBar: {fileID: 5014443930679271306}
   healthIndicator: {fileID: 1937837015423656567}
   healthBarDecreasmentSpeed: 0.8
-  dieParticleSystemGO: {fileID: 2951774173837721650, guid: e5db24852f5e9ca4d9e85ada0693f476, type: 3}
+  dieParticleSystemGo: {fileID: 2951774173837721650, guid: e5db24852f5e9ca4d9e85ada0693f476, type: 3}
   currencyForKilling: 5
   timeForKilling: 5
 --- !u!114 &5934702286588275822

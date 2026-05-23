@@ -1,6 +1,7 @@
 using EasyTextEffects.Editor.MyBoxCopy.Extensions;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class UpgradeApplier : MonoBehaviour
 {
@@ -15,7 +16,8 @@ public class UpgradeApplier : MonoBehaviour
         if(upgrades == null) return;
 
         upgrades.ForEach(upgrade => upgrade.GetComponent<Upgrade>().ApplyUpgrade());
-        
+
+        if (SceneManager.GetActiveScene().name == "Tutorial") return;
         pointsSpawner.SpawnAllPointsAndEffects();
     }
 

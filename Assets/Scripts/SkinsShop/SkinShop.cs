@@ -22,8 +22,13 @@ public class SkinShop : MonoBehaviour
             Debug.Log($"Couldn't find any skins named {skinName}!");
             return;
         }
-        if(CurrencyManager.instance.GetMoneyAmount() <= item.skinPrice) return;
+        if(CurrencyManager.instance.GetMoneyAmount() <= item.skinPrice)
+        {
+            AudioManager.instance.PlaySound("denySound");
+            return;
+        }
         CurrencyManager.instance.UseMoney(item.skinPrice);
+        AudioManager.instance.PlaySound("moneyUsed");
         FindFirstObjectByType<MainMenuUI>().RefreshMoneyIndicators();
 
         //UI

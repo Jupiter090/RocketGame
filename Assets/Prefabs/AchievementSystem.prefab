@@ -1,0 +1,144 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6889401091987193143
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7584246619663310108}
+  - component: {fileID: 3049020685174349904}
+  m_Layer: 0
+  m_Name: AchievementSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7584246619663310108
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6889401091987193143}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 76.19617, y: -13.25443, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3049020685174349904
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6889401091987193143}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d82f83a69b9023a46b06093f976a85a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AchievementSystem
+  typeToShow: 3
+  achievements:
+  - achievementName: The Start
+    type: 0
+    requirement: 2
+    reward: 5
+  - achievementName: Points Give Points
+    type: 0
+    requirement: 5
+    reward: 10
+  - achievementName: Finding The Rythm
+    type: 0
+    requirement: 10
+    reward: 20
+  - achievementName: On Fire
+    type: 0
+    requirement: 25
+    reward: 40
+  - achievementName: The Ultimate Point Collector
+    type: 0
+    requirement: 50
+    reward: 40
+  - achievementName: BOSS LVL 999
+    type: 0
+    requirement: 100
+    reward: 40
+  - achievementName: Getting The Hang Of This
+    type: 1
+    requirement: 10
+    reward: 2
+  - achievementName: Take Your Sweet Time
+    type: 1
+    requirement: 30
+    reward: 5
+  - achievementName: One Minute Wonder
+    type: 1
+    requirement: 60
+    reward: 15
+  - achievementName: To Infinity And Beyond
+    type: 1
+    requirement: 120
+    reward: 20
+  - achievementName: Going On And On...
+    type: 1
+    requirement: 240
+    reward: 30
+  - achievementName: Time Traveller
+    type: 1
+    requirement: 300
+    reward: 50
+  - achievementName: I Like Money
+    type: 2
+    requirement: 5
+    reward: 2
+  - achievementName: Money To Be Made
+    type: 2
+    requirement: 10
+    reward: 5
+  - achievementName: The Tip Jar
+    type: 2
+    requirement: 25
+    reward: 10
+  - achievementName: Credit Card Or Cash
+    type: 2
+    requirement: 50
+    reward: 15
+  - achievementName: Trust Fund
+    type: 2
+    requirement: 75
+    reward: 20
+  - achievementName: Sucessful Billionaire
+    type: 2
+    requirement: 100
+    reward: 30
+  - achievementName: First Kill
+    type: 3
+    requirement: 1
+    reward: 5
+  - achievementName: Hard Fight
+    type: 3
+    requirement: 3
+    reward: 15
+  - achievementName: Serial Killer
+    type: 3
+    requirement: 5
+    reward: 30
+  - achievementName: I See Dead Poeple
+    type: 3
+    requirement: 10
+    reward: 50
+  - achievementName: On A Killing Streak
+    type: 3
+    requirement: 15
+    reward: 75
+  - achievementName: Terminator
+    type: 3
+    requirement: 20
+    reward: 100

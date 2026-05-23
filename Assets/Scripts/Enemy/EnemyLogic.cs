@@ -93,12 +93,12 @@ public abstract class EnemyLogic : MonoBehaviour
 
     void OnEnable()
     {
-        GameOverUI.OnPlayerDied += OnGameOver;
+        GameOver.OnPlayerDied += OnGameOver;
     }
     
     void OnDisable()
     {
-        GameOverUI.OnPlayerDied -= OnGameOver;
+        GameOver.OnPlayerDied -= OnGameOver;
     }
 
     public void OnGameOver()

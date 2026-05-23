@@ -51,7 +51,11 @@ public class ShopSystem : MonoBehaviour
             Debug.Log($"Couldn't find any upgrades named {itemName}!");
             return;
         }
-        if(!item.CanBuyUpgrade()) return;
+        if(!item.CanBuyUpgrade())
+        {
+            AudioManager.instance.PlaySound("denySound");
+            return;
+        }
         item.BuyUpgrade();
         SaveShop.Save(shopItems);
         AudioManager.instance.PlaySound("click");

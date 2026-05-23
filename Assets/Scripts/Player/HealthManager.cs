@@ -11,7 +11,7 @@ public class HealthManager : MonoBehaviour
     [SerializeField] GameObject dieParticles;
     [SerializeField] HitIndicatorUI hitIndicatorUI;
 
-    [SerializeField] GameOverUI gameOverUI;
+    [SerializeField] GameOver gameOver;
     [SerializeField] PlayerHealthBarUI healthBarUI;
 
     void Start()
@@ -27,10 +27,10 @@ public class HealthManager : MonoBehaviour
 
         //Game over
         if(health > 0) return;
-        gameOverUI.GameOver();
+        gameOver.OnGameOver();
     }
 
-    public void AddHealth(float amount)
+    °;public void AddHealth(float amount)
     {
         //Makes sure that health doesn't surpass maxHealth
         health += health + amount <= maxHealth ? amount : maxHealth - health;

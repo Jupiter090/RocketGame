@@ -4,23 +4,27 @@ using UnityEngine;
 
 public class MessageUI : MonoBehaviour
 {
-    private string message;
-    private float messageTime;
-    private bool showMessage;
-    private float messageAppearanceTime = 0f;
-    [SerializeField] private TMP_Text messageBox;
+    string message;
+    float messageTime;
+    bool showMessage;
+    float messageAppearanceTime = 0f;
+    [SerializeField] TMP_Text messageBox;
 
-    public void ShowMessage(string msg, float time)
+    Coroutine messageShowEffect;
+
+    public void ShowMessage(string msg, float time, bool isMessageBoxHidden = false)
     {
         message = msg;
         messageTime = time;
         messageAppearanceTime = 0;
 
-        StartCoroutine(ShowMessageOnScreen());
+        if(messageShowEffect != null) StopCoroutine(messageShowEffect);
+        messageShowEffect = StartCoroutine(ShowMessageOnScreen(isMessageBoxHidden));
     }
-
-    IEnumerator ShowMessageOnScreen()
+    
+    IEnumerator ShowMessageOnScreen(bool isMessageBoxHidden)
     {
+        if(isMessageBoxHidden) messageBox.gameObject.SetActive(true);
         while(messageAppearanceTime < messageTime)
         {
             messageBox.text = message;
@@ -47,5 +51,6 @@ public class MessageUI : MonoBehaviour
         //Once the message dissappears
         messageBox.color = new Color(messageBox.color.r, messageBox.color.g, messageBox.color.b, 0);
         messageBox.text = string.Empty;
+        if(isMessageBoxHidden) messageBox.gameObject.SetActive(false);
     }
 }

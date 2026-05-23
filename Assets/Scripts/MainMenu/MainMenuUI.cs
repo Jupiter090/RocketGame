@@ -28,6 +28,13 @@ public class MainMenuUI : MonoBehaviour
 
     public void OnPlayButton()
     {
+        //Tutorial level
+        if (!PlayerPrefs.HasKey("tutorialShown"))
+        {
+            SceneManager.LoadScene("Tutorial");
+            return;
+        }
+        
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
         AudioManager.instance.PlaySound("click");
     }

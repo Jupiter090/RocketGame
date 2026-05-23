@@ -105,4 +105,18 @@ public class PointsSpawner : MonoBehaviour
     {
         pointsAmount = amount;
     }
+
+    public GameObject SpawnPoint(Vector2 pos)
+    {
+        GameObject pointGo = Instantiate(point);
+        pointGo.transform.position = new Vector3(pos.x, pos.y);
+        pointGo.transform.SetParent(pointsEmpty.transform);
+
+        PointsCollision collision = pointGo.GetComponent<PointsCollision>();
+        collision.Initialize(particlePool, scoreLogic, this, timerSystem, addedTime);
+
+        points.Add(pointGo);
+        closestPointLogic.FindClosestPoint(points);
+        return pointGo;
+    }
 }

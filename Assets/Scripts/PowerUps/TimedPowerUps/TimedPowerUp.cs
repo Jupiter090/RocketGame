@@ -71,7 +71,7 @@ public abstract class TimedPowerUp : MonoBehaviour
 
     public void SetTime(float timeToSet)
     {
-        if(timeToSet <= 0){Debug.Log($"Tried to set time of {timeToSet}s for a timed power up!"); return;}
+        if(timeToSet < 0){Debug.Log($"Tried to set time of {timeToSet}s for a timed power up!"); return;}
     
         time = timeToSet;
     }

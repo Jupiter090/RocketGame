@@ -14,6 +14,7 @@ public class ShopItem : MonoBehaviour
     public void BuyUpgrade()
     {
         CurrencyManager.instance.UseMoney(itemBlueprint.price[upgradeLevel]);
+        AudioManager.instance.PlaySound("moneyUsed");
         FindFirstObjectByType<MainMenuUI>().RefreshMoneyIndicators();
         upgradeLevel++;
 

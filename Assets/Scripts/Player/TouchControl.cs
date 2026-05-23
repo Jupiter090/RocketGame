@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class TouchControl : MonoBehaviour
 {
@@ -20,7 +21,7 @@ public class TouchControl : MonoBehaviour
     [Space] [Header("Movement")]
     [Range(1f, 100f)] [SerializeField] float speed = 1f;
     float speedMultiplier;
-    public static ParticleSystem wooshParticles;
+    ParticleSystem wooshParticles;
 
     bool isFirstTouch = true;
     bool playedSound = false;
@@ -29,6 +30,9 @@ public class TouchControl : MonoBehaviour
     [Space] [Header("Misc")]
     [SerializeField] TimerSystem timerSystem;
 
+    Touchscreen touchScreen;
+    bool isTouching;
+
     void Start()
     {
         player = GameObject.FindGameObjectWithTag("Player");
@@ -36,28 +40,50 @@ public class TouchControl : MonoBehaviour
         touchDotRectTransform = touchDot.GetComponent<RectTransform>();
         centreRectTransform = centre.GetComponent<RectTransform>();
         mainCamera = Camera.main;
+
+        touchScreen = Touchscreen.current;
+        if (touchScreen == null)
+        {
+            Debug.LogAssertion("Couldn't find any touch screens!");
+            enabled = false;
+        }
     }
 
     void Update()
     {
         //When game has ended no movements is allowed
         if (hasEnded) return;
+        if (touchScreen.touches.Count == 0) return;
+
+        var touch = touchScreen.touches[0];
 
         //Shows joystick when player touches the screen
-        if (Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began)
+        if (touch.press.wasPressedThisFrame)
         {
             joyStick.SetActive(true);
-            Vector2 touchPos = Input.GetTouch(0).position;
+            Vector2 touchPos = touchScreen.touches[0].position.value;
 
             joyStick.transform.position = new Vector3(touchPos.x, touchPos.y, 1);
-        }
-        //Hides joystick when player stops touching the screen
-        if (Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Ended)
-        {
-            joyStick.SetActive(false);
+            isTouching = true;
+
         }
 
+        //Hides joystick when player stops touching the screen
+        if (touch.press.wasReleasedThisFrame)
+        {
+            joyStick.SetActive(false);
+            isTouching = false;
+
+        }
         SetTouchDotPos();
+    }
+
+    public void Initialize(ParticleSystem particles)
+    {
+        wooshParticles = particles;
+        if (wooshParticles != null) return;
+        Debug.LogAssertion("The whoosh particles in touch control wasn't set! Disabling touch control!");
+        enabled = false;
     }
 
     void FixedUpdate()
@@ -83,7 +109,7 @@ public class TouchControl : MonoBehaviour
     void SetTouchDotPos()
     {
         //Sets touchDot to center if players isn't touching the screen
-        if (Input.touchCount == 0)
+        if (!isTouching)
         {
             touchDot.GetComponent<RectTransform>().anchoredPosition = new Vector3(0f, 0f, 0f);
 
@@ -110,7 +136,7 @@ public class TouchControl : MonoBehaviour
         }
 
         //Sets the touchDot to touch position
-        touchDotRectTransform.transform.position = new Vector3(Input.GetTouch(0).position.x, Input.GetTouch(0).position.y, 0);
+        touchDotRectTransform.transform.position = new Vector3(touchScreen.touches[0].position.value.x, touchScreen.touches[0].position.value.y, 0);
         
         //Limits touchDot to a radius of 125 from center
         Vector2 direction = touchDot.transform.position - centre.transform.position;
@@ -129,6 +155,21 @@ public class TouchControl : MonoBehaviour
             AudioManager.instance.PlaySound("rocketExhaust");
             playedSound = true;
         }
+    }
+
+    public void StopMovement()
+    {
+        joyStick.SetActive(false);
+        touchDot.GetComponent<RectTransform>().anchoredPosition = new Vector3(0f, 0f, 0f);
+        //Disables particles behind player
+        if (wooshParticles.isPlaying) wooshParticles.Stop();
+        if (playedSound)
+        {
+            AudioManager.instance.StopSound("rocketExhaust");
+            playedSound = false;
+        }
+
+        playerController.linearVelocity = Vector2.zero;
     }
 
     public void SetSpeedMultiplier(float amount)

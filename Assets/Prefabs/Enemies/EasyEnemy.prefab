@@ -243,7 +243,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 209401a72e18a0844a8ae7d4fa93ce48, type: 2}
+  - {fileID: 2100000, guid: ab559ae5c1fca9943afaf3be3d07da21, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -320,7 +320,6 @@ MonoBehaviour:
   distanceToShootFrom: 5
   viewDistance: 8
   hand: {fileID: 3484570303229386786}
-  tier: 0
   cooldownOnShooting: 2
   amountOfIdleAnimations: 2
 --- !u!61 &1837414759770775906
@@ -385,7 +384,7 @@ MonoBehaviour:
   healthBar: {fileID: 1445181936944431697}
   healthIndicator: {fileID: 164204447343973105}
   healthBarDecreasmentSpeed: 0.8
-  dieParticleSystemGO: {fileID: 6310917558023367070, guid: 55b58b28da7374743a7d5a77654e5dca, type: 3}
+  dieParticleSystemGo: {fileID: 6310917558023367070, guid: 55b58b28da7374743a7d5a77654e5dca, type: 3}
   currencyForKilling: 2
   timeForKilling: 3
 --- !u!114 &-8435865853094343542
@@ -553,7 +552,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3846dbbff33a6e64aa3efc1c1e816b31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHandLogic
-  projectile: {fileID: 7441582890950174459, guid: cbf883e3b3417684ebffe4e8ab07a532, type: 3}
   projectileSpeed: 5
   projectileSpeedAtSpecialAttacks: 0
   projectileSpawnPoint: {fileID: 9153242264233589482}

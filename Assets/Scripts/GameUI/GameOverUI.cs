@@ -16,56 +16,28 @@ public class GameOverUI : MonoBehaviour
     //Stats
     [SerializeField] List<GameOverStat> stats;
     
-    [SerializeField] ScoreLogic scoreLogic;
-    [SerializeField] TimerSystem timerSystem;
-    [SerializeField] KillCounter killCounter;
-    [SerializeField] OverlaySystem overlaySystem;
     [SerializeField] TouchControl touchControl;
+    [SerializeField] OverlaySystem overlaySystem;
 
     [SerializeField] GameObject player;
     [SerializeField] GameObject dieParticles;
     [SerializeField] ParticlePool particlePool;
+    [SerializeField] AchievementSystem achievementSystem;
+    [SerializeField] GameOver gameOver;
 
     const int FAIL_SCREEN_IMAGE_ALPHA = 130;
     const float SPEED_OF_SHOW_EFFECT = 5;
     const float SPEED_OF_STAT_DISPLAY_EFFECT = 2.5f;
     const float TIME_TO_DISPLAY_STAT_VALUE = 1f;
 
-    public enum StatType
-    {
-        Score,
-        TimeSurvivedFor,
-        CurrencyGained,
-        EnemiesKilled
-    }
-    Dictionary<StatType, float> statTypeToValue = new Dictionary<StatType, float>();
-    public static event Action OnPlayerDied;
-
     void Awake()
     {
         failScreenImage = failScreenOverlay.GetComponent<Image>();
         failScreenTransform = failScreenOverlay.GetComponent<RectTransform>();
-        
     }
 
-    public void GameOver()
+    public void ShowGameOverScreen()
     {
-        OnPlayerDied?.Invoke();
-        //Gets values of stats
-        statTypeToValue = new Dictionary<StatType, float>();
-        statTypeToValue.Add(StatType.Score, scoreLogic.GetScore());
-        statTypeToValue.Add(StatType.TimeSurvivedFor, timerSystem.GetTimePlayerSurvivedFor());
-        statTypeToValue.Add(StatType.CurrencyGained, CurrencyManager.instance.GetAmountOfMoneyGainedInSession(scoreLogic.GetScore()));
-        statTypeToValue.Add(StatType.EnemiesKilled, killCounter.GetAmountOfKills());
-
-        //Stops player from moving the rocket to different direction
-        touchControl.SetHasEnded(true);
-        //Stops playing rocket's sound
-        AudioManager.instance.StopSound("rocketExhaust");
-        AudioManager.instance.PlaySound("enemyDie");
-        //Adds money to player based on the score
-        CurrencyManager.instance.AddMoney(scoreLogic.GetScore());
-        
         //Shows player fail screen
         overlaySystem.SetOverlayActive(failScreenOverlay);
         StartCoroutine(ShowPanelBackground());
@@ -126,7 +98,9 @@ public class GameOverUI : MonoBehaviour
                 yield return null;
             }
 
-            float value = statTypeToValue[stat.statType];
+            //Check if any achievements have been unlocked
+            float value = gameOver.statTypeToValue[stat.statType];
+            if(SceneManager.GetActiveScene() != SceneManager.GetSceneByName("Tutorial")) achievementSystem.CheckForAchievementUnlock(stat.statType, (int)value);
             yield return StartCoroutine(DisplayStatText(stat, value, value > PlayerPrefs.GetFloat(stat.statType.ToString())));
         }
     }
@@ -172,12 +146,12 @@ public class GameOverUI : MonoBehaviour
     #region Player Die Effect
     void OnEnable()
     {
-        OnPlayerDied += PlayerEffect;
+        global::GameOver.OnPlayerDied += PlayerEffect;
     }
 
     void OnDisable()
     {
-        OnPlayerDied -= PlayerEffect;
+        global::GameOver.OnPlayerDied -= PlayerEffect;
     }
 
     void PlayerEffect()
@@ -189,4 +163,12 @@ public class GameOverUI : MonoBehaviour
         particlePool.DespawnParticle(particles, 2f);
     }
     #endregion
+}
+
+public enum StatType
+{
+    Score,
+    TimeSurvivedFor,
+    CurrencyGained,
+    EnemiesKilled
 }

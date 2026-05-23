@@ -29,6 +29,8 @@ public class EnemyHealthManager : MonoBehaviour
     ScoreLogic scoreLogic;
     CameraController cameraController;
     TimerSystem timerSystem;
+    Material mat;
+
 
     const float DELAY_ON_PARTICLE_DESPAWN = 2f;
     
@@ -36,8 +38,8 @@ public class EnemyHealthManager : MonoBehaviour
 
     void Start()
     {
-        
         health = maxHealth;
+        mat = GetComponent<SpriteRenderer>().material;
     }
 
     public void Initialize(ParticlePool particlePool, ScoreLogic scoreLogic, CameraController cameraController, TimerSystem timerSystem)
@@ -55,6 +57,8 @@ public class EnemyHealthManager : MonoBehaviour
 
         //Updates health bar
         StartCoroutine(UpdateHealthBarSize());
+        //Show red pulse on the enemy when it's hit
+        StartCoroutine(ShowHitEffect());
 
         //If the enemy dies
         if(health > 0) return;
@@ -80,5 +84,15 @@ public class EnemyHealthManager : MonoBehaviour
             healthIndicator.localScale = new Vector2(sizeX, healthIndicator.localScale.y);
             yield return null;
         }
+    }
+
+    IEnumerator ShowHitEffect()
+    {
+        mat.SetFloat("_showEffect", 1f);
+        mat.SetFloat("_pulseEffectTime", Time.time);
+
+        yield return new WaitForSeconds(mat.GetFloat("_pulseDuration"));
+        
+        mat.SetFloat("_showEffect", 0f);
     }
 }

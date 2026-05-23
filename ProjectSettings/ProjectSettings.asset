@@ -167,6 +167,7 @@ PlayerSettings:
   androidMaxAspectRatio: 2.4
   androidMinAspectRatio: 1
   applicationIdentifier:
+    Android: com.Jupiter090.TimePoint
     Standalone: com.DefaultCompany.2D-URP
   buildNumber:
     Standalone: 0
@@ -782,7 +783,7 @@ PlayerSettings:
   qnxGraphicConfPath: 
   apiCompatibilityLevel: 6
   captureStartupLogs: {}
-  activeInputHandler: 2
+  activeInputHandler: 1
   windowsGamepadBackendHint: 0
   cloudProjectId: cf7e2865-f63f-4a7e-8c6c-8272ddea8ea4
   framebufferDepthMemorylessMode: 0

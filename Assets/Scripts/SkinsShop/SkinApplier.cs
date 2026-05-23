@@ -3,7 +3,8 @@ using UnityEngine;
 
 public class SkinApplier : MonoBehaviour
 {
-    private List<SkinItem> skins;
+    List<SkinItem> skins;
+    [SerializeField] TouchControl touchControl;
     GameObject playerSkin;
 
     void Start()
@@ -24,7 +25,7 @@ public class SkinApplier : MonoBehaviour
         p.transform.SetPositionAndRotation(playerSkin.transform.position, playerSkin.transform.rotation);
         p.transform.SetParent(player);
 
-        TouchControl.wooshParticles = p.GetComponentInChildren<ParticleSystem>();
+        touchControl.Initialize(p.GetComponentInChildren<ParticleSystem>());
 
         Destroy(playerSkin);
     }

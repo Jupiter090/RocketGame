@@ -25,13 +25,14 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] HealthManager healthManager;
     
 
-    private void SpawnEnemy(Vector2 pos)
+    public GameObject SpawnEnemy(Vector2 pos, EnemyLogic enemyLogicChoice = null)
     {
         //Chooses on of the enemies which have the desired tier
         EnemyLogic logic = enemyPrefabs[Random.Range(0, enemyPrefabs.Count)];
+        if (enemyLogicChoice != null) logic = enemyLogicChoice;
 
         //If the enemy tries to spawn so the player is already in it's viewing distance it will not spawn
-        if(Vector2.Distance(player.transform.position, pos) <= logic.viewDistance) return;
+        if(Vector2.Distance(player.transform.position, pos) <= logic.viewDistance) return null;
 
         //Initializes the enemy and it's variables
         GameObject enemy = Instantiate(logic.gameObject);
@@ -49,6 +50,8 @@ public class EnemySpawner : MonoBehaviour
         
         enemyHealth.Initialize(particlePool, scoreLogic, cameraController, timerSystem);
         handLogic.Initialize(projectilePool, particlePool, healthManager);
+
+        return enemy;
     }
     public void TryToSpawnEnemy(Vector2 pos)
     {

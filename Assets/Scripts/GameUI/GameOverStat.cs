@@ -8,7 +8,7 @@ public class GameOverStat
     public TMP_Text statText;
     public RectTransform statTransform;
 
-    public GameOverUI.StatType statType;
+    public StatType statType;
     [Tooltip("Place [STAT] where you want the statistic to be displayed at.")]
     public string statDisplayText;
 
