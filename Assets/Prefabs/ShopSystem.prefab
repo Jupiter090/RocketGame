@@ -548,6 +548,39 @@ MonoBehaviour:
     upgradeLvlTxt: {fileID: 0}
     buyButton: {fileID: 0}
     upgrade: {fileID: 4849030056612004587, guid: ba5166eedb1eb9b4d89e7a59f6e93762, type: 3}
+  - upgradeName: aimAssistUpgrade
+    price:
+    - 30
+    - 50
+    - 60
+    - 75
+    - 100
+    - 150
+    - 350
+    - 450
+    - 600
+    levelAffection:
+    - 5
+    - 10
+    - 20
+    - 25
+    - 30
+    - 40
+    - 50
+    - 70
+    - 80
+    - 90
+    useSpecialText: 0
+    levelText:
+    - <sprite=0>
+    - <sprite=1>
+    maxUpgradeLevel: 9
+    upgradeDescriptionTxt: 'Assists : [LEVEL]%'
+    priceTxt: {fileID: 0}
+    levelAffectionTxt: {fileID: 0}
+    upgradeLvlTxt: {fileID: 0}
+    buyButton: {fileID: 0}
+    upgrade: {fileID: 7162226731266892549, guid: ed7033397535ee14c996077a74175b4c, type: 3}
   shopItems: []
   shopItemParent: {fileID: 0}
   upgradeApplier: {fileID: 0}

@@ -157,7 +157,7 @@ public class BossEnemy : EnemyLogic
         int index = Random.Range(0, minions.Count);
         
         BossMinionEnemyInfo minionInfo = minions[index];
-        minionInfo.EnableMinion(particlePool, handLogic.GetProjectilePool(), player, cameraController, scoreLogic, timerSystem);
+        minionInfo.EnableMinion(particlePool, handLogic.GetProjectilePool(), player, cameraController, scoreLogic, timerSystem, enemyManager);
         
         minions.RemoveAt(index);
         

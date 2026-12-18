@@ -30,7 +30,7 @@ public class HealthManager : MonoBehaviour
         gameOver.OnGameOver();
     }
 
-    °;public void AddHealth(float amount)
+    public void AddHealth(float amount)
     {
         //Makes sure that health doesn't surpass maxHealth
         health += health + amount <= maxHealth ? amount : maxHealth - health;

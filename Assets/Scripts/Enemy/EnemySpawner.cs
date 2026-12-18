@@ -23,6 +23,7 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] CameraController cameraController;
     [SerializeField] TimerSystem timerSystem;
     [SerializeField] HealthManager healthManager;
+    [SerializeField] EnemyManager enemyManager;
     
 
     public GameObject SpawnEnemy(Vector2 pos, EnemyLogic enemyLogicChoice = null)
@@ -41,14 +42,14 @@ public class EnemySpawner : MonoBehaviour
         EnemyHealthManager enemyHealth = enemy.GetComponent<EnemyHealthManager>();
         EnemyHandLogic handLogic = enemy.GetComponentInChildren<EnemyHandLogic>();
         EnemyLogic enemyLogic = enemy.GetComponent<EnemyLogic>();
-        enemyLogic.Initialize(particlePool, player, cameraController);
+        enemyLogic.Initialize(particlePool, player, cameraController, enemyManager);
         //Special case for boss enemy which has more dependencies
         if (enemyLogic is BossEnemy bossEnemy)
         {
             bossEnemy.SetDependencies(timerSystem, scoreLogic);
         }
         
-        enemyHealth.Initialize(particlePool, scoreLogic, cameraController, timerSystem);
+        enemyHealth.Initialize(particlePool, scoreLogic, cameraController, timerSystem, enemyManager);
         handLogic.Initialize(projectilePool, particlePool, healthManager);
 
         return enemy;

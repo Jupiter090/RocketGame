@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1346492292869239072}
   - component: {fileID: 2356428700163266700}
   m_Layer: 0
-  m_Name: PointSpawnPowerUpUpgrade
+  m_Name: PointSpawnerPowerUpUpgrade
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

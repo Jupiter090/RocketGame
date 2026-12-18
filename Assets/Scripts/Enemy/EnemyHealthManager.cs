@@ -29,6 +29,7 @@ public class EnemyHealthManager : MonoBehaviour
     ScoreLogic scoreLogic;
     CameraController cameraController;
     TimerSystem timerSystem;
+    EnemyManager enemyManager;
     Material mat;
 
 
@@ -42,12 +43,13 @@ public class EnemyHealthManager : MonoBehaviour
         mat = GetComponent<SpriteRenderer>().material;
     }
 
-    public void Initialize(ParticlePool particlePool, ScoreLogic scoreLogic, CameraController cameraController, TimerSystem timerSystem)
+    public void Initialize(ParticlePool particlePool, ScoreLogic scoreLogic, CameraController cameraController, TimerSystem timerSystem, EnemyManager enemyManager)
     {
         this.particlePool = particlePool;
         this.scoreLogic = scoreLogic;
         this.cameraController = cameraController;
         this.timerSystem = timerSystem;
+        this.enemyManager = enemyManager;
     }
 
     public void TakeDamage(float amount)
@@ -67,6 +69,8 @@ public class EnemyHealthManager : MonoBehaviour
         GameObject particleSys = particlePool.SpawnParticle(dieParticleSystemGo);
         particleSys.transform.position = transform.position;
         AudioManager.instance.PlaySound("enemyDie");
+        
+        enemyManager.RemoveEnemyFromActiveList(gameObject);
 
         Destroy(gameObject);
         particlePool.DespawnParticle(particleSys, DELAY_ON_PARTICLE_DESPAWN);

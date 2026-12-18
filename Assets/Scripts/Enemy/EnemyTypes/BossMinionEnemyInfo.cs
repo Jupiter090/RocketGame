@@ -7,12 +7,12 @@ public class BossMinionEnemyInfo : MonoBehaviour
     public GameObject separationParticles;
     public GameObject hand;
 
-    public void EnableMinion(ParticlePool particlePool, ProjectilePool projectilePool, GameObject player, CameraController cameraController, ScoreLogic scoreLogic, TimerSystem timerSystem)
+    public void EnableMinion(ParticlePool particlePool, ProjectilePool projectilePool, GameObject player, CameraController cameraController, ScoreLogic scoreLogic, TimerSystem timerSystem, EnemyManager enemyManager)
     {
         //Enemy AI
         EasyEnemy minionLogic = GetComponent<EasyEnemy>();
         minionLogic.enabled = true;
-        minionLogic.Initialize(particlePool, player, cameraController);
+        minionLogic.Initialize(particlePool, player, cameraController, enemyManager);
         
         //Enemy shooting AI
         hand.SetActive(true);
@@ -22,7 +22,7 @@ public class BossMinionEnemyInfo : MonoBehaviour
         //Enemy health
         EnemyHealthManager health = GetComponent<EnemyHealthManager>();
         health.enabled = true;
-        health.Initialize(particlePool, scoreLogic, cameraController, timerSystem);
+        health.Initialize(particlePool, scoreLogic, cameraController, timerSystem, enemyManager);
         
         //Disables the particle effect and plays the separation particle effect
         ParticleSystem moveParticles = GetComponentInChildren<ParticleSystem>();

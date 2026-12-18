@@ -973,15 +973,13 @@ MonoBehaviour:
     statType: 3
     statDisplayText: 'Enemies killed: [STAT]'
     highScoreGo: {fileID: 879941452}
-  scoreLogic: {fileID: 1431851124}
-  timerSystem: {fileID: 295811366}
-  killCounter: {fileID: 732951486}
-  overlaySystem: {fileID: 1471581932}
   touchControl: {fileID: 1912490614}
+  overlaySystem: {fileID: 1471581932}
   player: {fileID: 8906060908060823372}
   dieParticles: {fileID: 6310917558023367070, guid: 55b58b28da7374743a7d5a77654e5dca, type: 3}
   particlePool: {fileID: 1155725826}
   achievementSystem: {fileID: 199631303}
+  gameOver: {fileID: 864465591}
 --- !u!1 &295811364
 GameObject:
   m_ObjectHideFlags: 0
@@ -1028,7 +1026,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   timeLeft: 30
   timerTxt: {fileID: 1919928155}
-  gameOverUI: {fileID: 287725849}
+  gameOver: {fileID: 864465591}
   addedTimeUI: {fileID: 2047170195}
   touchControl: {fileID: 1912490614}
 --- !u!1 &311522317
@@ -2454,6 +2452,55 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 813968975}
   m_CullTransparentMesh: 1
+--- !u!1 &864465590
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 864465592}
+  - component: {fileID: 864465591}
+  m_Layer: 0
+  m_Name: GameOver
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &864465591
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 864465590}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e8e6c57150b6dd4389a1ab4ac6413ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameOver
+  touchControl: {fileID: 1912490614}
+  scoreLogic: {fileID: 1431851124}
+  timerSystem: {fileID: 295811366}
+  killCounter: {fileID: 732951486}
+  ui: {fileID: 287725849}
+--- !u!4 &864465592
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 864465590}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 10.239106, y: 45.995476, z: -0.008100157}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1903357563}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &877305617
 GameObject:
   m_ObjectHideFlags: 0
@@ -4557,6 +4604,7 @@ MonoBehaviour:
   cameraController: {fileID: 519420033}
   timerSystem: {fileID: 295811366}
   healthManager: {fileID: 8041781875046702908}
+  enemyManager: {fileID: 1858972420}
 --- !u!1 &1431851122
 GameObject:
   m_ObjectHideFlags: 0
@@ -6123,6 +6171,51 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1824705402}
   m_CullTransparentMesh: 1
+--- !u!1 &1858972418
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1858972419}
+  - component: {fileID: 1858972420}
+  m_Layer: 0
+  m_Name: EnemyManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1858972419
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1858972418}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 10.239106, y: 45.995476, z: -0.008100157}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1903357563}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1858972420
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1858972418}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5615bd1d33046d7856f070385444b4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyManager
+  player: {fileID: 8906060908060823372}
 --- !u!1001 &1867696608
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6404,7 +6497,9 @@ Transform:
   - {fileID: 1192346428}
   - {fileID: 1431851123}
   - {fileID: 311522318}
+  - {fileID: 1858972419}
   - {fileID: 732951485}
+  - {fileID: 864465592}
   - {fileID: 1715562012}
   - {fileID: 1867696609}
   m_Father: {fileID: 0}
@@ -7582,6 +7677,7 @@ MonoBehaviour:
   projectilePool: {fileID: 1376831046}
   particlePool: {fileID: 1155725826}
   projectileSpeed: 15
+  enemyManager: {fileID: 1858972420}
   projectileDamage: 1
 --- !u!1 &3072828286104047290
 GameObject:
@@ -7706,7 +7802,7 @@ MonoBehaviour:
   pool: {fileID: 1155725826}
   dieParticles: {fileID: 6310917558023367070, guid: 55b58b28da7374743a7d5a77654e5dca, type: 3}
   hitIndicatorUI: {fileID: 654196672}
-  gameOverUI: {fileID: 287725849}
+  gameOver: {fileID: 864465591}
   healthBarUI: {fileID: 1373734073}
 --- !u!61 &8108403715420858455
 BoxCollider2D:

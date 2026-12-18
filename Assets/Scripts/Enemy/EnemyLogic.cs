@@ -38,6 +38,7 @@ public abstract class EnemyLogic : MonoBehaviour
 
     protected ParticlePool particlePool;
     protected CameraController cameraController;
+    protected EnemyManager enemyManager;
 
 
     public enum State{Idle, Chase,Shoot, SpecialAttack}
@@ -78,11 +79,12 @@ public abstract class EnemyLogic : MonoBehaviour
         }
     }
 
-    public void Initialize(ParticlePool particlePool, GameObject player, CameraController cameraController)
+    public void Initialize(ParticlePool particlePool, GameObject player, CameraController cameraController, EnemyManager enemyManager)
     {
         this.particlePool = particlePool;
         if(player.CompareTag("Player"))this.player = player;
         this.cameraController = cameraController;
+        this.enemyManager = enemyManager;
     }
 
     void OnDrawGizmosSelected()
@@ -151,6 +153,7 @@ public abstract class EnemyLogic : MonoBehaviour
     protected virtual void OnChaseState()
     {
         currentState = State.Chase;
+        enemyManager.AddEnemyToActiveList(gameObject);
     }
 
     void FixedUpdateChaseState()
